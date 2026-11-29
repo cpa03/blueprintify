@@ -183,4 +183,20 @@ describe("KeyboardShortcutsModal", () => {
     });
     expect(region).toHaveAttribute("tabindex", "-1");
   });
+
+  it("returns focus to the opening trigger when the modal closes", () => {
+    const trigger = document.createElement("button");
+    trigger.textContent = "Open shortcuts";
+    document.body.appendChild(trigger);
+    trigger.focus();
+    expect(document.activeElement).toBe(trigger);
+
+    const { rerender } = render(<KeyboardShortcutsModal isOpen onClose={vi.fn()} />);
+    rerender(<KeyboardShortcutsModal isOpen={false} onClose={vi.fn()} />);
+
+    // Focus must land back on the trigger, not the modal's unmounting
+    // close button or <body> (WCAG 2.4.3 Focus Order).
+    expect(document.activeElement).toBe(trigger);
+    document.body.removeChild(trigger);
+  });
 });
