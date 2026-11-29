@@ -733,6 +733,10 @@ export const MEDIA_QUERIES = {
   PREFERS_REDUCED_MOTION: "(prefers-reduced-motion: reduce)" as const,
   /** User prefers more contrast — high-contrast accessibility preference */
   PREFERS_CONTRAST_MORE: "(prefers-contrast: more)" as const,
+  /** Device cannot hover (touch-first) — hover-only affordances must stay
+   *  permanently visible so touch users can reach them (WCAG 2.5.1 /
+   *  2.1.1: a control that only appears on :hover has no touch path). */
+  HOVER_NONE: "(hover: none)" as const,
 } as const;
 
 /**
