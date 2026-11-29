@@ -58,6 +58,30 @@ describe("HeadingAnchor", () => {
     expect(button).not.toHaveAttribute("aria-hidden");
   });
 
+  it("keeps the anchor button visible without hover on hover-none devices", () => {
+    const originalMatchMedia = window.matchMedia;
+    window.matchMedia = vi.fn((query: string) => ({
+      matches: query.includes("hover: none"),
+      media: query,
+      onchange: null,
+      addListener: vi.fn(),
+      removeListener: vi.fn(),
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+      dispatchEvent: vi.fn(),
+    })) as unknown as typeof window.matchMedia;
+
+    try {
+      render(<HeadingAnchor headingText="Installation">Installation</HeadingAnchor>);
+      const button = screen.getByTitle("Copy anchor link");
+
+      expect(button).toHaveAttribute("data-state", BANNER_STATE_VALUES.VISIBLE);
+      expect(button).toHaveStyle("opacity: 1");
+    } finally {
+      window.matchMedia = originalMatchMedia;
+    }
+  });
+
   it("reveals the anchor button when it receives keyboard focus", () => {
     render(<HeadingAnchor headingText="Installation">Installation</HeadingAnchor>);
     const button = screen.getByTitle("Copy anchor link");

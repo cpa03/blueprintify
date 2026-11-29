@@ -61,6 +61,7 @@ import {
 import { COLORS } from "../config/theme";
 import { copyToClipboard } from "../lib/export";
 import { useReducedMotion } from "../hooks/useReducedMotion";
+import { useHoverNone } from "../hooks/useHoverNone";
 import { SVG_ICON_DEFAULTS, ICON_PATHS } from "@blueprint/shared/config";
 import { ANIMATE_PRESENCE_MODES } from "@blueprint/shared/config";
 
@@ -97,6 +98,7 @@ export const HeadingAnchor = memo(function HeadingAnchor({
   const buttonRef = useRef<HTMLButtonElement>(null);
   const particleIdRef = useRef(0);
   const shouldReduceMotion = useReducedMotion();
+  const hoverNone = useHoverNone();
 
   React.useEffect(() => {
     return () => {
@@ -186,7 +188,10 @@ export const HeadingAnchor = memo(function HeadingAnchor({
     }
   }, [slug, createParticles, announce]);
 
-  const isVisible = isHovered || isFocused || showCopied;
+  // On hover-none (touch) devices the button must be permanently visible:
+  // hover/focus reveal gives touch users no activation path, since the
+  // hidden state animates width to 0 and removes the hit area entirely.
+  const isVisible = isHovered || isFocused || showCopied || hoverNone;
 
   return (
     <span
