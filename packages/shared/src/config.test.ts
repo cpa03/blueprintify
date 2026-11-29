@@ -5785,10 +5785,11 @@ describe("MEDIA_QUERIES (Flexy Iteration 208)", () => {
   it("should have exact media query string values", () => {
     expect(MEDIA_QUERIES.PREFERS_REDUCED_MOTION).toBe("(prefers-reduced-motion: reduce)");
     expect(MEDIA_QUERIES.PREFERS_CONTRAST_MORE).toBe("(prefers-contrast: more)");
+    expect(MEDIA_QUERIES.HOVER_NONE).toBe("(hover: none)");
   });
 
-  it("should have 2 unique media query strings", () => {
-    expect(Object.keys(MEDIA_QUERIES).length).toBe(2);
+  it("should have 3 unique media query strings", () => {
+    expect(Object.keys(MEDIA_QUERIES).length).toBe(3);
     const values = Object.values(MEDIA_QUERIES);
     expect(new Set(values).size).toBe(values.length);
   });
