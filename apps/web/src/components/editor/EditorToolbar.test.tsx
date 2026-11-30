@@ -130,7 +130,6 @@ vi.mock("../../config/constants", () => ({
       EDIT: "Edit",
       SPLIT: "Split",
       PREVIEW: "Preview",
-      GENERATING: "Generating...",
       EXPORTED: "Exported!",
     },
     VIEW_MODE_SHORTCUTS: { EDIT: "Ctrl/Cmd+1", SPLIT: "Ctrl/Cmd+2", PREVIEW: "Ctrl/Cmd+3" },
@@ -141,6 +140,7 @@ vi.mock("../../config/constants", () => ({
       EXPORT_SUCCESS_ARIA: "Export successful",
       EXPORT_NO_CONTENT_ARIA: "Export as ZIP (no content to export)",
       EXPORT_IN_PROGRESS_ARIA: "Exporting ZIP",
+      EXPORTING: "Exporting...",
       NEW_PROJECT: "New",
     },
   },
@@ -391,6 +391,16 @@ describe("EditorToolbar", () => {
       expect(screen.getByRole("button", { name: "Exporting ZIP" })).toHaveAttribute(
         "aria-disabled",
         "true"
+      );
+    });
+
+    it("shows Exporting... (not Generating...) as visible spinner text during export", () => {
+      renderToolbar({ isExporting: true });
+      expect(screen.getByRole("button", { name: "Exporting ZIP" })).toHaveTextContent(
+        "Exporting..."
+      );
+      expect(screen.getByRole("button", { name: "Exporting ZIP" })).not.toHaveTextContent(
+        "Generating..."
       );
     });
 
