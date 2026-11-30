@@ -152,7 +152,6 @@ export const EDITOR_LABELS = {
     EDIT: "Edit",
     SPLIT: "Split",
     PREVIEW: "Preview",
-    GENERATING: "Generating...",
     EXPORTED: "Exported!",
   },
   VIEW_MODE_SHORTCUTS: {
@@ -168,6 +167,7 @@ export const EDITOR_LABELS = {
     EXPORT_SUCCESS_ARIA: "Export successful",
     EXPORT_NO_CONTENT_ARIA: "Export as ZIP (no content to export)",
     EXPORT_IN_PROGRESS_ARIA: "Exporting ZIP",
+    EXPORTING: "Exporting...",
   },
 } as const;
 
