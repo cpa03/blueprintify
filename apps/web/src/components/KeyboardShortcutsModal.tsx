@@ -201,12 +201,15 @@ function matchesQuery(shortcut: ShortcutItem, query: string): boolean {
 }
 
 function KeyboardShortcutsModalComponent({ isOpen, onClose }: KeyboardShortcutsModalProps) {
-  const closeButtonRef = useRef<HTMLButtonElement>(null);
   const searchInputRef = useRef<HTMLInputElement>(null);
   const [searchQuery, setSearchQuery] = useState("");
+  // No returnFocusTo: the default (previousFocusRef) restores focus to the
+  // element that opened this modal — the Header "?" button or the empty-state
+  // shortcuts badge. Pointing returnFocusTo at the modal's own close button
+  // (the original #427 wiring) sent focus into a node that unmounts with the
+  // dialog, dropping keyboard users to <body> on every close (WCAG 2.4.3).
   const { containerRef } = useFocusTrap({
     isActive: isOpen,
-    returnFocusTo: closeButtonRef,
     autoFocus: false,
   });
 
@@ -358,7 +361,6 @@ function KeyboardShortcutsModalComponent({ isOpen, onClose }: KeyboardShortcutsM
                   </div>
                 </div>
                 <button
-                  ref={closeButtonRef}
                   onClick={onClose}
                   className="p-2 text-dark-400 hover:text-white hover:bg-dark-700/50 rounded-xl transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500/50"
                   aria-label={ACCESSIBILITY_LABELS.KEYBOARD_SHORTCUTS.CLOSE}
