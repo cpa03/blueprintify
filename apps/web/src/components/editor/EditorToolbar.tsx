@@ -394,7 +394,7 @@ function EditorToolbarComponent({
                     ease: EASING.easeInOut,
                   }}
                 >
-                  {EDITOR_LABELS.VIEW_MODES.GENERATING}
+                  {EDITOR_LABELS.BUTTONS.EXPORTING}
                 </motion.span>
               </motion.span>
             ) : exportSuccess ? (
