@@ -34,6 +34,7 @@ import {
   ANIMATION_DEFAULTS,
   ANIMATION_ENTRANCE_DELAYS,
   ANIMATION_REPEAT,
+  ARIA_BUSY_VALUES,
   ARIA_HIDDEN_VALUES,
   ARIA_ORIENTATION_VALUES,
   ARIA_ROLES,
@@ -318,6 +319,10 @@ function EditorToolbarComponent({
             onExport();
           }}
           aria-disabled={isExporting || !hasContent}
+          // Busy state while the ZIP export runs: mirrors RippleButton,
+          // TemplateGrid and the Editor panel so assistive tech announces
+          // the in-progress operation instead of only a static label swap.
+          aria-busy={isExporting ? ARIA_BUSY_VALUES.TRUE : undefined}
           className={`btn-secondary text-sm relative overflow-hidden ${
             isExporting || !hasContent ? CSS_CLASSES.DISABLED_STATE : ""
           }`}

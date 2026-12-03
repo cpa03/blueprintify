@@ -394,6 +394,21 @@ describe("EditorToolbar", () => {
       );
     });
 
+    it("sets aria-busy while exporting and omits it otherwise", () => {
+      renderToolbar({ isExporting: true });
+      expect(screen.getByRole("button", { name: "Exporting ZIP" })).toHaveAttribute(
+        "aria-busy",
+        "true"
+      );
+    });
+
+    it("omits aria-busy on the export button when not exporting", () => {
+      renderToolbar({ hasContent: true, isExporting: false });
+      expect(screen.getByRole("button", { name: "Export as ZIP" })).not.toHaveAttribute(
+        "aria-busy"
+      );
+    });
+
     it("shows Exporting... (not Generating...) as visible spinner text during export", () => {
       renderToolbar({ isExporting: true });
       expect(screen.getByRole("button", { name: "Exporting ZIP" })).toHaveTextContent(
