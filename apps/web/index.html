@@ -119,6 +119,11 @@
       .text-center {
         text-align: center;
       }
+      /* Mirror of index.css base rule: balanced heading wraps from first paint
+         so the LCP hero never strands an orphan word while main CSS loads. */
+      h1 {
+        text-wrap: balance;
+      }
       .text-dark-400 {
         color: #b8c0cc;
       }

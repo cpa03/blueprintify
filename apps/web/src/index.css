@@ -112,6 +112,21 @@
     min-height: 100vh;
   }
 
+  /* Balanced heading wraps — text-wrap: balance asks the browser to even out
+     line lengths in headings so a wrapped title never strands a single orphan
+     word on its own line (e.g. hero "…in Seconds" alone). Improves scannability
+     and reading comfort without changing wording or layout structure.
+     Unsupported browsers ignore the declaration and fall back to normal wrapping,
+     so this is a pure progressive enhancement. */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    text-wrap: balance;
+  }
+
   ::selection {
     @apply bg-primary-500/30 text-white;
   }
