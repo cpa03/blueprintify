@@ -131,6 +131,18 @@
     @apply bg-primary-500/30 text-white;
   }
 
+  /* Dark-theme text cursor — the UA default caret is near-black, which
+     disappears against bg-dark-950 / dark input surfaces. Light primary
+     keeps the insertion point visible while typing (WCAG 1.4.11 non-text
+     contrast for the caret as a UI indicator). Covers inputs, textareas,
+     and contenteditable (CodeMirror uses .cm-editor as its host). */
+  input,
+  textarea,
+  [contenteditable="true"],
+  .cm-editor {
+    caret-color: var(--color-primary-400);
+  }
+
   /* Custom scrollbar */
   ::-webkit-scrollbar {
     width: 8px;
