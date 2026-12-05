@@ -134,7 +134,7 @@ const TechChip = memo(function TechChip({
       }}
       aria-pressed={isSelected}
       className={clsx(
-        `${CSS_CLASSES.TECH_CHIP} relative overflow-hidden animate-fade-in`,
+        `${CSS_CLASSES.TECH_CHIP} relative overflow-hidden ${CSS_CLASSES.ANIMATE_FADE_IN}`,
         isSelected && "selected",
         "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500/60 focus-visible:ring-offset-2 focus-visible:ring-offset-dark-950"
       )}
@@ -550,7 +550,7 @@ export const StepStack = memo(function StepStack({
         >
           <RippleButton
             onClick={handleNextClick}
-            className={`btn-primary flex items-center gap-2 group ${canProceed ? "animate-glow" : ""} ${isShaking ? CSS_CLASSES.SHAKE_ANIMATION : ""}`}
+            className={`btn-primary flex items-center gap-2 group ${canProceed ? CSS_CLASSES.ANIMATE_GLOW : ""} ${isShaking ? CSS_CLASSES.SHAKE_ANIMATION : ""}`}
             aria-keyshortcuts={getAriaShortcutKey(KEYBOARD_EVENT_KEYS.ENTER, MODIFIER_KEYS.CMD)}
           >
             {UI_CONTENT.WIZARD.STEP_STACK.NEXT_BUTTON}

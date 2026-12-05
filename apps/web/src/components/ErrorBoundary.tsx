@@ -22,6 +22,7 @@ import { useCallback, useMemo, lazy, Suspense } from "react";
 import { ErrorBoundary as ErrorBoundaryLib, FallbackProps } from "react-error-boundary";
 import { ERROR_BOUNDARY_TEXT, DEBUG_MESSAGES } from "../config/constants/content";
 import { isDev } from "../config/env";
+import { CSS_CLASSES } from "../config/constants";
 import {
   ARIA_LIVE_VALUES,
   ARIA_ROLES,
@@ -49,7 +50,7 @@ interface ErrorBoundaryProps {
 function LoadingFallback(): JSX.Element {
   return (
     <div
-      className="min-h-screen flex items-center justify-center bg-dark-900 p-4 animate-fade-in"
+      className={`min-h-screen flex items-center justify-center bg-dark-900 p-4 ${CSS_CLASSES.ANIMATE_FADE_IN}`}
       role={ARIA_ROLES.ALERT}
       aria-live={ARIA_LIVE_VALUES.ASSERTIVE}
     >

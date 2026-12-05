@@ -238,7 +238,7 @@ function TemplateGridComponent({ onSelect }: { onSelect?: () => void }): JSX.Ele
               className={`
                 glass-card p-5 text-left relative group ${CSS_CLASSES.CARD_GLOW_HOVER}
                 will-change-transform
-                animate-card-entrance
+                ${CSS_CLASSES.ANIMATE_CARD_ENTRANCE}
                 motion-safe:transition-all motion-safe:duration-200 motion-safe:ease-out
                 motion-safe:hover:scale-102 motion-safe:hover:-translate-y-0.5
                 motion-safe:active:scale-98
@@ -256,7 +256,7 @@ function TemplateGridComponent({ onSelect }: { onSelect?: () => void }): JSX.Ele
                 <>
                   {/* Checkmark badge */}
                   <div
-                    className="absolute top-3 right-3 w-6 h-6 bg-accent-emerald rounded-full flex items-center justify-center z-10 animate-fade-in"
+                    className={`absolute top-3 right-3 w-6 h-6 bg-accent-emerald rounded-full flex items-center justify-center z-10 ${CSS_CLASSES.ANIMATE_FADE_IN}`}
                     style={{ animationDuration: `${ANIMATION.CHECKMARK_OVERLAY_S}s` }}
                   >
                     <svg
@@ -276,7 +276,7 @@ function TemplateGridComponent({ onSelect }: { onSelect?: () => void }): JSX.Ele
 
                   {/* Pulsing border using CSS animation (composited, no forced reflow) */}
                   <div
-                    className="absolute inset-0 rounded-lg border-2 border-accent-emerald/50 pointer-events-none animate-glow"
+                    className={`absolute inset-0 rounded-lg border-2 border-accent-emerald/50 pointer-events-none ${CSS_CLASSES.ANIMATE_GLOW}`}
                     aria-hidden={ARIA_HIDDEN_VALUES.TRUE}
                   />
                 </>
@@ -285,7 +285,7 @@ function TemplateGridComponent({ onSelect }: { onSelect?: () => void }): JSX.Ele
               {/* Loading overlay */}
               {isSelected && isLoading && (
                 <div
-                  className="absolute inset-0 flex items-center justify-center bg-dark-950/30 backdrop-blur-xs rounded-lg z-20 animate-fade-in"
+                  className={`absolute inset-0 flex items-center justify-center bg-dark-950/30 backdrop-blur-xs rounded-lg z-20 ${CSS_CLASSES.ANIMATE_FADE_IN}`}
                   style={{ animationDuration: `${ANIMATION.LOADING_OVERLAY_S}s` }}
                 >
                   <div className={SPINNER.OVERLAY} />
@@ -321,7 +321,7 @@ function TemplateGridComponent({ onSelect }: { onSelect?: () => void }): JSX.Ele
                         className={`
                           px-2 py-0.5 text-xs rounded motion-safe:transition-all motion-safe:duration-150
                           motion-safe:hover:scale-105
-                          animate-tag-entrance
+                          ${CSS_CLASSES.ANIMATE_TAG_ENTRANCE}
                           ${
                             isSelected
                               ? "bg-accent-emerald/20 text-accent-emerald"
@@ -341,7 +341,7 @@ function TemplateGridComponent({ onSelect }: { onSelect?: () => void }): JSX.Ele
                           group/overflow relative px-2 py-0.5 text-xs rounded
                           motion-safe:transition-all motion-safe:duration-150
                           motion-safe:hover:scale-105
-                          animate-tag-entrance
+                          ${CSS_CLASSES.ANIMATE_TAG_ENTRANCE}
                           ${
                             isSelected
                               ? "bg-accent-emerald/20 text-accent-emerald"
@@ -355,7 +355,7 @@ function TemplateGridComponent({ onSelect }: { onSelect?: () => void }): JSX.Ele
                         </span>
                         <span
                           aria-hidden={ARIA_HIDDEN_VALUES.TRUE}
-                          className="absolute bottom-full left-0 mb-2 z-10 hidden group-hover/overflow:block group-focus-within:block animate-tooltip-in glass-card px-3 py-2 text-xs text-dark-300 shadow-xl whitespace-nowrap pointer-events-none"
+                          className={`absolute bottom-full left-0 mb-2 z-10 hidden group-hover/overflow:block group-focus-within:block ${CSS_CLASSES.ANIMATE_TOOLTIP_IN} glass-card px-3 py-2 text-xs text-dark-300 shadow-xl whitespace-nowrap pointer-events-none`}
                         >
                           {hiddenTechNames}
                         </span>
