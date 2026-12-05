@@ -76,7 +76,7 @@ import { TRANSFORMS } from "../../config/theme";
 import { pageTransition, type AnimationDirection } from "../../utils/motion";
 import { RippleButton } from "../RippleButton";
 import { Icon } from "../Icon";
-import { KeyboardShortcutTooltip } from "../SmartTooltip";
+import { KeyboardShortcutTooltip, SmartTooltip } from "../SmartTooltip";
 import { getModifierLabel, getAltKeyLabel, getAriaShortcutKey } from "../../lib/platform";
 import clsx from "clsx";
 import { SVG_ICON_DEFAULTS, COLOR_MIX_OPACITY } from "@blueprint/shared/config";
@@ -329,6 +329,42 @@ export const StepStack = memo(function StepStack({
     PERCENT_SCALE
   );
 
+  // aria-disabled (not native disabled) so the button stays in the tab
+  // order and screen readers can announce WHY it is unavailable (WCAG
+  // 2.4.3 / 4.1.2). Native `disabled` removes the control from the tab
+  // order and silently drops focus to <body>. Mirrors the StepInfo Next
+  // button — handleNextClick already guards on canProceed and answers
+  // an early activation with shake + validation alert instead of silence.
+  const nextButton = (
+    <RippleButton
+      onClick={handleNextClick}
+      aria-disabled={!canProceed}
+      aria-label={canProceed ? undefined : ACCESSIBILITY_LABELS.WIZARD_STACK.NEXT_DISABLED_ARIA}
+      className={`btn-primary flex items-center gap-2 group ${
+        canProceed ? "animate-glow" : CSS_CLASSES.DISABLED_STATE
+      } ${isShaking ? CSS_CLASSES.SHAKE_ANIMATION : ""}`}
+      aria-keyshortcuts={getAriaShortcutKey(KEYBOARD_EVENT_KEYS.ENTER, MODIFIER_KEYS.CMD)}
+    >
+      {UI_CONTENT.WIZARD.STEP_STACK.NEXT_BUTTON}
+      <kbd className={`ml-2 ${CSS_CLASSES.KBD_SHORTCUT}`} aria-hidden={ARIA_HIDDEN_VALUES.TRUE}>
+        {modifierKey}+{DISPLAY_SYMBOLS.ENTER_KEY}
+      </kbd>
+      <svg
+        className={CSS_CLASSES.ICON_HOVER_SHIFT}
+        fill={SVG_ICON_DEFAULTS.FILL_NONE}
+        stroke={SVG_ICON_DEFAULTS.STROKE_CURRENT}
+        viewBox={SVG_ICON_DEFAULTS.VIEW_BOX}
+      >
+        <path
+          strokeLinecap={SVG_ICON_DEFAULTS.STROKE_LINECAP_ROUND}
+          strokeLinejoin={SVG_ICON_DEFAULTS.STROKE_LINEJOIN_ROUND}
+          strokeWidth={SVG_ICON_DEFAULTS.STROKE_WIDTH_DEFAULT}
+          d={ICON_PATHS.CHEVRON_RIGHT}
+        />
+      </svg>
+    </RippleButton>
+  );
+
   return (
     <motion.div
       {...pageTransition(direction)}
@@ -543,38 +579,23 @@ export const StepStack = memo(function StepStack({
             </kbd>
           </RippleButton>
         </KeyboardShortcutTooltip>
-        <KeyboardShortcutTooltip
-          shortcut={KEYBOARD_EVENT_KEYS.ENTER}
-          description={SHORTCUT_DESCRIPTIONS.CONTINUE_NEXT_STEP}
-          position={DIRECTION.LEFT}
-        >
-          <RippleButton
-            onClick={handleNextClick}
-            className={`btn-primary flex items-center gap-2 group ${canProceed ? "animate-glow" : ""} ${isShaking ? CSS_CLASSES.SHAKE_ANIMATION : ""}`}
-            aria-keyshortcuts={getAriaShortcutKey(KEYBOARD_EVENT_KEYS.ENTER, MODIFIER_KEYS.CMD)}
+        {canProceed ? (
+          <KeyboardShortcutTooltip
+            shortcut={KEYBOARD_EVENT_KEYS.ENTER}
+            description={SHORTCUT_DESCRIPTIONS.CONTINUE_NEXT_STEP}
+            position={DIRECTION.LEFT}
           >
-            {UI_CONTENT.WIZARD.STEP_STACK.NEXT_BUTTON}
-            <kbd
-              className={`ml-2 ${CSS_CLASSES.KBD_SHORTCUT}`}
-              aria-hidden={ARIA_HIDDEN_VALUES.TRUE}
-            >
-              {modifierKey}+{DISPLAY_SYMBOLS.ENTER_KEY}
-            </kbd>
-            <svg
-              className={CSS_CLASSES.ICON_HOVER_SHIFT}
-              fill={SVG_ICON_DEFAULTS.FILL_NONE}
-              stroke={SVG_ICON_DEFAULTS.STROKE_CURRENT}
-              viewBox={SVG_ICON_DEFAULTS.VIEW_BOX}
-            >
-              <path
-                strokeLinecap={SVG_ICON_DEFAULTS.STROKE_LINECAP_ROUND}
-                strokeLinejoin={SVG_ICON_DEFAULTS.STROKE_LINEJOIN_ROUND}
-                strokeWidth={SVG_ICON_DEFAULTS.STROKE_WIDTH_DEFAULT}
-                d={ICON_PATHS.CHEVRON_RIGHT}
-              />
-            </svg>
-          </RippleButton>
-        </KeyboardShortcutTooltip>
+            {nextButton}
+          </KeyboardShortcutTooltip>
+        ) : (
+          <SmartTooltip
+            content={ACCESSIBILITY_LABELS.WIZARD_STACK.NEXT_DISABLED_TOOLTIP}
+            position={DIRECTION.LEFT}
+            delay={0}
+          >
+            {nextButton}
+          </SmartTooltip>
+        )}
       </div>
 
       {/* Screen reader announcement when minimum tech stack requirement is met
