@@ -223,6 +223,80 @@ export const CSS_CLASSES = {
   INVALID_FIELD_FLASH: "invalid-field-flash" as const,
   /** Tech-stack selection chip — pairs with `.tech-chip` / `.tech-chip.selected` index.css rules. */
   TECH_CHIP: "tech-chip" as const,
+
+  /**
+   * Tailwind `animate-*` keyframe utility class names (Iteration 226).
+   *
+   * Pairing contract: the write side is a React `className` string in a
+   * component, while the read side flows through `index.css` custom
+   * `.animate-*` rules (or `tailwind.config.js` for `animate-banner-*`),
+   * each with a matching `@keyframes` definition and — for the custom
+   * family — a `@media (prefers-reduced-motion: reduce)` disable block.
+   * Tailwind built-ins (`animate-spin`, `animate-ping`, `animate-pulse`)
+   * pair with Tailwind's own generated utilities; the JIT content scanner
+   * must still find the full token in source or the utility is purged.
+   * CSS cannot import TypeScript constants (Iteration 211 index.html /
+   * 222 CSS custom-property precedent), so the two sides are pinned
+   * byte-identical by these exact-value tests. A typo on the write side
+   * does not throw: the class simply never matches any rule, the
+   * animation silently never applies (or the reduced-motion disable never
+   * engages), and the component looks healthy. Multi-site families
+   * (ANIMATE_FADE_IN ×15, ANIMATE_SLIDE_UP ×6, ANIMATE_GLOW ×5,
+   * ANIMATE_SPIN ×5, …) must stay identical across every call site or
+   * one element animates while its twin does not, with zero type errors.
+   * `MOTION_SAFE_ANIMATE_PULSE` carries its Tailwind `motion-safe:`
+   * variant prefix inline (Iteration 222 TECH_TAG_HOVER_GLOW /
+   * CONTENT_DOT_BREATHE contiguous-literal precedent — the JIT content
+   * scanner must find the full prefixed token or the variant is purged).
+   * Flexy says: no bare `animate-*` class literals in className strings
+   * where a constant family exists!
+   */
+  /** Fade-in entrance — pairs with `.animate-fade-in` + reduced-motion disable. */
+  ANIMATE_FADE_IN: "animate-fade-in" as const,
+  /** Left-slide entrance (Header brand) — pairs with `.animate-fade-in-left` + reduced-motion disable. */
+  ANIMATE_FADE_IN_LEFT: "animate-fade-in-left" as const,
+  /** Offline banner entrance — pairs with tailwind.config.js `banner-enter` keyframes. */
+  ANIMATE_BANNER_ENTER: "animate-banner-enter" as const,
+  /** Offline banner exit — pairs with tailwind.config.js `banner-exit` keyframes. */
+  ANIMATE_BANNER_EXIT: "animate-banner-exit" as const,
+  /** Tailwind built-in ping pulse (save-indicator dot). */
+  ANIMATE_PING: "animate-ping" as const,
+  /** Tailwind built-in continuous spin (loading spinners). */
+  ANIMATE_SPIN: "animate-spin" as const,
+  /** Button click ripple — pairs with `.animate-ripple` + reduced-motion disable. */
+  ANIMATE_RIPPLE: "animate-ripple" as const,
+  /** Tooltip entrance — pairs with `.animate-tooltip-in` + reduced-motion disable. */
+  ANIMATE_TOOLTIP_IN: "animate-tooltip-in" as const,
+  /** Character-counter over-limit pulse — pairs with `.animate-pulse-scale` + reduced-motion disable. */
+  ANIMATE_PULSE_SCALE: "animate-pulse-scale" as const,
+  /** Character-counter warning icon pop — pairs with `.animate-warning-icon` + reduced-motion disable. */
+  ANIMATE_WARNING_ICON: "animate-warning-icon" as const,
+  /** Character-counter compact celebration pop — pairs with `.animate-compact-counter-pop` + reduced-motion disable. */
+  ANIMATE_COMPACT_COUNTER_POP: "animate-compact-counter-pop" as const,
+  /** Template grid card stagger entrance — pairs with `.animate-card-entrance` + reduced-motion disable. */
+  ANIMATE_CARD_ENTRANCE: "animate-card-entrance" as const,
+  /** Template grid tech-tag stagger entrance — pairs with `.animate-tag-entrance` + reduced-motion disable. */
+  ANIMATE_TAG_ENTRANCE: "animate-tag-entrance" as const,
+  /** CTA glow pulse — pairs with `.animate-glow` + reduced-motion disable. */
+  ANIMATE_GLOW: "animate-glow" as const,
+  /** Upward slide entrance — pairs with `.animate-slide-up` + reduced-motion disable. */
+  ANIMATE_SLIDE_UP: "animate-slide-up" as const,
+  /** Tailwind built-in pulse — bare token (StepReview indicator dot). */
+  ANIMATE_PULSE: "animate-pulse" as const,
+  /** Availability-dot pulse gated by Tailwind `motion-safe:` variant — full literal includes the prefix; the bare token after the prefix is `animate-pulse`. */
+  MOTION_SAFE_ANIMATE_PULSE: "motion-safe:animate-pulse" as const,
+  /** Header logo breathe — pairs with `.animate-logo-breathe` + reduced-motion disable + `html[data-page-hidden]` pause. */
+  ANIMATE_LOGO_BREATHE: "animate-logo-breathe" as const,
+  /** Right-slide entrance — pairs with `.animate-slide-in-right` + reduced-motion disable. */
+  ANIMATE_SLIDE_IN_RIGHT: "animate-slide-in-right" as const,
+  /** Right-slide exit (editor close) — pairs with `.animate-slide-out-right` + reduced-motion disable. */
+  ANIMATE_SLIDE_OUT_RIGHT: "animate-slide-out-right" as const,
+  /** Upward slide exit (templates close) — pairs with `.animate-slide-out-up` + reduced-motion disable. */
+  ANIMATE_SLIDE_OUT_UP: "animate-slide-out-up" as const,
+  /** Active wizard step pulse — pairs with `.animate-step-pulse` + reduced-motion disable. */
+  ANIMATE_STEP_PULSE: "animate-step-pulse" as const,
+  /** CTA focus ring sweep — pairs with `.animate-cta-ring` / `::before` + reduced-motion disable. */
+  ANIMATE_CTA_RING: "animate-cta-ring" as const,
 } as const;
 
 // ============================================================================

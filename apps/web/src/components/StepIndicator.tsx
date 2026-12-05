@@ -215,7 +215,7 @@ function StepIndicatorComponent({ isWizardActive = true }: StepIndicatorProps): 
         )}
         position={DIRECTION.LEFT}
       >
-        <div className="relative group animate-fade-in shrink-0">
+        <div className={`relative group ${CSS_CLASSES.ANIMATE_FADE_IN} shrink-0`}>
           <CircularProgress
             value={progressPercentage}
             size={36}
@@ -309,7 +309,7 @@ function StepIndicatorComponent({ isWizardActive = true }: StepIndicatorProps): 
               aria-current={isActive ? ARIA_CURRENT_VALUES.STEP : undefined}
               className={`
                 flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-full transition-all duration-300
-                outline-none animate-fade-in shrink-0
+                outline-none ${CSS_CLASSES.ANIMATE_FADE_IN} shrink-0
                 ${
                   isActive
                     ? "bg-primary-500/20 border border-primary-500/50 text-primary-300 focus-visible:ring-2 focus-visible:ring-primary-500/50 focus-visible:ring-offset-2 focus-visible:ring-offset-dark-950"
@@ -318,7 +318,7 @@ function StepIndicatorComponent({ isWizardActive = true }: StepIndicatorProps): 
                       : "bg-dark-800/50 border border-dark-700 text-dark-300 focus-visible:ring-2 focus-visible:ring-dark-500/50 focus-visible:ring-offset-2 focus-visible:ring-offset-dark-950"
                 }
                 ${isClickable ? "cursor-pointer hover:bg-dark-700 motion-safe:hover:scale-102 motion-safe:active:scale-98" : "cursor-default"}
-                ${isActive && isWizardActive && !shouldReduceMotion ? "animate-step-pulse" : ""}
+                ${isActive && isWizardActive && !shouldReduceMotion ? CSS_CLASSES.ANIMATE_STEP_PULSE : ""}
                 ${isShaking ? CSS_CLASSES.SHAKE_ANIMATION : ""}
                 ${justCompletedStep === step.key && !shouldReduceMotion ? CSS_CLASSES.STEP_COMPLETE_FLASH : ""}
                 ${activatingStep === step.key && !shouldReduceMotion ? CSS_CLASSES.STEP_ACTIVATE : ""}
@@ -350,7 +350,7 @@ function StepIndicatorComponent({ isWizardActive = true }: StepIndicatorProps): 
 
             {index < STEPS.length - 1 && (
               <div
-                className={`w-3 sm:w-8 h-0.5 mx-1 sm:mx-2 shrink-0 rounded-full transition-all duration-500 ease-in-out animate-fade-in ${
+                className={`w-3 sm:w-8 h-0.5 mx-1 sm:mx-2 shrink-0 rounded-full transition-all duration-500 ease-in-out ${CSS_CLASSES.ANIMATE_FADE_IN} ${
                   isCompleted ? "bg-accent-emerald" : "bg-dark-700"
                 } ${justCompletedStep === step.key && !shouldReduceMotion ? CSS_CLASSES.CONNECTOR_FLASH : ""}`}
                 style={{

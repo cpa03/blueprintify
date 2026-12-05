@@ -463,6 +463,8 @@ export const ACCESSIBILITY_LABELS = {
     COUNTER: (selected: number, min: number) =>
       `${selected} of at least ${min} technologies selected`,
     MINIMUM_MET_ANNOUNCEMENT: "Minimum tech stack requirement met",
+    NEXT_DISABLED_TOOLTIP: "Select at least one technology to continue",
+    NEXT_DISABLED_ARIA: "Continue button is disabled. Select at least one technology first.",
   },
   WIZARD_REVIEW: {
     EDIT_INFO: "Edit project information",

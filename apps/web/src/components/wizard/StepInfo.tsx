@@ -352,7 +352,7 @@ export const StepInfo = memo(function StepInfo({
         canProceed ? { ...HOVER_SCALE.MICRO, y: ANIMATION_Y_OFFSET.HOVER_LIFT } : undefined
       }
       whileTap={canProceed ? { ...TAP_SCALE.MICRO, y: 0 } : undefined}
-      className={`btn-primary flex items-center gap-2 group ${canProceed ? "animate-glow" : CSS_CLASSES.DISABLED_STATE} ${isShaking ? CSS_CLASSES.SHAKE_ANIMATION : ""}`}
+      className={`btn-primary flex items-center gap-2 group ${canProceed ? CSS_CLASSES.ANIMATE_GLOW : CSS_CLASSES.DISABLED_STATE} ${isShaking ? CSS_CLASSES.SHAKE_ANIMATION : ""}`}
       aria-keyshortcuts={getAriaShortcutKey(KEYBOARD_EVENT_KEYS.ENTER, MODIFIER_KEYS.CMD)}
     >
       {UI_CONTENT.WIZARD.STEP_INFO.NEXT_BUTTON}
