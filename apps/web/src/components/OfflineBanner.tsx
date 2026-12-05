@@ -53,6 +53,7 @@ import {
   OFFLINE_ANIMATION,
   TOOLTIP_CONFIG,
   FOCUS_ANNOUNCER,
+  CSS_CLASSES,
 } from "../config/constants";
 import { Icon } from "./Icon";
 import { SmartTooltip } from "./SmartTooltip";
@@ -204,7 +205,11 @@ function OfflineBannerComponent(): JSX.Element | null {
         {shouldRender && (
           <div
             className={`relative bg-gradient-to-r from-accent-pink/15 via-accent-pink/10 to-dark-900/80 border-b border-accent-pink/20 backdrop-blur-xl ${
-              shouldReduceMotion ? "" : isVisible ? "animate-banner-enter" : "animate-banner-exit"
+              shouldReduceMotion
+                ? ""
+                : isVisible
+                  ? CSS_CLASSES.ANIMATE_BANNER_ENTER
+                  : CSS_CLASSES.ANIMATE_BANNER_EXIT
             }`}
           >
             {/* Gradient accent line */}

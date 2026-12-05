@@ -752,7 +752,7 @@ export const StepFeatures = memo(function StepFeatures({
         >
           <RippleButton
             onClick={nextStep}
-            className="btn-primary flex items-center gap-2 group animate-glow"
+            className={`btn-primary flex items-center gap-2 group ${CSS_CLASSES.ANIMATE_GLOW}`}
             aria-keyshortcuts={getAriaShortcutKey(KEYBOARD_EVENT_KEYS.ENTER, MODIFIER_KEYS.CMD)}
           >
             {UI_CONTENT.WIZARD.STEP_FEATURES.NEXT_BUTTON}
