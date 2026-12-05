@@ -1,7 +1,7 @@
 # BroCula Audit — Run 156 (2026-12-05)
 
 **Branch:** `brocula/loop-2026-12-05-run156`
-**Base:** `origin/main` at `ac29962b` (3 commits past Run 155 base `359a9140`: `fa2d586a` Run 155 audit docs #4122 (docs-only), `93dfcaad` fix(web) dark-theme caret-color #4121 (app change covered green by this sweep), `ac29962b` fix(deps) clear 6-vuln full-audit drift #4116 (deps + docs))
+**Base:** `origin/main` at `42744996` (validated tree `ac29962b` = `origin/main` at run start, 3 commits past Run 155 base `359a9140`: `fa2d586a` Run 155 audit docs #4122 (docs-only), `93dfcaad` fix(web) dark-theme caret-color #4121 (app change covered green by this sweep), `ac29962b` fix(deps) clear 6-vuln full-audit drift #4116 (deps + docs); branch then rebased onto `42744996` docs(findings) #4123 before PR — docs-only, app code byte-identical — with prettier + secrets re-validated on the final tree)
 
 ## Summary
 
@@ -22,7 +22,7 @@ BroCula ULW Loop — LH **98 hunt / 98-80 warm (+99 recovery) — 100-100-100** 
 | Build | ✅ |
 | Build:api | ✅ |
 | Prettier | ✅ |
-| Secrets scan (362 files) | ✅ |
+| Secrets scan (363 files) | ✅ |
 | npm audit (production) | ✅ 0 vulnerabilities |
 | validate:wrangler | ✅ |
 | validate:models (56 agent files) | ✅ |
@@ -106,6 +106,9 @@ Run 156 base `ac29962b`: 1 docs-only (`fa2d586a` Run 155 audit #4122) +
 (`93dfcaad` dark-theme caret-color #4121).
 
 Browser hunt/sweep/gates validated tree `ac29962b` (= `origin/main` at run start).
+Branch then rebased onto `origin/main` at `42744996` (#4123 docs(findings) issue-manager
+cycle — docs-only, app code byte-identical) before PR; prettier + secrets re-validated
+on the final tree.
 
 Playwright Chromium (ARM64, chromium-1255 full + headless shell) freshly
 installed on runner (cache empty at run start).
@@ -114,9 +117,10 @@ Test count: **3,181** (1,516 web + 558 api + 1,107 shared) — web +1 vs
 Run 155's 1,515, fully accounted by #4121 `index.css.caret.test.ts`
 (+1 `it()` case for dark-theme caret-color). Total 3,180 → 3,181.
 
-Secrets scan: **362 files** (−1 vs Run 155's 363 — no source files removed
-between bases; scanner extension-set/count variance, re-validated green on
-the final tree before PR).
+Secrets scan: **363 files** on the final tree (362 on validated tree `ac29962b`,
++1 scannable `.json` from #4123 `docs/findings/2026-12-05-label-normalization-plan.json`;
+the sibling `.md` findings file is outside the scanner's extension set) —
+re-validated green on the final tree before PR.
 
 Retention: 0 reports aged ≥31 days as of 2026-12-05 (23 reports remain,
 Runs 133–155 dated 2026-11-19 through 2026-12-04; youngest 16 days old) —
