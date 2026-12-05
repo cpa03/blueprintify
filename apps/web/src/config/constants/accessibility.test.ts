@@ -345,6 +345,131 @@ describe("CSS_CLASSES animation/effect family — Iteration 225", () => {
   });
 });
 
+describe("CSS_CLASSES animate-* family — Iteration 226", () => {
+  const ANIMATE_FAMILY = [
+    CSS_CLASSES.ANIMATE_FADE_IN,
+    CSS_CLASSES.ANIMATE_FADE_IN_LEFT,
+    CSS_CLASSES.ANIMATE_BANNER_ENTER,
+    CSS_CLASSES.ANIMATE_BANNER_EXIT,
+    CSS_CLASSES.ANIMATE_PING,
+    CSS_CLASSES.ANIMATE_SPIN,
+    CSS_CLASSES.ANIMATE_RIPPLE,
+    CSS_CLASSES.ANIMATE_TOOLTIP_IN,
+    CSS_CLASSES.ANIMATE_PULSE_SCALE,
+    CSS_CLASSES.ANIMATE_WARNING_ICON,
+    CSS_CLASSES.ANIMATE_COMPACT_COUNTER_POP,
+    CSS_CLASSES.ANIMATE_CARD_ENTRANCE,
+    CSS_CLASSES.ANIMATE_TAG_ENTRANCE,
+    CSS_CLASSES.ANIMATE_GLOW,
+    CSS_CLASSES.ANIMATE_SLIDE_UP,
+    CSS_CLASSES.ANIMATE_PULSE,
+    CSS_CLASSES.MOTION_SAFE_ANIMATE_PULSE,
+    CSS_CLASSES.ANIMATE_LOGO_BREATHE,
+    CSS_CLASSES.ANIMATE_SLIDE_IN_RIGHT,
+    CSS_CLASSES.ANIMATE_SLIDE_OUT_RIGHT,
+    CSS_CLASSES.ANIMATE_SLIDE_OUT_UP,
+    CSS_CLASSES.ANIMATE_STEP_PULSE,
+    CSS_CLASSES.ANIMATE_CTA_RING,
+  ];
+
+  it("defines the 23 animate-* class names with exact byte values", () => {
+    expect(CSS_CLASSES.ANIMATE_FADE_IN).toBe("animate-fade-in");
+    expect(CSS_CLASSES.ANIMATE_FADE_IN_LEFT).toBe("animate-fade-in-left");
+    expect(CSS_CLASSES.ANIMATE_BANNER_ENTER).toBe("animate-banner-enter");
+    expect(CSS_CLASSES.ANIMATE_BANNER_EXIT).toBe("animate-banner-exit");
+    expect(CSS_CLASSES.ANIMATE_PING).toBe("animate-ping");
+    expect(CSS_CLASSES.ANIMATE_SPIN).toBe("animate-spin");
+    expect(CSS_CLASSES.ANIMATE_RIPPLE).toBe("animate-ripple");
+    expect(CSS_CLASSES.ANIMATE_TOOLTIP_IN).toBe("animate-tooltip-in");
+    expect(CSS_CLASSES.ANIMATE_PULSE_SCALE).toBe("animate-pulse-scale");
+    expect(CSS_CLASSES.ANIMATE_WARNING_ICON).toBe("animate-warning-icon");
+    expect(CSS_CLASSES.ANIMATE_COMPACT_COUNTER_POP).toBe("animate-compact-counter-pop");
+    expect(CSS_CLASSES.ANIMATE_CARD_ENTRANCE).toBe("animate-card-entrance");
+    expect(CSS_CLASSES.ANIMATE_TAG_ENTRANCE).toBe("animate-tag-entrance");
+    expect(CSS_CLASSES.ANIMATE_GLOW).toBe("animate-glow");
+    expect(CSS_CLASSES.ANIMATE_SLIDE_UP).toBe("animate-slide-up");
+    expect(CSS_CLASSES.ANIMATE_PULSE).toBe("animate-pulse");
+    expect(CSS_CLASSES.MOTION_SAFE_ANIMATE_PULSE).toBe("motion-safe:animate-pulse");
+    expect(CSS_CLASSES.ANIMATE_LOGO_BREATHE).toBe("animate-logo-breathe");
+    expect(CSS_CLASSES.ANIMATE_SLIDE_IN_RIGHT).toBe("animate-slide-in-right");
+    expect(CSS_CLASSES.ANIMATE_SLIDE_OUT_RIGHT).toBe("animate-slide-out-right");
+    expect(CSS_CLASSES.ANIMATE_SLIDE_OUT_UP).toBe("animate-slide-out-up");
+    expect(CSS_CLASSES.ANIMATE_STEP_PULSE).toBe("animate-step-pulse");
+    expect(CSS_CLASSES.ANIMATE_CTA_RING).toBe("animate-cta-ring");
+  });
+
+  it("keeps every animate-* class unique so multi-site families never drift into collisions", () => {
+    expect(ANIMATE_FAMILY).toHaveLength(23);
+    expect(new Set(ANIMATE_FAMILY).size).toBe(23);
+  });
+
+  it("marks every animate-* class as a lowercase class token (optional motion-safe: variant prefix)", () => {
+    for (const value of ANIMATE_FAMILY) {
+      expect(value).toMatch(/^(?:motion-safe:)?[a-z][a-z0-9-]*$/);
+    }
+  });
+
+  it("pins ANIMATE_FADE_IN byte-identity for the multi-site App/TemplateGrid/StepIndicator family", () => {
+    expect(
+      `min-h-screen flex items-center justify-center bg-dark-900 p-4 ${CSS_CLASSES.ANIMATE_FADE_IN}`
+    ).toBe("min-h-screen flex items-center justify-center bg-dark-900 p-4 animate-fade-in");
+    expect(`relative group ${CSS_CLASSES.ANIMATE_FADE_IN} shrink-0`).toBe(
+      "relative group animate-fade-in shrink-0"
+    );
+    expect(`tabular-nums ${CSS_CLASSES.ANIMATE_FADE_IN}`).toBe("tabular-nums animate-fade-in");
+  });
+
+  it("pins ANIMATE_SPIN / ANIMATE_GLOW multi-site byte-identity", () => {
+    expect(`rounded-full ${CSS_CLASSES.ANIMATE_SPIN}`).toBe("rounded-full animate-spin");
+    expect(`group ${CSS_CLASSES.ANIMATE_GLOW}`).toBe("group animate-glow");
+    expect(
+      `btn-primary flex items-center gap-2 ${CSS_CLASSES.ANIMATE_GLOW} ${CSS_CLASSES.ANIMATE_CTA_RING}`
+    ).toBe("btn-primary flex items-center gap-2 animate-glow animate-cta-ring");
+  });
+
+  it("pins MOTION_SAFE_ANIMATE_PULSE bare-token byte-identity to the Tailwind animate-pulse utility", () => {
+    const variantPrefix = "motion-safe:";
+    expect(CSS_CLASSES.MOTION_SAFE_ANIMATE_PULSE.startsWith(variantPrefix)).toBe(true);
+    expect(CSS_CLASSES.MOTION_SAFE_ANIMATE_PULSE.slice(variantPrefix.length)).toBe("animate-pulse");
+    expect(`bg-accent-emerald ${CSS_CLASSES.MOTION_SAFE_ANIMATE_PULSE}`).toBe(
+      "bg-accent-emerald motion-safe:animate-pulse"
+    );
+  });
+
+  it("pins ANIMATE_SLIDE_UP / ANIMATE_SLIDE_OUT_* byte-identity for App entrance/exit ternaries", () => {
+    expect(`${CSS_CLASSES.ANIMATE_SLIDE_UP}`).toBe("animate-slide-up");
+    expect(`hero-subtitle ${CSS_CLASSES.ANIMATE_SLIDE_UP}`).toBe("hero-subtitle animate-slide-up");
+    expect(CSS_CLASSES.ANIMATE_SLIDE_OUT_UP).toBe("animate-slide-out-up");
+    expect(CSS_CLASSES.ANIMATE_SLIDE_OUT_RIGHT).toBe("animate-slide-out-right");
+    expect(CSS_CLASSES.ANIMATE_SLIDE_IN_RIGHT).toBe("animate-slide-in-right");
+    expect(CSS_CLASSES.ANIMATE_FADE_IN).toBe("animate-fade-in");
+  });
+
+  it("pins the family byte-identity to the index.css reduced-motion disable selector group", () => {
+    expect(
+      `.${CSS_CLASSES.ANIMATE_GLOW},\n    .${CSS_CLASSES.ANIMATE_CTA_RING},\n    .${CSS_CLASSES.ANIMATE_CTA_RING}::before,\n    .${CSS_CLASSES.ANIMATE_FADE_IN},`
+    ).toBe(
+      ".animate-glow,\n    .animate-cta-ring,\n    .animate-cta-ring::before,\n    .animate-fade-in,"
+    );
+    expect(`    .${CSS_CLASSES.ANIMATE_STEP_PULSE},`).toBe("    .animate-step-pulse,");
+    expect(`.${CSS_CLASSES.ANIMATE_RIPPLE},`).toBe(".animate-ripple,");
+    expect(`.${CSS_CLASSES.ANIMATE_TOOLTIP_IN},`).toBe(".animate-tooltip-in,");
+    expect(
+      `.${CSS_CLASSES.ANIMATE_CARD_ENTRANCE},\n    .${CSS_CLASSES.ANIMATE_TAG_ENTRANCE},`
+    ).toBe(".animate-card-entrance,\n    .animate-tag-entrance,");
+    expect(`.${CSS_CLASSES.ANIMATE_PULSE_SCALE},\n    .${CSS_CLASSES.ANIMATE_WARNING_ICON},`).toBe(
+      ".animate-pulse-scale,\n    .animate-warning-icon,"
+    );
+    expect(`.${CSS_CLASSES.ANIMATE_COMPACT_COUNTER_POP},`).toBe(".animate-compact-counter-pop,");
+    expect(`.${CSS_CLASSES.ANIMATE_LOGO_BREATHE},`).toBe(".animate-logo-breathe,");
+  });
+
+  it("pins ANIMATE_BANNER_* byte-identity to the tailwind.config.js animation keys", () => {
+    expect(`${CSS_CLASSES.ANIMATE_BANNER_ENTER}`).toBe("animate-banner-enter");
+    expect(`${CSS_CLASSES.ANIMATE_BANNER_EXIT}`).toBe("animate-banner-exit");
+  });
+});
+
 describe("ACCESSIBILITY_LABELS_SKIP", () => {
   it("defines the skip-to-main-content screen reader label", () => {
     expect(ACCESSIBILITY_LABELS_SKIP.SKIP_TO_MAIN_CONTENT).toBe("Skip to main content");

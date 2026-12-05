@@ -250,7 +250,7 @@ function CircularProgressComponent({
 
       {showPercentage && (
         <span
-          className="absolute text-xs font-semibold tabular-nums animate-fade-in"
+          className={`absolute text-xs font-semibold tabular-nums ${CSS_CLASSES.ANIMATE_FADE_IN}`}
           style={{ color }}
           aria-hidden={ARIA_HIDDEN_VALUES.TRUE}
         >
