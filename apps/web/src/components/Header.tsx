@@ -141,11 +141,11 @@ function HeaderComponent({
       <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
         <button
           onClick={scrollToTop}
-          className="flex items-center gap-3 animate-fade-in-left cursor-pointer
+          className={`flex items-center gap-3 ${CSS_CLASSES.ANIMATE_FADE_IN_LEFT} cursor-pointer
                        focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500/50
                        focus-visible:ring-offset-2 focus-visible:ring-offset-dark-950 rounded-xl
                        motion-safe:transition-transform motion-safe:duration-150
-                       motion-safe:hover:scale-102 motion-safe:active:scale-98"
+                       motion-safe:hover:scale-102 motion-safe:active:scale-98`}
           title={ACCESSIBILITY_LABELS.HEADER.BRAND_SCROLL_TO_TOP}
           // aria-describedby (not the experimental aria-description) so screen
           // readers reliably announce the scroll-to-top action when the brand
@@ -154,7 +154,9 @@ function HeaderComponent({
           // name computed from the button's visible text content.
           aria-describedby={DOM_ELEMENT_IDS.HEADER_BRAND_SCROLL_HINT}
         >
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-primary-500 to-accent-purple flex items-center justify-center animate-logo-breathe pointer-events-none">
+          <div
+            className={`w-10 h-10 rounded-xl bg-gradient-to-br from-primary-500 to-accent-purple flex items-center justify-center ${CSS_CLASSES.ANIMATE_LOGO_BREATHE} pointer-events-none`}
+          >
             <svg
               className="w-6 h-6 text-white"
               viewBox={SVG_ICON_DEFAULTS.VIEW_BOX}
@@ -180,7 +182,7 @@ function HeaderComponent({
         </span>
 
         <nav
-          className="flex items-center gap-2 animate-slide-in-right"
+          className={`flex items-center gap-2 ${CSS_CLASSES.ANIMATE_SLIDE_IN_RIGHT}`}
           aria-label={ACCESSIBILITY_LABELS.NAV.MAIN}
         >
           <SmartTooltip

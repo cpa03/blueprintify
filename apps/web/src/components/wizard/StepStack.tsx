@@ -134,7 +134,7 @@ const TechChip = memo(function TechChip({
       }}
       aria-pressed={isSelected}
       className={clsx(
-        `${CSS_CLASSES.TECH_CHIP} relative overflow-hidden animate-fade-in`,
+        `${CSS_CLASSES.TECH_CHIP} relative overflow-hidden ${CSS_CLASSES.ANIMATE_FADE_IN}`,
         isSelected && "selected",
         "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500/60 focus-visible:ring-offset-2 focus-visible:ring-offset-dark-950"
       )}
@@ -341,7 +341,7 @@ export const StepStack = memo(function StepStack({
       aria-disabled={!canProceed}
       aria-label={canProceed ? undefined : ACCESSIBILITY_LABELS.WIZARD_STACK.NEXT_DISABLED_ARIA}
       className={`btn-primary flex items-center gap-2 group ${
-        canProceed ? "animate-glow" : CSS_CLASSES.DISABLED_STATE
+        canProceed ? CSS_CLASSES.ANIMATE_GLOW : CSS_CLASSES.DISABLED_STATE
       } ${isShaking ? CSS_CLASSES.SHAKE_ANIMATION : ""}`}
       aria-keyshortcuts={getAriaShortcutKey(KEYBOARD_EVENT_KEYS.ENTER, MODIFIER_KEYS.CMD)}
     >

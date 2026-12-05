@@ -126,7 +126,7 @@ function ShowEditorButtonComponent({
       position={DIRECTION.LEFT}
     >
       <div
-        className={`group ${prefersReducedMotion ? "" : "animate-slide-up "}will-change-transform motion-safe:transition-transform motion-safe:duration-150 motion-safe:hover:scale-105 motion-safe:active:scale-95${showArrival ? ` ${CSS_CLASSES.ARRIVAL_POP}` : ""}`}
+        className={`group ${prefersReducedMotion ? "" : CSS_CLASSES.ANIMATE_SLIDE_UP + " "}will-change-transform motion-safe:transition-transform motion-safe:duration-150 motion-safe:hover:scale-105 motion-safe:active:scale-95${showArrival ? ` ${CSS_CLASSES.ARRIVAL_POP}` : ""}`}
       >
         <RippleButton
           onClick={onClick}
@@ -187,7 +187,7 @@ function ShowEditorButtonComponent({
             {isGenerating && (
               <>
                 <span
-                  className="ml-1.5 w-2 h-2 rounded-full bg-accent-emerald motion-safe:animate-pulse"
+                  className={`ml-1.5 w-2 h-2 rounded-full bg-accent-emerald ${CSS_CLASSES.MOTION_SAFE_ANIMATE_PULSE}`}
                   aria-hidden={ARIA_HIDDEN_VALUES.TRUE}
                 />
                 <span className={CSS_CLASSES.SR_ONLY} aria-live={ARIA_LIVE_VALUES.POLITE}>
@@ -202,7 +202,7 @@ function ShowEditorButtonComponent({
             )}
             <kbd
               aria-hidden={ARIA_HIDDEN_VALUES.TRUE}
-              className={`ml-2 ${CSS_CLASSES.KBD_SHORTCUT} animate-fade-in`}
+              className={`ml-2 ${CSS_CLASSES.KBD_SHORTCUT} ${CSS_CLASSES.ANIMATE_FADE_IN}`}
               style={{
                 animationDelay: `${ANIMATION_ENTRANCE_DELAYS.NEARLY_HALF}s`,
                 animationFillMode: ENTRANCE_STAGGER_DEFAULTS.FILL_MODE,
