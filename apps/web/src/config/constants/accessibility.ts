@@ -513,3 +513,66 @@ export const EDITOR_ANNOUNCER = {
 export const ACCESSIBILITY_EVENTS = {
   REDUCED_MOTION_CHANGE: "blueprintify:reduced-motion-change",
 } as const;
+
+// ============================================================================
+// Runtime Test IDs
+// ============================================================================
+
+/**
+ * Runtime `data-testid` values for screen-reader announcer live regions
+ * (Iteration 227).
+ *
+ * Pairing contract: the write side is a React `data-testid={...}` value in a
+ * component, while the read side flows through Testing Library's
+ * `getByTestId`/`findByTestId` in co-located test files. JSX requires a
+ * literal attribute *name* (`data-testid=` — Iteration 206/216 precedent),
+ * but the attribute *value* composes from this family. A typo on either side
+ * does not throw: the query returns null and the assertion fails only when
+ * the test runs — while the live region still renders and announces
+ * correctly at runtime, masking the drift. Multi-site families
+ * (`PASTE_TRUNCATION_ANNOUNCER` ×2 across StepInfo + StepFeatures) must stay
+ * identical across every call site or one step's announcer becomes
+ * unqueryable while the other still matches, with zero type errors.
+ * Flexy says: no bare data-testid value literals in runtime source where a
+ * constant family exists!
+ *
+ * Usage: import { TEST_IDS } from "../config/constants";
+ *        <div data-testid={TEST_IDS.FORM_READY_ANNOUNCER} …>
+ *        screen.getByTestId(TEST_IDS.FORM_READY_ANNOUNCER)
+ */
+export const TEST_IDS = {
+  /** StepFeatures clear-all assertive announcer live region. */
+  CLEAR_FEATURES_ANNOUNCER: "clear-features-announcer" as const,
+  /** Paste-truncation polite announcer — multi-site: StepInfo + StepFeatures. */
+  PASTE_TRUNCATION_ANNOUNCER: "paste-truncation-announcer" as const,
+  /** StepInfo form-ready polite announcer live region. */
+  FORM_READY_ANNOUNCER: "form-ready-announcer" as const,
+} as const;
+
+// ============================================================================
+// Data Attribute Selectors
+// ============================================================================
+
+/**
+ * Selector strings for runtime `querySelector` reads of `data-*` attributes
+ * (Iteration 227).
+ *
+ * Pairing contract: the write side is a React JSX attribute name in a
+ * component, while the read side flows through `document.querySelector` in
+ * runtime source. JSX requires a literal attribute name (Iteration 206/216
+ * precedent), so the write side stays a bare literal and is pinned
+ * byte-identical to these exact-value tests. A typo on either side does not
+ * throw: `querySelector` returns `null` and the optional-chained call
+ * silently no-ops — concretely, `EDITOR_TOGGLE` drift means the FAB never
+ * regains focus after the editor closes (WCAG 2.4.3 Focus Order regression)
+ * while the button still renders and clicks normally. Flexy says: no bare
+ * `[data-*]` selector string literals in querySelector/closest calls where
+ * a constant family exists!
+ *
+ * Usage: import { DATA_SELECTORS } from "../config/constants";
+ *        document.querySelector(DATA_SELECTORS.EDITOR_TOGGLE)?.focus()
+ */
+export const DATA_SELECTORS = {
+  /** ShowEditorButton FAB — pairs with the bare `data-editor-toggle` JSX write side. */
+  EDITOR_TOGGLE: "[data-editor-toggle]" as const,
+} as const;

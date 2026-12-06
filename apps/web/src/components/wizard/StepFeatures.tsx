@@ -66,6 +66,7 @@ import {
   CSS_CLASSES,
   DOM_ELEMENT_IDS,
   FOCUS_ANNOUNCER,
+  TEST_IDS,
 } from "../../config/constants";
 import { TRANSFORMS } from "../../config/theme";
 import { pageTransition, transitions, type AnimationDirection } from "../../utils/motion";
@@ -787,7 +788,7 @@ export const StepFeatures = memo(function StepFeatures({
         role={ARIA_ROLES.STATUS}
         aria-live={ARIA_LIVE_VALUES.ASSERTIVE}
         aria-atomic={ARIA_ATOMIC_VALUES.TRUE}
-        data-testid="clear-features-announcer"
+        data-testid={TEST_IDS.CLEAR_FEATURES_ANNOUNCER}
       >
         {clearAnnouncement}
       </div>
@@ -796,7 +797,7 @@ export const StepFeatures = memo(function StepFeatures({
         role={ARIA_ROLES.STATUS}
         aria-live={ARIA_LIVE_VALUES.POLITE}
         aria-atomic={ARIA_ATOMIC_VALUES.TRUE}
-        data-testid="paste-truncation-announcer"
+        data-testid={TEST_IDS.PASTE_TRUNCATION_ANNOUNCER}
       >
         {featurePaste.announcement}
       </div>

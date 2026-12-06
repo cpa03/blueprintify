@@ -58,6 +58,7 @@ import {
   DOM_ELEMENT_IDS,
   TOAST_MESSAGES,
   CONFIRM_DIALOG,
+  DATA_SELECTORS,
 } from "./config/constants";
 import { LAYOUT, BUTTON, ICON, SPINNER, SAFE_AREA } from "./config/styles";
 import { KEYBOARD_SHORTCUTS } from "./config/constants/keyboard";
@@ -220,7 +221,7 @@ function App(): JSX.Element {
     // focus the toggle button so keyboard/screen-reader users don't
     // lose their place in the document (WCAG 2.4.3 Focus Order).
     requestAnimationFrame(() => {
-      document.querySelector<HTMLButtonElement>("[data-editor-toggle]")?.focus();
+      document.querySelector<HTMLButtonElement>(DATA_SELECTORS.EDITOR_TOGGLE)?.focus();
     });
   }, []);
   const handleShowEditor = useCallback(() => setShowEditor(true), []);

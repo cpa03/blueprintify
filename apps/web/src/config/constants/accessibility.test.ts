@@ -4,6 +4,8 @@ import {
   ACCESSIBILITY_LABELS_SKIP,
   DOM_ELEMENT_IDS,
   DYNAMIC_ID_AFFIXES,
+  TEST_IDS,
+  DATA_SELECTORS,
 } from "./accessibility";
 
 describe("CSS_CLASSES — Iteration 185 additions", () => {
@@ -554,5 +556,49 @@ describe("DYNAMIC_ID_AFFIXES — Iteration 221", () => {
 
   it("keeps PANEL_SUFFIX byte-identical to the StepGenerating [id$=] selector fragment", () => {
     expect(`[id$="${DYNAMIC_ID_AFFIXES.PANEL_SUFFIX}"]`).toBe('[id$="-panel"]');
+  });
+});
+
+describe("TEST_IDS — Iteration 227", () => {
+  it("defines the 3 announcer test IDs with exact byte values", () => {
+    expect(TEST_IDS.CLEAR_FEATURES_ANNOUNCER).toBe("clear-features-announcer");
+    expect(TEST_IDS.PASTE_TRUNCATION_ANNOUNCER).toBe("paste-truncation-announcer");
+    expect(TEST_IDS.FORM_READY_ANNOUNCER).toBe("form-ready-announcer");
+  });
+
+  it("keeps every test ID unique so getByTestId never resolves the wrong live region", () => {
+    const values = Object.values(TEST_IDS);
+    expect(values).toHaveLength(3);
+    expect(new Set(values).size).toBe(3);
+  });
+
+  it("keeps every test ID lowercase kebab-case so Testing Library queries stay stable", () => {
+    for (const value of Object.values(TEST_IDS)) {
+      expect(value).toMatch(/^[a-z][a-z0-9]*(-[a-z0-9]+)*$/);
+    }
+  });
+
+  it("keeps PASTE_TRUNCATION_ANNOUNCER byte-identical across its StepInfo + StepFeatures multi-site writes", () => {
+    expect(TEST_IDS.PASTE_TRUNCATION_ANNOUNCER).toBe("paste-truncation-announcer");
+    expect(TEST_IDS.PASTE_TRUNCATION_ANNOUNCER).not.toBe(TEST_IDS.CLEAR_FEATURES_ANNOUNCER);
+    expect(TEST_IDS.PASTE_TRUNCATION_ANNOUNCER).not.toBe(TEST_IDS.FORM_READY_ANNOUNCER);
+  });
+});
+
+describe("DATA_SELECTORS — Iteration 227", () => {
+  it("defines EDITOR_TOGGLE with the exact [data-editor-toggle] byte value", () => {
+    expect(DATA_SELECTORS.EDITOR_TOGGLE).toBe("[data-editor-toggle]");
+  });
+
+  it("keeps every selector unique so querySelector reads never collide", () => {
+    const values = Object.values(DATA_SELECTORS);
+    expect(values).toHaveLength(1);
+    expect(new Set(values).size).toBe(1);
+  });
+
+  it("wraps EDITOR_TOGGLE in an attribute-selector bracket pair", () => {
+    expect(DATA_SELECTORS.EDITOR_TOGGLE.startsWith("[")).toBe(true);
+    expect(DATA_SELECTORS.EDITOR_TOGGLE.endsWith("]")).toBe(true);
+    expect(DATA_SELECTORS.EDITOR_TOGGLE).toMatch(/^\[data-[a-z-]+\]$/);
   });
 });

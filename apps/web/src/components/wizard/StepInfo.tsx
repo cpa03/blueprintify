@@ -80,6 +80,7 @@ import {
   CSS_CLASSES,
   FOCUS_ANNOUNCER,
   DOM_ELEMENT_IDS,
+  TEST_IDS,
 } from "../../config/constants";
 import { getScrollBehavior } from "../../utils/scroll";
 import { STEP_INFO_LABELS } from "../../config/constants/validation";
@@ -1025,7 +1026,7 @@ export const StepInfo = memo(function StepInfo({
         role={ARIA_ROLES.STATUS}
         aria-live={ARIA_LIVE_VALUES.POLITE}
         aria-atomic={ARIA_ATOMIC_VALUES.TRUE}
-        data-testid="form-ready-announcer"
+        data-testid={TEST_IDS.FORM_READY_ANNOUNCER}
       >
         {formReadyAnnouncement}
       </div>
@@ -1037,7 +1038,7 @@ export const StepInfo = memo(function StepInfo({
         role={ARIA_ROLES.STATUS}
         aria-live={ARIA_LIVE_VALUES.POLITE}
         aria-atomic={ARIA_ATOMIC_VALUES.TRUE}
-        data-testid="paste-truncation-announcer"
+        data-testid={TEST_IDS.PASTE_TRUNCATION_ANNOUNCER}
       >
         {pasteAnnouncement}
       </div>
