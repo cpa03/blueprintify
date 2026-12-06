@@ -58,6 +58,12 @@ describe("HeadingAnchor", () => {
     expect(button).not.toHaveAttribute("aria-hidden");
   });
 
+  it("pads the copy button to a 24×24 touch target (WCAG 2.2 SC 2.5.8)", () => {
+    render(<HeadingAnchor headingText="Installation">Installation</HeadingAnchor>);
+    const button = screen.getByTitle("Copy anchor link");
+    expect(button.className).toContain("p-1.5");
+  });
+
   it("keeps the anchor button visible without hover on hover-none devices", () => {
     const originalMatchMedia = window.matchMedia;
     window.matchMedia = vi.fn((query: string) => ({
