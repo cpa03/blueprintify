@@ -34,7 +34,7 @@ Deliberately skipped: test files (`RippleButton.test.tsx` `toHaveAttribute("data
 
 | PR # | Branch | Title |
 | ---- | ------ | ----- |
-| TBD (this PR) | `flexy/iteration-228-data-selectors` | refactor(flexy): centralize remaining runtime [data-*] selectors — data-autofocus, data-view-mode (Iteration 228) |
+| #4135 | `flexy/iteration-228-data-selectors` | refactor(flexy): centralize remaining runtime [data-*] selectors — data-autofocus, data-view-mode (Iteration 228) |
 
 ### ✅ Flexy Iteration 227: Centralize Runtime `data-testid` Value Literals & `[data-editor-toggle]` Read-Side Selector
 
