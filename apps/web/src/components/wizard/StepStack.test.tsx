@@ -25,6 +25,7 @@ import {
   MIN_REQUIREMENTS,
   VALIDATION_MESSAGES,
   TIMEOUTS,
+  CSS_CLASSES,
 } from "../../config/constants";
 import { ACCESSIBILITY_LABELS } from "../../config/constants/content";
 
@@ -80,6 +81,12 @@ vi.mock("../SmartTooltip", () => ({
   KeyboardShortcutTooltip: vi.fn(
     ({ children, shortcut: _s, description: _d, position: _p, modifier: _m }) => <>{children}</>
   ),
+  SmartTooltip: vi.fn(({ children, content }) => (
+    <>
+      {children}
+      <span data-testid="disabled-tooltip">{content}</span>
+    </>
+  )),
 }));
 
 vi.mock("../Icon", () => ({
@@ -381,5 +388,57 @@ describe("StepStack", () => {
     expect(
       screen.getByText(ACCESSIBILITY_LABELS.WIZARD_STACK.MINIMUM_MET_ANNOUNCEMENT)
     ).toBeInTheDocument();
+  });
+
+  // ======== Continue button aria-disabled (mirrors StepInfo) ========
+
+  it("marks the continue button aria-disabled (not natively disabled) when no tech is selected", () => {
+    render(<StepStack />);
+    const nextButton = screen.getByText(UI_CONTENT.WIZARD.STEP_STACK.NEXT_BUTTON).closest("button");
+    expect(nextButton).toHaveAttribute("aria-disabled", "true");
+    // Native `disabled` would remove the button from the tab order and drop
+    // keyboard focus to <body> (WCAG 2.4.3).
+    expect(nextButton).not.toBeDisabled();
+  });
+
+  it("keeps the continue button focusable when no tech is selected", () => {
+    render(<StepStack />);
+    const nextButton = screen
+      .getByText(UI_CONTENT.WIZARD.STEP_STACK.NEXT_BUTTON)
+      .closest("button") as HTMLButtonElement;
+    nextButton.focus();
+    expect(nextButton).toHaveFocus();
+  });
+
+  it("applies disabled visual styling while no tech is selected", () => {
+    render(<StepStack />);
+    const nextButton = screen.getByText(UI_CONTENT.WIZARD.STEP_STACK.NEXT_BUTTON).closest("button");
+    expect(nextButton?.className).toContain(CSS_CLASSES.DISABLED_STATE);
+  });
+
+  it("explains why the continue button is disabled via aria-label", () => {
+    render(<StepStack />);
+    const nextButton = screen.getByText(UI_CONTENT.WIZARD.STEP_STACK.NEXT_BUTTON).closest("button");
+    expect(nextButton).toHaveAttribute(
+      "aria-label",
+      ACCESSIBILITY_LABELS.WIZARD_STACK.NEXT_DISABLED_ARIA
+    );
+  });
+
+  it("shows the disabled-explanation tooltip when no tech is selected", () => {
+    render(<StepStack />);
+    expect(screen.getByTestId("disabled-tooltip")).toHaveTextContent(
+      ACCESSIBILITY_LABELS.WIZARD_STACK.NEXT_DISABLED_TOOLTIP
+    );
+  });
+
+  it("clears aria-disabled, label, styling and tooltip when a tech is selected", () => {
+    mockStore.techStack = [{ name: "React", category: "frontend" }];
+    render(<StepStack />);
+    const nextButton = screen.getByText(UI_CONTENT.WIZARD.STEP_STACK.NEXT_BUTTON).closest("button");
+    expect(nextButton).not.toHaveAttribute("aria-disabled", "true");
+    expect(nextButton).not.toHaveAttribute("aria-label");
+    expect(nextButton?.className).not.toContain(CSS_CLASSES.DISABLED_STATE);
+    expect(screen.queryByTestId("disabled-tooltip")).not.toBeInTheDocument();
   });
 });

@@ -106,7 +106,7 @@ function CharacterCounterComponent({
 
   const shakeClass = !shouldReduceMotion && showLimitShake ? CSS_CLASSES.SHAKE_ANIMATION : "";
   const pulseClass =
-    !shouldReduceMotion && shouldPulse && !showLimitShake ? "animate-pulse-scale" : "";
+    !shouldReduceMotion && shouldPulse && !showLimitShake ? CSS_CLASSES.ANIMATE_PULSE_SCALE : "";
   const celebrateClass =
     !shouldReduceMotion && showCelebrate ? CSS_CLASSES.COUNTER_CELEBRATE_POP : "";
 
@@ -140,7 +140,7 @@ function CharacterCounterComponent({
         <span className="text-dark-600">/{max}</span>
         {isAtLimit && (
           <span
-            className={`ml-1 inline-flex ${shouldReduceMotion ? "" : "animate-warning-icon"}`}
+            className={`ml-1 inline-flex ${shouldReduceMotion ? "" : CSS_CLASSES.ANIMATE_WARNING_ICON}`}
             aria-hidden={ARIA_HIDDEN_VALUES.TRUE}
           >
             <svg
@@ -259,7 +259,7 @@ function CharacterCounterCompactComponent({
       <span
         key={`compact-count-${current}`}
         className={`text-2xs tabular-nums inline-block ${
-          shouldReduceMotion ? "" : "animate-compact-counter-pop"
+          shouldReduceMotion ? "" : CSS_CLASSES.ANIMATE_COMPACT_COUNTER_POP
         } ${isDanger ? "text-accent-pink font-bold" : "text-dark-500"}`}
         aria-hidden={ARIA_HIDDEN_VALUES.TRUE}
       >

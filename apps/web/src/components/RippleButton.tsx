@@ -184,7 +184,7 @@ function RippleButtonComponent({
       {isLoading && (
         <span className={CSS_CLASSES.SPINNER_OVERLAY} aria-hidden={ARIA_HIDDEN_VALUES.TRUE}>
           <span
-            className={`${shouldReduceMotion ? "" : "animate-spin"} ${CSS_CLASSES.LOADING_SPINNER}`}
+            className={`${shouldReduceMotion ? "" : CSS_CLASSES.ANIMATE_SPIN} ${CSS_CLASSES.LOADING_SPINNER}`}
           />
         </span>
       )}
@@ -192,7 +192,7 @@ function RippleButtonComponent({
       {ripples.map((ripple) => (
         <span
           key={ripple.id}
-          className="absolute pointer-events-none rounded-full bg-white/30 animate-ripple"
+          className={`absolute pointer-events-none rounded-full bg-white/30 ${CSS_CLASSES.ANIMATE_RIPPLE}`}
           style={{
             width: RIPPLE_CONFIG.SIZE_PX,
             height: RIPPLE_CONFIG.SIZE_PX,
@@ -251,7 +251,7 @@ export function useRipple(): {
         {ripples.map((ripple) => (
           <span
             key={ripple.id}
-            className="absolute pointer-events-none rounded-full bg-white/30 animate-ripple"
+            className={`absolute pointer-events-none rounded-full bg-white/30 ${CSS_CLASSES.ANIMATE_RIPPLE}`}
             style={{
               width: RIPPLE_CONFIG.SIZE_PX,
               height: RIPPLE_CONFIG.SIZE_PX,

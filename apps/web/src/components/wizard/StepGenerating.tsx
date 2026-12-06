@@ -1141,7 +1141,7 @@ export const StepGenerating = memo(function StepGenerating({
                   {isCancelling ? (
                     <>
                       <div
-                        className="w-4 h-4 border-2 border-dark-400/30 border-t-dark-400 rounded-full animate-spin"
+                        className={`w-4 h-4 border-2 border-dark-400/30 border-t-dark-400 rounded-full ${CSS_CLASSES.ANIMATE_SPIN}`}
                         aria-hidden={ARIA_HIDDEN_VALUES.TRUE}
                       ></div>
                       {WIZARD_GENERATING_LABELS.CANCELLING_GENERATION}
