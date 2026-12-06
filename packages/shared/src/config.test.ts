@@ -5897,7 +5897,7 @@ describe("HTML_TEXT_DIRECTION (Flexy Iteration 214)", () => {
   });
 });
 
-describe("DOM_ATTRIBUTES (Flexy Iteration 216)", () => {
+describe("DOM_ATTRIBUTES (Flexy Iterations 216 + 228)", () => {
   it("should have exact attribute name values", () => {
     expect(DOM_ATTRIBUTES.HREF).toBe("href");
     expect(DOM_ATTRIBUTES.TAB_INDEX).toBe("tabindex");
@@ -5907,10 +5907,12 @@ describe("DOM_ATTRIBUTES (Flexy Iteration 216)", () => {
     expect(DOM_ATTRIBUTES.ARIA_LIVE).toBe("aria-live");
     expect(DOM_ATTRIBUTES.ARIA_ATOMIC).toBe("aria-atomic");
     expect(DOM_ATTRIBUTES.PAGE_HIDDEN).toBe("data-page-hidden");
+    expect(DOM_ATTRIBUTES.AUTOFOCUS).toBe("data-autofocus");
+    expect(DOM_ATTRIBUTES.VIEW_MODE).toBe("data-view-mode");
   });
 
-  it("should have 8 unique attribute names", () => {
-    expect(Object.keys(DOM_ATTRIBUTES).length).toBe(8);
+  it("should have 10 unique attribute names", () => {
+    expect(Object.keys(DOM_ATTRIBUTES).length).toBe(10);
     const values = Object.values(DOM_ATTRIBUTES);
     expect(new Set(values).size).toBe(values.length);
   });
