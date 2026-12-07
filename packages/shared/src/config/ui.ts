@@ -1720,6 +1720,12 @@ export const DOM_ATTRIBUTES = {
   /** Page-visibility flag on <html> — value supplied by DATA_BOOLEAN_VALUES; CSS
    *  pauses decorative animation loops while it reads "true" (issue #3622) */
   PAGE_HIDDEN: "data-page-hidden" as const,
+  /** Programmatic focus marker on RippleButton — value supplied by
+   *  AUTOFOCUS_VALUES (web); read side composes `[data-autofocus="…"]` selectors */
+  AUTOFOCUS: "data-autofocus" as const,
+  /** Editor view-mode radio marker — value supplied by VIEW_MODES; read side
+   *  composes `[data-view-mode="…"]` selectors for keyboard-nav focus restore */
+  VIEW_MODE: "data-view-mode" as const,
 } as const;
 
 /**

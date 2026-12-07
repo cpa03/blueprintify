@@ -6,6 +6,7 @@ import {
   DYNAMIC_ID_AFFIXES,
   TEST_IDS,
   DATA_SELECTORS,
+  AUTOFOCUS_VALUES,
 } from "./accessibility";
 
 describe("CSS_CLASSES — Iteration 185 additions", () => {
@@ -585,20 +586,47 @@ describe("TEST_IDS — Iteration 227", () => {
   });
 });
 
-describe("DATA_SELECTORS — Iteration 227", () => {
+describe("DATA_SELECTORS — Iterations 227 + 228", () => {
   it("defines EDITOR_TOGGLE with the exact [data-editor-toggle] byte value", () => {
     expect(DATA_SELECTORS.EDITOR_TOGGLE).toBe("[data-editor-toggle]");
   });
 
+  it('defines AUTOFOCUS_COMPLETE with the exact [data-autofocus="complete"] byte value', () => {
+    expect(DATA_SELECTORS.AUTOFOCUS_COMPLETE).toBe('[data-autofocus="complete"]');
+  });
+
+  it('defines AUTOFOCUS_ERROR with the exact [data-autofocus="error"] byte value', () => {
+    expect(DATA_SELECTORS.AUTOFOCUS_ERROR).toBe('[data-autofocus="error"]');
+  });
+
   it("keeps every selector unique so querySelector reads never collide", () => {
     const values = Object.values(DATA_SELECTORS);
-    expect(values).toHaveLength(1);
-    expect(new Set(values).size).toBe(1);
+    expect(values).toHaveLength(3);
+    expect(new Set(values).size).toBe(3);
   });
 
   it("wraps EDITOR_TOGGLE in an attribute-selector bracket pair", () => {
     expect(DATA_SELECTORS.EDITOR_TOGGLE.startsWith("[")).toBe(true);
     expect(DATA_SELECTORS.EDITOR_TOGGLE.endsWith("]")).toBe(true);
     expect(DATA_SELECTORS.EDITOR_TOGGLE).toMatch(/^\[data-[a-z-]+\]$/);
+  });
+
+  it("wraps AUTOFOCUS_COMPLETE and AUTOFOCUS_ERROR in an attribute-selector bracket pair with a quoted value", () => {
+    for (const selector of [DATA_SELECTORS.AUTOFOCUS_COMPLETE, DATA_SELECTORS.AUTOFOCUS_ERROR]) {
+      expect(selector.startsWith("[data-autofocus=")).toBe(true);
+      expect(selector.endsWith('"]')).toBe(true);
+      expect(selector).toMatch(/^\[data-autofocus="[a-z]+"\]$/);
+    }
+  });
+
+  it("keeps AUTOFOCUS_COMPLETE and AUTOFOCUS_ERROR distinct so complete/error focus targets never collide", () => {
+    expect(DATA_SELECTORS.AUTOFOCUS_COMPLETE).not.toBe(DATA_SELECTORS.AUTOFOCUS_ERROR);
+  });
+
+  it("byte-matches the historical bare literals so existing focus behavior is unchanged", () => {
+    expect(DATA_SELECTORS.AUTOFOCUS_COMPLETE).toBe(
+      `[data-autofocus="${AUTOFOCUS_VALUES.COMPLETE}"]`
+    );
+    expect(DATA_SELECTORS.AUTOFOCUS_ERROR).toBe(`[data-autofocus="${AUTOFOCUS_VALUES.ERROR}"]`);
   });
 });
