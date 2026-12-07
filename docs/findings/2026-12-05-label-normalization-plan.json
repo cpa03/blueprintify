@@ -1,0 +1,1066 @@
+{
+ "generated_at": "2026-12-05T00:00:00Z",
+ "generated_by": "scheduled pull workflow \u2014 ISSUE MANAGER MODE STEP 1 (not applied; token lacks issues:write)",
+ "rule": "exactly one category in [bug,enhancement,feature,docs,refactor,chore,test,ci,security]; exactly one priority in [P0,P1,P2,P3]; legacy labels preserved",
+ "count": 136,
+ "edits": [
+  {
+   "number": 846,
+   "add": [
+    "security",
+    "P2"
+   ],
+   "remove": []
+  },
+  {
+   "number": 847,
+   "add": [
+    "security",
+    "P2"
+   ],
+   "remove": []
+  },
+  {
+   "number": 848,
+   "add": [
+    "security",
+    "P2"
+   ],
+   "remove": []
+  },
+  {
+   "number": 849,
+   "add": [
+    "ci",
+    "P2"
+   ],
+   "remove": []
+  },
+  {
+   "number": 850,
+   "add": [
+    "security",
+    "P2"
+   ],
+   "remove": []
+  },
+  {
+   "number": 863,
+   "add": [],
+   "remove": [
+    "P3"
+   ]
+  },
+  {
+   "number": 865,
+   "add": [
+    "refactor",
+    "P2"
+   ],
+   "remove": []
+  },
+  {
+   "number": 866,
+   "add": [
+    "refactor",
+    "P2"
+   ],
+   "remove": []
+  },
+  {
+   "number": 867,
+   "add": [
+    "feature",
+    "P2"
+   ],
+   "remove": []
+  },
+  {
+   "number": 868,
+   "add": [
+    "feature",
+    "P2"
+   ],
+   "remove": []
+  },
+  {
+   "number": 869,
+   "add": [
+    "refactor",
+    "P2"
+   ],
+   "remove": []
+  },
+  {
+   "number": 870,
+   "add": [
+    "docs",
+    "P2"
+   ],
+   "remove": []
+  },
+  {
+   "number": 872,
+   "add": [
+    "test",
+    "P2"
+   ],
+   "remove": []
+  },
+  {
+   "number": 873,
+   "add": [
+    "chore",
+    "P3"
+   ],
+   "remove": []
+  },
+  {
+   "number": 874,
+   "add": [
+    "refactor",
+    "P3"
+   ],
+   "remove": []
+  },
+  {
+   "number": 875,
+   "add": [
+    "bug",
+    "P3"
+   ],
+   "remove": []
+  },
+  {
+   "number": 876,
+   "add": [
+    "feature",
+    "P2"
+   ],
+   "remove": []
+  },
+  {
+   "number": 877,
+   "add": [
+    "feature",
+    "P3"
+   ],
+   "remove": []
+  },
+  {
+   "number": 878,
+   "add": [
+    "feature",
+    "P3"
+   ],
+   "remove": []
+  },
+  {
+   "number": 879,
+   "add": [
+    "feature",
+    "P3"
+   ],
+   "remove": []
+  },
+  {
+   "number": 880,
+   "add": [
+    "refactor",
+    "P2"
+   ],
+   "remove": []
+  },
+  {
+   "number": 881,
+   "add": [
+    "refactor",
+    "P3"
+   ],
+   "remove": []
+  },
+  {
+   "number": 885,
+   "add": [
+    "refactor",
+    "P2"
+   ],
+   "remove": []
+  },
+  {
+   "number": 890,
+   "add": [
+    "P2"
+   ],
+   "remove": []
+  },
+  {
+   "number": 891,
+   "add": [
+    "P2"
+   ],
+   "remove": []
+  },
+  {
+   "number": 892,
+   "add": [
+    "P2"
+   ],
+   "remove": []
+  },
+  {
+   "number": 893,
+   "add": [
+    "feature",
+    "P2"
+   ],
+   "remove": []
+  },
+  {
+   "number": 894,
+   "add": [
+    "feature",
+    "P2"
+   ],
+   "remove": []
+  },
+  {
+   "number": 896,
+   "add": [
+    "refactor",
+    "P2"
+   ],
+   "remove": []
+  },
+  {
+   "number": 897,
+   "add": [
+    "feature",
+    "P2"
+   ],
+   "remove": []
+  },
+  {
+   "number": 899,
+   "add": [
+    "refactor",
+    "P3"
+   ],
+   "remove": []
+  },
+  {
+   "number": 900,
+   "add": [
+    "refactor",
+    "P3"
+   ],
+   "remove": []
+  },
+  {
+   "number": 905,
+   "add": [
+    "P2"
+   ],
+   "remove": []
+  },
+  {
+   "number": 906,
+   "add": [
+    "P2"
+   ],
+   "remove": []
+  },
+  {
+   "number": 908,
+   "add": [
+    "bug",
+    "P2"
+   ],
+   "remove": []
+  },
+  {
+   "number": 909,
+   "add": [
+    "bug",
+    "P2"
+   ],
+   "remove": []
+  },
+  {
+   "number": 910,
+   "add": [
+    "refactor",
+    "P2"
+   ],
+   "remove": []
+  },
+  {
+   "number": 911,
+   "add": [
+    "test",
+    "P2"
+   ],
+   "remove": []
+  },
+  {
+   "number": 912,
+   "add": [
+    "refactor",
+    "P2"
+   ],
+   "remove": []
+  },
+  {
+   "number": 913,
+   "add": [
+    "enhancement",
+    "P2"
+   ],
+   "remove": []
+  },
+  {
+   "number": 914,
+   "add": [
+    "docs",
+    "P2"
+   ],
+   "remove": []
+  },
+  {
+   "number": 915,
+   "add": [
+    "security",
+    "P2"
+   ],
+   "remove": []
+  },
+  {
+   "number": 916,
+   "add": [
+    "ci",
+    "P2"
+   ],
+   "remove": []
+  },
+  {
+   "number": 917,
+   "add": [
+    "test",
+    "P2"
+   ],
+   "remove": []
+  },
+  {
+   "number": 918,
+   "add": [
+    "test",
+    "P2"
+   ],
+   "remove": []
+  },
+  {
+   "number": 919,
+   "add": [
+    "refactor",
+    "P2"
+   ],
+   "remove": []
+  },
+  {
+   "number": 920,
+   "add": [
+    "feature",
+    "P2"
+   ],
+   "remove": []
+  },
+  {
+   "number": 921,
+   "add": [
+    "refactor",
+    "P2"
+   ],
+   "remove": []
+  },
+  {
+   "number": 924,
+   "add": [
+    "docs",
+    "P3"
+   ],
+   "remove": []
+  },
+  {
+   "number": 927,
+   "add": [
+    "enhancement",
+    "P2"
+   ],
+   "remove": []
+  },
+  {
+   "number": 928,
+   "add": [
+    "security",
+    "P2"
+   ],
+   "remove": []
+  },
+  {
+   "number": 930,
+   "add": [
+    "P2"
+   ],
+   "remove": []
+  },
+  {
+   "number": 934,
+   "add": [
+    "P2"
+   ],
+   "remove": []
+  },
+  {
+   "number": 935,
+   "add": [
+    "test",
+    "P1"
+   ],
+   "remove": []
+  },
+  {
+   "number": 936,
+   "add": [
+    "test",
+    "P1"
+   ],
+   "remove": []
+  },
+  {
+   "number": 947,
+   "add": [
+    "refactor",
+    "P2"
+   ],
+   "remove": []
+  },
+  {
+   "number": 951,
+   "add": [
+    "test",
+    "P2"
+   ],
+   "remove": []
+  },
+  {
+   "number": 953,
+   "add": [
+    "ci",
+    "P2"
+   ],
+   "remove": []
+  },
+  {
+   "number": 954,
+   "add": [
+    "test",
+    "P2"
+   ],
+   "remove": []
+  },
+  {
+   "number": 955,
+   "add": [
+    "P3"
+   ],
+   "remove": []
+  },
+  {
+   "number": 958,
+   "add": [
+    "P3"
+   ],
+   "remove": []
+  },
+  {
+   "number": 973,
+   "add": [
+    "P2"
+   ],
+   "remove": []
+  },
+  {
+   "number": 974,
+   "add": [
+    "P2"
+   ],
+   "remove": []
+  },
+  {
+   "number": 1014,
+   "add": [],
+   "remove": [
+    "enhancement"
+   ]
+  },
+  {
+   "number": 1015,
+   "add": [
+    "P2"
+   ],
+   "remove": []
+  },
+  {
+   "number": 1016,
+   "add": [
+    "P3"
+   ],
+   "remove": []
+  },
+  {
+   "number": 1019,
+   "add": [
+    "P2"
+   ],
+   "remove": []
+  },
+  {
+   "number": 1046,
+   "add": [
+    "P2"
+   ],
+   "remove": []
+  },
+  {
+   "number": 1049,
+   "add": [
+    "ci",
+    "P2"
+   ],
+   "remove": []
+  },
+  {
+   "number": 1051,
+   "add": [
+    "refactor",
+    "P3"
+   ],
+   "remove": []
+  },
+  {
+   "number": 1052,
+   "add": [
+    "refactor",
+    "P3"
+   ],
+   "remove": []
+  },
+  {
+   "number": 1053,
+   "add": [
+    "test",
+    "P2"
+   ],
+   "remove": []
+  },
+  {
+   "number": 1054,
+   "add": [
+    "chore",
+    "P3"
+   ],
+   "remove": []
+  },
+  {
+   "number": 1084,
+   "add": [],
+   "remove": [
+    "enhancement"
+   ]
+  },
+  {
+   "number": 1088,
+   "add": [],
+   "remove": [
+    "enhancement"
+   ]
+  },
+  {
+   "number": 1116,
+   "add": [
+    "P3"
+   ],
+   "remove": []
+  },
+  {
+   "number": 1117,
+   "add": [
+    "P3"
+   ],
+   "remove": []
+  },
+  {
+   "number": 1118,
+   "add": [
+    "P3"
+   ],
+   "remove": []
+  },
+  {
+   "number": 1141,
+   "add": [
+    "P2"
+   ],
+   "remove": []
+  },
+  {
+   "number": 1142,
+   "add": [
+    "P3"
+   ],
+   "remove": []
+  },
+  {
+   "number": 1143,
+   "add": [
+    "P3"
+   ],
+   "remove": []
+  },
+  {
+   "number": 1161,
+   "add": [
+    "P2"
+   ],
+   "remove": []
+  },
+  {
+   "number": 1163,
+   "add": [
+    "P2"
+   ],
+   "remove": []
+  },
+  {
+   "number": 1165,
+   "add": [
+    "P2"
+   ],
+   "remove": []
+  },
+  {
+   "number": 1166,
+   "add": [
+    "P3"
+   ],
+   "remove": []
+  },
+  {
+   "number": 1167,
+   "add": [
+    "P3"
+   ],
+   "remove": []
+  },
+  {
+   "number": 3554,
+   "add": [
+    "bug",
+    "P1"
+   ],
+   "remove": []
+  },
+  {
+   "number": 3555,
+   "add": [
+    "security",
+    "P1"
+   ],
+   "remove": []
+  },
+  {
+   "number": 3556,
+   "add": [
+    "refactor",
+    "P1"
+   ],
+   "remove": []
+  },
+  {
+   "number": 3557,
+   "add": [
+    "security",
+    "P1"
+   ],
+   "remove": []
+  },
+  {
+   "number": 3558,
+   "add": [
+    "security",
+    "P1"
+   ],
+   "remove": []
+  },
+  {
+   "number": 3559,
+   "add": [
+    "security",
+    "P1"
+   ],
+   "remove": []
+  },
+  {
+   "number": 3560,
+   "add": [
+    "bug",
+    "P1"
+   ],
+   "remove": []
+  },
+  {
+   "number": 3561,
+   "add": [
+    "bug",
+    "P3"
+   ],
+   "remove": []
+  },
+  {
+   "number": 3562,
+   "add": [
+    "bug",
+    "P3"
+   ],
+   "remove": []
+  },
+  {
+   "number": 3563,
+   "add": [
+    "bug",
+    "P3"
+   ],
+   "remove": []
+  },
+  {
+   "number": 3564,
+   "add": [
+    "bug",
+    "P1"
+   ],
+   "remove": []
+  },
+  {
+   "number": 3565,
+   "add": [
+    "refactor",
+    "P3"
+   ],
+   "remove": []
+  },
+  {
+   "number": 3566,
+   "add": [
+    "bug",
+    "P1"
+   ],
+   "remove": []
+  },
+  {
+   "number": 3567,
+   "add": [
+    "bug",
+    "P1"
+   ],
+   "remove": []
+  },
+  {
+   "number": 3568,
+   "add": [
+    "refactor",
+    "P1"
+   ],
+   "remove": []
+  },
+  {
+   "number": 3569,
+   "add": [
+    "security",
+    "P1"
+   ],
+   "remove": []
+  },
+  {
+   "number": 3570,
+   "add": [
+    "bug",
+    "P1"
+   ],
+   "remove": []
+  },
+  {
+   "number": 3571,
+   "add": [
+    "security",
+    "P1"
+   ],
+   "remove": []
+  },
+  {
+   "number": 3572,
+   "add": [
+    "bug",
+    "P1"
+   ],
+   "remove": []
+  },
+  {
+   "number": 3573,
+   "add": [
+    "security",
+    "P1"
+   ],
+   "remove": []
+  },
+  {
+   "number": 3574,
+   "add": [
+    "security",
+    "P1"
+   ],
+   "remove": []
+  },
+  {
+   "number": 3575,
+   "add": [
+    "bug",
+    "P1"
+   ],
+   "remove": []
+  },
+  {
+   "number": 3576,
+   "add": [
+    "refactor",
+    "P3"
+   ],
+   "remove": []
+  },
+  {
+   "number": 3577,
+   "add": [
+    "refactor",
+    "P3"
+   ],
+   "remove": []
+  },
+  {
+   "number": 3578,
+   "add": [
+    "refactor",
+    "P3"
+   ],
+   "remove": []
+  },
+  {
+   "number": 3579,
+   "add": [
+    "refactor",
+    "P3"
+   ],
+   "remove": []
+  },
+  {
+   "number": 3580,
+   "add": [
+    "bug",
+    "P1"
+   ],
+   "remove": []
+  },
+  {
+   "number": 3581,
+   "add": [
+    "refactor",
+    "P3"
+   ],
+   "remove": []
+  },
+  {
+   "number": 3582,
+   "add": [
+    "bug",
+    "P3"
+   ],
+   "remove": []
+  },
+  {
+   "number": 3583,
+   "add": [
+    "security",
+    "P1"
+   ],
+   "remove": []
+  },
+  {
+   "number": 3584,
+   "add": [
+    "bug",
+    "P3"
+   ],
+   "remove": []
+  },
+  {
+   "number": 3585,
+   "add": [
+    "refactor",
+    "P3"
+   ],
+   "remove": []
+  },
+  {
+   "number": 3586,
+   "add": [
+    "bug",
+    "P3"
+   ],
+   "remove": []
+  },
+  {
+   "number": 3587,
+   "add": [
+    "security",
+    "P3"
+   ],
+   "remove": []
+  },
+  {
+   "number": 3588,
+   "add": [
+    "security",
+    "P1"
+   ],
+   "remove": []
+  },
+  {
+   "number": 3589,
+   "add": [
+    "bug",
+    "P3"
+   ],
+   "remove": []
+  },
+  {
+   "number": 3591,
+   "add": [
+    "bug",
+    "P1"
+   ],
+   "remove": []
+  },
+  {
+   "number": 3592,
+   "add": [
+    "bug",
+    "P3"
+   ],
+   "remove": []
+  },
+  {
+   "number": 3594,
+   "add": [
+    "bug",
+    "P3"
+   ],
+   "remove": []
+  },
+  {
+   "number": 3595,
+   "add": [
+    "bug",
+    "P3"
+   ],
+   "remove": []
+  },
+  {
+   "number": 3596,
+   "add": [
+    "bug",
+    "P3"
+   ],
+   "remove": []
+  },
+  {
+   "number": 3598,
+   "add": [
+    "refactor",
+    "P3"
+   ],
+   "remove": []
+  },
+  {
+   "number": 3600,
+   "add": [
+    "refactor",
+    "P3"
+   ],
+   "remove": []
+  },
+  {
+   "number": 3601,
+   "add": [
+    "bug",
+    "P3"
+   ],
+   "remove": []
+  },
+  {
+   "number": 3602,
+   "add": [
+    "refactor",
+    "P3"
+   ],
+   "remove": []
+  },
+  {
+   "number": 3603,
+   "add": [
+    "refactor",
+    "P3"
+   ],
+   "remove": []
+  },
+  {
+   "number": 3604,
+   "add": [
+    "refactor",
+    "P3"
+   ],
+   "remove": []
+  },
+  {
+   "number": 3605,
+   "add": [
+    "refactor",
+    "P3"
+   ],
+   "remove": []
+  },
+  {
+   "number": 3607,
+   "add": [
+    "refactor",
+    "P3"
+   ],
+   "remove": []
+  },
+  {
+   "number": 3622,
+   "add": [
+    "bug",
+    "P1"
+   ],
+   "remove": []
+  }
+ ]
+}

@@ -131,6 +131,7 @@ import {
   SCROLL_INTO_VIEW_BLOCK,
   ACCESSIBILITY_LABELS,
   AUTOFOCUS_VALUES,
+  DATA_SELECTORS,
   CSS_CLASSES,
   GENERATION_STAT_LABELS,
   GENERATION_ANNOUNCER,
@@ -300,9 +301,7 @@ export const StepGenerating = memo(function StepGenerating({
     if (isComplete && !wasComplete.current) {
       // Small delay to let the spring animation settle before focusing
       requestAnimationFrame(() => {
-        const btn = document.querySelector<HTMLButtonElement>(
-          `[data-autofocus="${AUTOFOCUS_VALUES.COMPLETE}"]`
-        );
+        const btn = document.querySelector<HTMLButtonElement>(DATA_SELECTORS.AUTOFOCUS_COMPLETE);
         btn?.focus();
       });
     }
@@ -314,9 +313,7 @@ export const StepGenerating = memo(function StepGenerating({
   useEffect(() => {
     if (isError && !wasError.current) {
       requestAnimationFrame(() => {
-        const btn = document.querySelector<HTMLButtonElement>(
-          `[data-autofocus="${AUTOFOCUS_VALUES.ERROR}"]`
-        );
+        const btn = document.querySelector<HTMLButtonElement>(DATA_SELECTORS.AUTOFOCUS_ERROR);
         btn?.focus();
       });
     }
@@ -1141,7 +1138,7 @@ export const StepGenerating = memo(function StepGenerating({
                   {isCancelling ? (
                     <>
                       <div
-                        className="w-4 h-4 border-2 border-dark-400/30 border-t-dark-400 rounded-full animate-spin"
+                        className={`w-4 h-4 border-2 border-dark-400/30 border-t-dark-400 rounded-full ${CSS_CLASSES.ANIMATE_SPIN}`}
                         aria-hidden={ARIA_HIDDEN_VALUES.TRUE}
                       ></div>
                       {WIZARD_GENERATING_LABELS.CANCELLING_GENERATION}

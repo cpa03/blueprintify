@@ -21,7 +21,7 @@ import {
   DATA_BOOLEAN_VALUES,
   TOOLTIP_STATE_VALUES,
 } from "@blueprint/shared";
-import { TOOLTIP_CONFIG } from "../config/constants";
+import { TOOLTIP_CONFIG, CSS_CLASSES } from "../config/constants";
 import { formatShortcut } from "../lib/platform";
 import { useReducedMotion } from "../hooks/useReducedMotion";
 import { Icon } from "./Icon";
@@ -325,7 +325,7 @@ function SmartTooltipComponent({
           data-reduced-motion={
             prefersReducedMotion ? DATA_BOOLEAN_VALUES.TRUE : DATA_BOOLEAN_VALUES.FALSE
           }
-          className={`absolute ${positionStyle.container} z-50 pointer-events-none animate-tooltip-in ${className}`}
+          className={`absolute ${positionStyle.container} z-50 pointer-events-none ${CSS_CLASSES.ANIMATE_TOOLTIP_IN} ${className}`}
           style={{ maxWidth }}
         >
           <div

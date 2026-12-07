@@ -4,6 +4,9 @@ import {
   ACCESSIBILITY_LABELS_SKIP,
   DOM_ELEMENT_IDS,
   DYNAMIC_ID_AFFIXES,
+  TEST_IDS,
+  DATA_SELECTORS,
+  AUTOFOCUS_VALUES,
 } from "./accessibility";
 
 describe("CSS_CLASSES — Iteration 185 additions", () => {
@@ -345,6 +348,131 @@ describe("CSS_CLASSES animation/effect family — Iteration 225", () => {
   });
 });
 
+describe("CSS_CLASSES animate-* family — Iteration 226", () => {
+  const ANIMATE_FAMILY = [
+    CSS_CLASSES.ANIMATE_FADE_IN,
+    CSS_CLASSES.ANIMATE_FADE_IN_LEFT,
+    CSS_CLASSES.ANIMATE_BANNER_ENTER,
+    CSS_CLASSES.ANIMATE_BANNER_EXIT,
+    CSS_CLASSES.ANIMATE_PING,
+    CSS_CLASSES.ANIMATE_SPIN,
+    CSS_CLASSES.ANIMATE_RIPPLE,
+    CSS_CLASSES.ANIMATE_TOOLTIP_IN,
+    CSS_CLASSES.ANIMATE_PULSE_SCALE,
+    CSS_CLASSES.ANIMATE_WARNING_ICON,
+    CSS_CLASSES.ANIMATE_COMPACT_COUNTER_POP,
+    CSS_CLASSES.ANIMATE_CARD_ENTRANCE,
+    CSS_CLASSES.ANIMATE_TAG_ENTRANCE,
+    CSS_CLASSES.ANIMATE_GLOW,
+    CSS_CLASSES.ANIMATE_SLIDE_UP,
+    CSS_CLASSES.ANIMATE_PULSE,
+    CSS_CLASSES.MOTION_SAFE_ANIMATE_PULSE,
+    CSS_CLASSES.ANIMATE_LOGO_BREATHE,
+    CSS_CLASSES.ANIMATE_SLIDE_IN_RIGHT,
+    CSS_CLASSES.ANIMATE_SLIDE_OUT_RIGHT,
+    CSS_CLASSES.ANIMATE_SLIDE_OUT_UP,
+    CSS_CLASSES.ANIMATE_STEP_PULSE,
+    CSS_CLASSES.ANIMATE_CTA_RING,
+  ];
+
+  it("defines the 23 animate-* class names with exact byte values", () => {
+    expect(CSS_CLASSES.ANIMATE_FADE_IN).toBe("animate-fade-in");
+    expect(CSS_CLASSES.ANIMATE_FADE_IN_LEFT).toBe("animate-fade-in-left");
+    expect(CSS_CLASSES.ANIMATE_BANNER_ENTER).toBe("animate-banner-enter");
+    expect(CSS_CLASSES.ANIMATE_BANNER_EXIT).toBe("animate-banner-exit");
+    expect(CSS_CLASSES.ANIMATE_PING).toBe("animate-ping");
+    expect(CSS_CLASSES.ANIMATE_SPIN).toBe("animate-spin");
+    expect(CSS_CLASSES.ANIMATE_RIPPLE).toBe("animate-ripple");
+    expect(CSS_CLASSES.ANIMATE_TOOLTIP_IN).toBe("animate-tooltip-in");
+    expect(CSS_CLASSES.ANIMATE_PULSE_SCALE).toBe("animate-pulse-scale");
+    expect(CSS_CLASSES.ANIMATE_WARNING_ICON).toBe("animate-warning-icon");
+    expect(CSS_CLASSES.ANIMATE_COMPACT_COUNTER_POP).toBe("animate-compact-counter-pop");
+    expect(CSS_CLASSES.ANIMATE_CARD_ENTRANCE).toBe("animate-card-entrance");
+    expect(CSS_CLASSES.ANIMATE_TAG_ENTRANCE).toBe("animate-tag-entrance");
+    expect(CSS_CLASSES.ANIMATE_GLOW).toBe("animate-glow");
+    expect(CSS_CLASSES.ANIMATE_SLIDE_UP).toBe("animate-slide-up");
+    expect(CSS_CLASSES.ANIMATE_PULSE).toBe("animate-pulse");
+    expect(CSS_CLASSES.MOTION_SAFE_ANIMATE_PULSE).toBe("motion-safe:animate-pulse");
+    expect(CSS_CLASSES.ANIMATE_LOGO_BREATHE).toBe("animate-logo-breathe");
+    expect(CSS_CLASSES.ANIMATE_SLIDE_IN_RIGHT).toBe("animate-slide-in-right");
+    expect(CSS_CLASSES.ANIMATE_SLIDE_OUT_RIGHT).toBe("animate-slide-out-right");
+    expect(CSS_CLASSES.ANIMATE_SLIDE_OUT_UP).toBe("animate-slide-out-up");
+    expect(CSS_CLASSES.ANIMATE_STEP_PULSE).toBe("animate-step-pulse");
+    expect(CSS_CLASSES.ANIMATE_CTA_RING).toBe("animate-cta-ring");
+  });
+
+  it("keeps every animate-* class unique so multi-site families never drift into collisions", () => {
+    expect(ANIMATE_FAMILY).toHaveLength(23);
+    expect(new Set(ANIMATE_FAMILY).size).toBe(23);
+  });
+
+  it("marks every animate-* class as a lowercase class token (optional motion-safe: variant prefix)", () => {
+    for (const value of ANIMATE_FAMILY) {
+      expect(value).toMatch(/^(?:motion-safe:)?[a-z][a-z0-9-]*$/);
+    }
+  });
+
+  it("pins ANIMATE_FADE_IN byte-identity for the multi-site App/TemplateGrid/StepIndicator family", () => {
+    expect(
+      `min-h-screen flex items-center justify-center bg-dark-900 p-4 ${CSS_CLASSES.ANIMATE_FADE_IN}`
+    ).toBe("min-h-screen flex items-center justify-center bg-dark-900 p-4 animate-fade-in");
+    expect(`relative group ${CSS_CLASSES.ANIMATE_FADE_IN} shrink-0`).toBe(
+      "relative group animate-fade-in shrink-0"
+    );
+    expect(`tabular-nums ${CSS_CLASSES.ANIMATE_FADE_IN}`).toBe("tabular-nums animate-fade-in");
+  });
+
+  it("pins ANIMATE_SPIN / ANIMATE_GLOW multi-site byte-identity", () => {
+    expect(`rounded-full ${CSS_CLASSES.ANIMATE_SPIN}`).toBe("rounded-full animate-spin");
+    expect(`group ${CSS_CLASSES.ANIMATE_GLOW}`).toBe("group animate-glow");
+    expect(
+      `btn-primary flex items-center gap-2 ${CSS_CLASSES.ANIMATE_GLOW} ${CSS_CLASSES.ANIMATE_CTA_RING}`
+    ).toBe("btn-primary flex items-center gap-2 animate-glow animate-cta-ring");
+  });
+
+  it("pins MOTION_SAFE_ANIMATE_PULSE bare-token byte-identity to the Tailwind animate-pulse utility", () => {
+    const variantPrefix = "motion-safe:";
+    expect(CSS_CLASSES.MOTION_SAFE_ANIMATE_PULSE.startsWith(variantPrefix)).toBe(true);
+    expect(CSS_CLASSES.MOTION_SAFE_ANIMATE_PULSE.slice(variantPrefix.length)).toBe("animate-pulse");
+    expect(`bg-accent-emerald ${CSS_CLASSES.MOTION_SAFE_ANIMATE_PULSE}`).toBe(
+      "bg-accent-emerald motion-safe:animate-pulse"
+    );
+  });
+
+  it("pins ANIMATE_SLIDE_UP / ANIMATE_SLIDE_OUT_* byte-identity for App entrance/exit ternaries", () => {
+    expect(`${CSS_CLASSES.ANIMATE_SLIDE_UP}`).toBe("animate-slide-up");
+    expect(`hero-subtitle ${CSS_CLASSES.ANIMATE_SLIDE_UP}`).toBe("hero-subtitle animate-slide-up");
+    expect(CSS_CLASSES.ANIMATE_SLIDE_OUT_UP).toBe("animate-slide-out-up");
+    expect(CSS_CLASSES.ANIMATE_SLIDE_OUT_RIGHT).toBe("animate-slide-out-right");
+    expect(CSS_CLASSES.ANIMATE_SLIDE_IN_RIGHT).toBe("animate-slide-in-right");
+    expect(CSS_CLASSES.ANIMATE_FADE_IN).toBe("animate-fade-in");
+  });
+
+  it("pins the family byte-identity to the index.css reduced-motion disable selector group", () => {
+    expect(
+      `.${CSS_CLASSES.ANIMATE_GLOW},\n    .${CSS_CLASSES.ANIMATE_CTA_RING},\n    .${CSS_CLASSES.ANIMATE_CTA_RING}::before,\n    .${CSS_CLASSES.ANIMATE_FADE_IN},`
+    ).toBe(
+      ".animate-glow,\n    .animate-cta-ring,\n    .animate-cta-ring::before,\n    .animate-fade-in,"
+    );
+    expect(`    .${CSS_CLASSES.ANIMATE_STEP_PULSE},`).toBe("    .animate-step-pulse,");
+    expect(`.${CSS_CLASSES.ANIMATE_RIPPLE},`).toBe(".animate-ripple,");
+    expect(`.${CSS_CLASSES.ANIMATE_TOOLTIP_IN},`).toBe(".animate-tooltip-in,");
+    expect(
+      `.${CSS_CLASSES.ANIMATE_CARD_ENTRANCE},\n    .${CSS_CLASSES.ANIMATE_TAG_ENTRANCE},`
+    ).toBe(".animate-card-entrance,\n    .animate-tag-entrance,");
+    expect(`.${CSS_CLASSES.ANIMATE_PULSE_SCALE},\n    .${CSS_CLASSES.ANIMATE_WARNING_ICON},`).toBe(
+      ".animate-pulse-scale,\n    .animate-warning-icon,"
+    );
+    expect(`.${CSS_CLASSES.ANIMATE_COMPACT_COUNTER_POP},`).toBe(".animate-compact-counter-pop,");
+    expect(`.${CSS_CLASSES.ANIMATE_LOGO_BREATHE},`).toBe(".animate-logo-breathe,");
+  });
+
+  it("pins ANIMATE_BANNER_* byte-identity to the tailwind.config.js animation keys", () => {
+    expect(`${CSS_CLASSES.ANIMATE_BANNER_ENTER}`).toBe("animate-banner-enter");
+    expect(`${CSS_CLASSES.ANIMATE_BANNER_EXIT}`).toBe("animate-banner-exit");
+  });
+});
+
 describe("ACCESSIBILITY_LABELS_SKIP", () => {
   it("defines the skip-to-main-content screen reader label", () => {
     expect(ACCESSIBILITY_LABELS_SKIP.SKIP_TO_MAIN_CONTENT).toBe("Skip to main content");
@@ -429,5 +557,76 @@ describe("DYNAMIC_ID_AFFIXES — Iteration 221", () => {
 
   it("keeps PANEL_SUFFIX byte-identical to the StepGenerating [id$=] selector fragment", () => {
     expect(`[id$="${DYNAMIC_ID_AFFIXES.PANEL_SUFFIX}"]`).toBe('[id$="-panel"]');
+  });
+});
+
+describe("TEST_IDS — Iteration 227", () => {
+  it("defines the 3 announcer test IDs with exact byte values", () => {
+    expect(TEST_IDS.CLEAR_FEATURES_ANNOUNCER).toBe("clear-features-announcer");
+    expect(TEST_IDS.PASTE_TRUNCATION_ANNOUNCER).toBe("paste-truncation-announcer");
+    expect(TEST_IDS.FORM_READY_ANNOUNCER).toBe("form-ready-announcer");
+  });
+
+  it("keeps every test ID unique so getByTestId never resolves the wrong live region", () => {
+    const values = Object.values(TEST_IDS);
+    expect(values).toHaveLength(3);
+    expect(new Set(values).size).toBe(3);
+  });
+
+  it("keeps every test ID lowercase kebab-case so Testing Library queries stay stable", () => {
+    for (const value of Object.values(TEST_IDS)) {
+      expect(value).toMatch(/^[a-z][a-z0-9]*(-[a-z0-9]+)*$/);
+    }
+  });
+
+  it("keeps PASTE_TRUNCATION_ANNOUNCER byte-identical across its StepInfo + StepFeatures multi-site writes", () => {
+    expect(TEST_IDS.PASTE_TRUNCATION_ANNOUNCER).toBe("paste-truncation-announcer");
+    expect(TEST_IDS.PASTE_TRUNCATION_ANNOUNCER).not.toBe(TEST_IDS.CLEAR_FEATURES_ANNOUNCER);
+    expect(TEST_IDS.PASTE_TRUNCATION_ANNOUNCER).not.toBe(TEST_IDS.FORM_READY_ANNOUNCER);
+  });
+});
+
+describe("DATA_SELECTORS — Iterations 227 + 228", () => {
+  it("defines EDITOR_TOGGLE with the exact [data-editor-toggle] byte value", () => {
+    expect(DATA_SELECTORS.EDITOR_TOGGLE).toBe("[data-editor-toggle]");
+  });
+
+  it('defines AUTOFOCUS_COMPLETE with the exact [data-autofocus="complete"] byte value', () => {
+    expect(DATA_SELECTORS.AUTOFOCUS_COMPLETE).toBe('[data-autofocus="complete"]');
+  });
+
+  it('defines AUTOFOCUS_ERROR with the exact [data-autofocus="error"] byte value', () => {
+    expect(DATA_SELECTORS.AUTOFOCUS_ERROR).toBe('[data-autofocus="error"]');
+  });
+
+  it("keeps every selector unique so querySelector reads never collide", () => {
+    const values = Object.values(DATA_SELECTORS);
+    expect(values).toHaveLength(3);
+    expect(new Set(values).size).toBe(3);
+  });
+
+  it("wraps EDITOR_TOGGLE in an attribute-selector bracket pair", () => {
+    expect(DATA_SELECTORS.EDITOR_TOGGLE.startsWith("[")).toBe(true);
+    expect(DATA_SELECTORS.EDITOR_TOGGLE.endsWith("]")).toBe(true);
+    expect(DATA_SELECTORS.EDITOR_TOGGLE).toMatch(/^\[data-[a-z-]+\]$/);
+  });
+
+  it("wraps AUTOFOCUS_COMPLETE and AUTOFOCUS_ERROR in an attribute-selector bracket pair with a quoted value", () => {
+    for (const selector of [DATA_SELECTORS.AUTOFOCUS_COMPLETE, DATA_SELECTORS.AUTOFOCUS_ERROR]) {
+      expect(selector.startsWith("[data-autofocus=")).toBe(true);
+      expect(selector.endsWith('"]')).toBe(true);
+      expect(selector).toMatch(/^\[data-autofocus="[a-z]+"\]$/);
+    }
+  });
+
+  it("keeps AUTOFOCUS_COMPLETE and AUTOFOCUS_ERROR distinct so complete/error focus targets never collide", () => {
+    expect(DATA_SELECTORS.AUTOFOCUS_COMPLETE).not.toBe(DATA_SELECTORS.AUTOFOCUS_ERROR);
+  });
+
+  it("byte-matches the historical bare literals so existing focus behavior is unchanged", () => {
+    expect(DATA_SELECTORS.AUTOFOCUS_COMPLETE).toBe(
+      `[data-autofocus="${AUTOFOCUS_VALUES.COMPLETE}"]`
+    );
+    expect(DATA_SELECTORS.AUTOFOCUS_ERROR).toBe(`[data-autofocus="${AUTOFOCUS_VALUES.ERROR}"]`);
   });
 });

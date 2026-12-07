@@ -508,7 +508,7 @@ export const StepReview = memo(function StepReview({
                 className={
                   shouldReduceMotion
                     ? `${CSS_CLASSES.KBD_SHORTCUT}`
-                    : `${CSS_CLASSES.KBD_SHORTCUT} animate-fade-in`
+                    : `${CSS_CLASSES.KBD_SHORTCUT} ${CSS_CLASSES.ANIMATE_FADE_IN}`
                 }
                 style={
                   shouldReduceMotion
@@ -558,7 +558,7 @@ export const StepReview = memo(function StepReview({
                         className={
                           shouldReduceMotion
                             ? "w-5 h-5 border-2 border-white/30 border-t-white rounded-full"
-                            : "w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin"
+                            : `w-5 h-5 border-2 border-white/30 border-t-white rounded-full ${CSS_CLASSES.ANIMATE_SPIN}`
                         }
                       ></div>
                       Generating...
@@ -601,7 +601,7 @@ export const StepReview = memo(function StepReview({
                   className={
                     shouldReduceMotion
                       ? "btn-primary flex items-center gap-2"
-                      : "btn-primary flex items-center gap-2 animate-glow animate-cta-ring"
+                      : `btn-primary flex items-center gap-2 ${CSS_CLASSES.ANIMATE_GLOW} ${CSS_CLASSES.ANIMATE_CTA_RING}`
                   }
                   aria-keyshortcuts={getAriaShortcutKey(
                     KEYBOARD_EVENT_KEYS.ENTER,
@@ -626,7 +626,7 @@ export const StepReview = memo(function StepReview({
                     className={
                       shouldReduceMotion
                         ? `ml-2 ${CSS_CLASSES.KBD_SHORTCUT}`
-                        : `ml-2 ${CSS_CLASSES.KBD_SHORTCUT} animate-fade-in`
+                        : `ml-2 ${CSS_CLASSES.KBD_SHORTCUT} ${CSS_CLASSES.ANIMATE_FADE_IN}`
                     }
                     style={
                       shouldReduceMotion
@@ -658,7 +658,7 @@ export const StepReview = memo(function StepReview({
                   className={
                     shouldReduceMotion
                       ? "w-1.5 h-1.5 bg-primary-400 rounded-full"
-                      : "w-1.5 h-1.5 bg-primary-400 rounded-full animate-pulse"
+                      : `w-1.5 h-1.5 bg-primary-400 rounded-full ${CSS_CLASSES.ANIMATE_PULSE}`
                   }
                 />
                 {progress}

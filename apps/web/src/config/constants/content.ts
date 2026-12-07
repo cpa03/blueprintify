@@ -152,7 +152,6 @@ export const EDITOR_LABELS = {
     EDIT: "Edit",
     SPLIT: "Split",
     PREVIEW: "Preview",
-    GENERATING: "Generating...",
     EXPORTED: "Exported!",
   },
   VIEW_MODE_SHORTCUTS: {
@@ -168,6 +167,7 @@ export const EDITOR_LABELS = {
     EXPORT_SUCCESS_ARIA: "Export successful",
     EXPORT_NO_CONTENT_ARIA: "Export as ZIP (no content to export)",
     EXPORT_IN_PROGRESS_ARIA: "Exporting ZIP",
+    EXPORTING: "Exporting...",
   },
 } as const;
 
@@ -463,6 +463,8 @@ export const ACCESSIBILITY_LABELS = {
     COUNTER: (selected: number, min: number) =>
       `${selected} of at least ${min} technologies selected`,
     MINIMUM_MET_ANNOUNCEMENT: "Minimum tech stack requirement met",
+    NEXT_DISABLED_TOOLTIP: "Select at least one technology to continue",
+    NEXT_DISABLED_ARIA: "Continue button is disabled. Select at least one technology first.",
   },
   WIZARD_REVIEW: {
     EDIT_INFO: "Edit project information",

@@ -24,7 +24,7 @@
 import { useState, useEffect, useCallback } from "react";
 import { DOM_EVENTS } from "@blueprint/shared/config";
 
-export interface OnlineStatus {
+interface OnlineStatus {
   /** Whether the browser currently reports being online */
   isOnline: boolean;
 }

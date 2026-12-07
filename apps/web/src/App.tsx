@@ -58,6 +58,7 @@ import {
   DOM_ELEMENT_IDS,
   TOAST_MESSAGES,
   CONFIRM_DIALOG,
+  DATA_SELECTORS,
 } from "./config/constants";
 import { LAYOUT, BUTTON, ICON, SPINNER, SAFE_AREA } from "./config/styles";
 import { KEYBOARD_SHORTCUTS } from "./config/constants/keyboard";
@@ -220,7 +221,7 @@ function App(): JSX.Element {
     // focus the toggle button so keyboard/screen-reader users don't
     // lose their place in the document (WCAG 2.4.3 Focus Order).
     requestAnimationFrame(() => {
-      document.querySelector<HTMLButtonElement>("[data-editor-toggle]")?.focus();
+      document.querySelector<HTMLButtonElement>(DATA_SELECTORS.EDITOR_TOGGLE)?.focus();
     });
   }, []);
   const handleShowEditor = useCallback(() => setShowEditor(true), []);
@@ -395,7 +396,9 @@ function App(): JSX.Element {
               Subtitle gets a subtle delayed entrance for a polished cascade feel.
               On exit, fades/slides upward for a smooth transition when navigating away. */}
           {(showTemplates || templatesExiting) && (
-            <div className={templatesExiting ? "animate-slide-out-up" : LAYOUT.HERO_SECTION}>
+            <div
+              className={templatesExiting ? CSS_CLASSES.ANIMATE_SLIDE_OUT_UP : LAYOUT.HERO_SECTION}
+            >
               <h1 className={LAYOUT.HERO_TITLE}>
                 {UI_CONTENT.HERO.TITLE_1}
                 <span className={CSS_CLASSES.TEXT_GRADIENT}>
@@ -408,7 +411,7 @@ function App(): JSX.Element {
                 {UI_CONTENT.HERO.TITLE_3}
               </h1>
               <p
-                className={`${LAYOUT.HERO_SUBTITLE} animate-slide-up`}
+                className={`${LAYOUT.HERO_SUBTITLE} ${CSS_CLASSES.ANIMATE_SLIDE_UP}`}
                 style={{
                   animationDelay: `${ENTRANCE_STAGGER.BASE_DELAY_S}s`,
                   animationFillMode: ENTRANCE_STAGGER.FILL_MODE,
@@ -422,7 +425,9 @@ function App(): JSX.Element {
           {/* Templates - with exit animation */}
           {(showTemplates || templatesExiting) && (
             <div
-              className={templatesExiting ? "animate-slide-out-up" : "animate-fade-in"}
+              className={
+                templatesExiting ? CSS_CLASSES.ANIMATE_SLIDE_OUT_UP : CSS_CLASSES.ANIMATE_FADE_IN
+              }
               onAnimationEnd={templatesExiting ? handleTemplatesExitEnd : undefined}
             >
               <TemplateGrid onSelect={activateWizard} />
@@ -434,7 +439,7 @@ function App(): JSX.Element {
               isWizardActive=false on the static landing suppresses the active
               step's idle pulse until the wizard actually starts (#3622 P4). */}
           <div
-            className="animate-slide-up"
+            className={CSS_CLASSES.ANIMATE_SLIDE_UP}
             style={{
               animationDelay: `${ENTRANCE_STAGGER.SHORT_DELAY_S}s`,
               animationFillMode: ENTRANCE_STAGGER.FILL_MODE,
@@ -445,7 +450,7 @@ function App(): JSX.Element {
 
           {/* Split Pane Layout — slides up slightly after the step indicator for a staggered cascade */}
           <div
-            className={`${LAYOUT.SPLIT_PANE} animate-slide-up`}
+            className={`${LAYOUT.SPLIT_PANE} ${CSS_CLASSES.ANIMATE_SLIDE_UP}`}
             style={{
               animationDelay: `${ENTRANCE_STAGGER.MEDIUM_DELAY_S}s`,
               animationFillMode: ENTRANCE_STAGGER.FILL_MODE,
@@ -522,7 +527,9 @@ function App(): JSX.Element {
                 aria-label={ACCESSIBILITY_LABELS.EDITOR.PANEL}
                 tabIndex={-1}
                 className={`${LAYOUT.HALF_WIDTH} ${LAYOUT.GLASS_CARD} ${
-                  editorExiting ? "animate-slide-out-right" : "animate-slide-in-right"
+                  editorExiting
+                    ? CSS_CLASSES.ANIMATE_SLIDE_OUT_RIGHT
+                    : CSS_CLASSES.ANIMATE_SLIDE_IN_RIGHT
                 }`}
                 onAnimationEnd={editorExiting ? handleHideEditorComplete : undefined}
               >
@@ -581,7 +588,7 @@ function App(): JSX.Element {
                     the animation is skipped entirely via the animate-fade-in
                     CSS media query. */}
                 <div
-                  className="animate-fade-in h-full flex flex-col"
+                  className={`${CSS_CLASSES.ANIMATE_FADE_IN} h-full flex flex-col`}
                   style={{
                     animationDelay: `${ENTRANCE_STAGGER.SHORT_DELAY_S}s`,
                     animationFillMode: ENTRANCE_STAGGER.FILL_MODE,
@@ -666,14 +673,14 @@ function App(): JSX.Element {
             layered reveal. The divider draws in first, then the content finishes
             its rise, guiding the eye from the accent line down to the text. */}
         <div
-          className="h-px bg-gradient-to-r from-transparent via-primary-500/50 via-accent-purple/40 to-transparent animate-fade-in"
+          className={`h-px bg-gradient-to-r from-transparent via-primary-500/50 via-accent-purple/40 to-transparent ${CSS_CLASSES.ANIMATE_FADE_IN}`}
           style={{
             animationDelay: `${ANIMATION_ENTRANCE_DELAYS.FAST}s`,
             animationFillMode: ENTRANCE_STAGGER.FILL_MODE,
           }}
           aria-hidden={ARIA_HIDDEN_VALUES.TRUE}
         />
-        <div className={`${LAYOUT.FOOTER_CONTAINER} animate-slide-up`}>
+        <div className={`${LAYOUT.FOOTER_CONTAINER} ${CSS_CLASSES.ANIMATE_SLIDE_UP}`}>
           <p className="text-dark-500 hover:text-dark-300 transition-colors duration-200">
             <Icon
               name="lightning"
