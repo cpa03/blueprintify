@@ -49,6 +49,7 @@ import {
   VIEW_MODE_LABELS,
   VIEW_MODES as SHARED_VIEW_MODES,
   DIRECTION,
+  DOM_ATTRIBUTES,
 } from "@blueprint/shared/config";
 import { SmartTooltip as Tooltip } from "../SmartTooltip";
 import { Icon } from "../Icon";
@@ -151,7 +152,7 @@ function EditorToolbarComponent({
     if (nextMode) {
       setViewMode(nextMode);
       const nextButton = document.querySelector<HTMLButtonElement>(
-        `[data-view-mode="${nextMode}"]`
+        `[${DOM_ATTRIBUTES.VIEW_MODE}="${nextMode}"]`
       );
       nextButton?.focus();
     }

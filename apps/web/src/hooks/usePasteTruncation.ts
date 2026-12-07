@@ -32,7 +32,7 @@ import { ACCESSIBILITY_LABELS, TIMEOUTS } from "../config/constants";
 
 type PasteTarget = HTMLInputElement | HTMLTextAreaElement;
 
-export interface PasteTruncationResult {
+interface PasteTruncationResult {
   /** Announcement text for a persistent role="status" live region; empty when idle. */
   announcement: string;
   /** Attach to an input/textarea onPaste. Never prevents default (maxLength still applies). */

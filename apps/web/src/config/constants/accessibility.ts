@@ -5,7 +5,7 @@
  * Flexy says: No hardcoded accessibility values - everything configurable!
  */
 
-import { ARIA_HIDDEN_VALUES } from "@blueprint/shared/config";
+import { ARIA_HIDDEN_VALUES, DOM_ATTRIBUTES } from "@blueprint/shared/config";
 
 // ============================================================================
 // CSS Class Combinations
@@ -555,7 +555,7 @@ export const TEST_IDS = {
 
 /**
  * Selector strings for runtime `querySelector` reads of `data-*` attributes
- * (Iteration 227).
+ * (Iterations 227 + 228).
  *
  * Pairing contract: the write side is a React JSX attribute name in a
  * component, while the read side flows through `document.querySelector` in
@@ -565,14 +565,25 @@ export const TEST_IDS = {
  * throw: `querySelector` returns `null` and the optional-chained call
  * silently no-ops — concretely, `EDITOR_TOGGLE` drift means the FAB never
  * regains focus after the editor closes (WCAG 2.4.3 Focus Order regression)
- * while the button still renders and clicks normally. Flexy says: no bare
- * `[data-*]` selector string literals in querySelector/closest calls where
- * a constant family exists!
+ * while the button still renders and clicks normally; `AUTOFOCUS_COMPLETE`/
+ * `AUTOFOCUS_ERROR` drift means post-generation focus falls to `<body>`
+ * instead of the "View in Editor" / "Try Again" CTA (WCAG 2.4.3), and
+ * `data-view-mode` drift means keyboard arrow navigation through the
+ * view-mode radios never restores focus to the next radio. Flexy says: no
+ * bare `[data-*]` selector string literals in querySelector/closest calls
+ * where a constant family exists!
  *
  * Usage: import { DATA_SELECTORS } from "../config/constants";
  *        document.querySelector(DATA_SELECTORS.EDITOR_TOGGLE)?.focus()
+ *        document.querySelector(DATA_SELECTORS.AUTOFOCUS_COMPLETE)?.focus()
  */
 export const DATA_SELECTORS = {
   /** ShowEditorButton FAB — pairs with the bare `data-editor-toggle` JSX write side. */
   EDITOR_TOGGLE: "[data-editor-toggle]" as const,
+  /** Post-generation "View in Editor" CTA — pairs with the bare `data-autofocus`
+   *  JSX write side on StepGenerating's complete-state button. */
+  AUTOFOCUS_COMPLETE: `[${DOM_ATTRIBUTES.AUTOFOCUS}="${AUTOFOCUS_VALUES.COMPLETE}"]`,
+  /** Post-generation "Try Again" CTA — pairs with the bare `data-autofocus`
+   *  JSX write side on StepGenerating's error-state button. */
+  AUTOFOCUS_ERROR: `[${DOM_ATTRIBUTES.AUTOFOCUS}="${AUTOFOCUS_VALUES.ERROR}"]`,
 } as const;
