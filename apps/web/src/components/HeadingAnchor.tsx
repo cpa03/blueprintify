@@ -235,7 +235,9 @@ export const HeadingAnchor = memo(function HeadingAnchor({
               }
         }
         className={`
-          inline-flex items-center gap-1 ml-2 px-1.5 py-0.5
+          /* p-1.5 grows the 14px icon to a 26×26 hit area (WCAG 2.2 SC 2.5.8 AA);
+             min-w/min-h avoided — width animates to 0 when hidden. */
+          inline-flex items-center gap-1 ml-2 p-1.5
           rounded-md text-xs font-medium
           text-primary-400 hover:text-primary-300
           bg-primary-500/10 hover:bg-primary-500/20
