@@ -2,6 +2,20 @@
 
 > **Incoming signals and observations** — append-only cycle record (one entry per orchestration cycle; prior cycles are retained here for auditability and also preserved in git history).
 
+## RepoKeeper Cycle 60 — hygiene + doc-sync (branch `agent/repokeeper-20261207-cycle60`), 0 deletions
+
+**Date:** 2026-12-07 · **Base:** `origin/main` `9bfc465d` (0-behind at branch cut)
+
+**Hygiene scan:** 0 redundant/temp/unused files; 0 conflict markers; all 9 scripts wired (incl. `opencode-run.sh` → 5 workflows); all runners `ubuntu-24.04-arm`; 639 tracked files; CHANGELOG 1,101 lines; no orphan docs; README local links 35/0 broken; no temp/empty/build artifacts; 25 skills (README "25+" left per prior-cycle precedent); mirror drift `.agent/skill/` (0 files) vs `.opencode/skill/` (25) remains report-only under standing canonical-loader deferral.
+
+**Retention (14th check):** 0 reports aged ≥31 days — 27 reports (Runs 133–159), oldest 2026-11-19 = 18 days old; **0 purges**.
+
+**Stale live fields fixed (3):** tests claim 3,203 → **3,209** (web 1,538 → 1,544, +6 from #4132 `HeadingAnchor.test.tsx`; api/shared unchanged 558/1,107) in `docs/bugs.md` header + footer + `docs/knowledge-review.md` Status + `docs/ci-configuration.md` pre-push claim. Root cause: 8 merges since BugFixer 61's measurement at `4bd56c59`, only #4132 test-affecting (+6 web).
+
+**Fatal gates green:** typecheck 0 · eslint `--max-warnings=0` 0 (323 files) · format:check 0 · build 0 errors 0 warnings · build:api 0 · test:all **3,209** (web 1,544/96 files + api 558/35 + shared 1,107/5) · scan:secrets 0 (362 files) · audit prod 0 + full 0/0 · validate:wrangler 0 · validate:models 0 (56 agents).
+
+**Known drift held (not fixed):** `DOC-004` CHANGELOG 1,101 lines vs 639 tracked files; README "25+ reusable skills" with exactly 25; 44 stale remote `origin/agent-*` branches (out of scope — remote deletion risky).
+
 ## Janitor Dead-Code Sweep — redundant files / unused exports / commented-out code (branch `agent/janitor`, disabled request), 0 deletions
 
 **Request**: "Scan the codebase for redundant file, unused exports, and commented-out dead code. Remove them to clean up before merge." — bare `disabled` status token appended → standing precedent: **read-only scan + report, zero deletions** (identical string flagged disabled in prior cycles; enabled only when the token is absent).

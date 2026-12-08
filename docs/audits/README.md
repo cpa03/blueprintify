@@ -38,8 +38,7 @@ On 2026-12-07 a fourteenth retention check found 0 reports aged ≥31 days (youn
 total to 28 reports dated 2026-11-19 through 2026-12-07 (Runs 133–160); 0 aged ≥31 days.
 On 2026-12-08 a fifteenth retention check found 0 reports aged ≥31 days (youngest still
 2026-11-19, 19 days old). On 2026-12-08 Run 161 added 1 report (Run 161), bringing the
-total to 29 reports dated 2026-11-19 through 2026-12-08 (Runs 133–161); 0 aged ≥31 days.
-Full history remains recoverable via git log (`git log -- docs/audits/`)._
+total to 29 reports dated 2026-11-19 through 2026-12-08 (Runs 133–161); 0 aged ≥31 days.Full history remains recoverable via git log (`git log -- docs/audits/`)._
 
 _Latest known state at first purge time (Run 89, 2026-08-20): Lighthouse 100 across all
 passes, 0 console errors/warnings, all 2,609 tests passing, all quality gates green._
