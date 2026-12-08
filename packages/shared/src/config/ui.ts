@@ -1968,6 +1968,59 @@ export const DOM_ELEMENT_TAGS = {
 } as const;
 
 /**
+ * HTML Tag-Name Selectors (closest / querySelector)
+ * Centralized source of truth for bare tag-name CSS selector fragments passed
+ * to `Element.closest()` / `document.querySelector()` in runtime code.
+ *
+ * Pairing contract (two-way, silent-failure): the write side is the rendered
+ * HTML element tree (React JSX tag names — literal-required per Iteration
+ * 206/216 precedent) while the read side flows through `closest()` with a
+ * string the browser's selector engine parses. A typo does not throw —
+ * `closest()` returns `null` and the guard silently takes the wrong branch.
+ * Concretely: **`BUTTON`** typo in ConfirmDialog's Enter-key guard →
+ * `closest(...)` never matches the focused native button, so Enter re-runs
+ * `handleConfirm()` even when a dialog button already has focus (destructive
+ * confirm can fire from the keyboard while the dialog looks healthy —
+ * WCAG 2.1.1 / UX safety regression).
+ *
+ * Flexy says: No bare tag-name selector string literals in closest/querySelector!
+ * Usage: import { HTML_TAG_SELECTORS } from "@blueprint/shared";
+ *        if (e.target instanceof Element && e.target.closest(HTML_TAG_SELECTORS.BUTTON)) …
+ */
+export const HTML_TAG_SELECTORS = {
+  /** Native button — ConfirmDialog Enter-key native-activation bypass guard */
+  BUTTON: "button" as const,
+} as const;
+
+/**
+ * HTML Content-Attribute Selectors (non-`data-*`, closest / querySelector)
+ * Centralized source of truth for presence-check selectors on HTML content
+ * attributes (attributes that are not `data-*` and not ARIA) passed to
+ * `Element.closest()`.
+ *
+ * Pairing contract (two-way, silent-failure): the write side is the rendered
+ * HTML content attribute (React `contenteditable={…}` / CodeMirror's injected
+ * editable region) while the read side flows through `closest()` with a
+ * bracket-enclosed attribute selector. A typo does not throw — `closest()`
+ * returns `null` and the editable-region check silently fails. Concretely:
+ * **`CONTENTEDITABLE`** typo in `isEditableField` → jsdom's missing
+ * `isContentEditable` fallback never matches, so typing `?` inside the
+ * CodeMirror markdown editor opens the shortcuts modal and swallows the key
+ * (global shortcut hijack while the editor still looks focused).
+ * Byte-identity is pinned to the `[contenteditable]` fragment embedded in
+ * web `FOCUSABLE_SELECTORS` so focus-trap and shortcut-guard reads stay
+ * aligned on the same attribute presence check.
+ *
+ * Flexy says: No bare "[contenteditable]" selector literals in closest/querySelector!
+ * Usage: import { HTML_CONTENT_ATTRIBUTE_SELECTORS } from "@blueprint/shared";
+ *        target.closest(HTML_CONTENT_ATTRIBUTE_SELECTORS.CONTENTEDITABLE)
+ */
+export const HTML_CONTENT_ATTRIBUTE_SELECTORS = {
+  /** Editable-region presence check — isEditableField jsdom fallback + FOCUSABLE_SELECTORS fragment */
+  CONTENTEDITABLE: "[contenteditable]" as const,
+} as const;
+
+/**
  * Toast `data-*` Attribute Names
  * Centralized source of truth for the custom data attributes written on toast
  * elements and their dismiss buttons, and for the selector/`getAttribute`/
@@ -1978,7 +2031,7 @@ export const DOM_ELEMENT_TAGS = {
  * Iteration 206/216 precedent) and read back through a *different* surface:
  * (1) `TOAST_SELECTORS.BY_ID` / `TOAST_SELECTORS.DISMISS_BUTTONS` feed
  * `closest()`/`querySelectorAll()`; (2) `getAttribute(TOAST_DATA_ATTRIBUTES.*)`
- * reads the content attribute; (3) `dataset.toastDismiss` reads the camelCase
+ * reads the content attribute; (3) `TOAST_DATASET.DISMISS` reads the camelCase
  * IDL form of `data-toast-dismiss`. A typo on any one side does not throw —
  * the selector simply matches nothing (or the wrong nodes), `getAttribute`
  * returns `null`, and the dataset property is `undefined`. Concretely:
@@ -1989,16 +2042,18 @@ export const DOM_ELEMENT_TAGS = {
  *   parks on the container instead of the next toast's dismiss control.
  * - `TYPE` typo → tests and any future type-scoped styling/selectors silently
  *   stop matching while the toast still renders.
- * The dataset IDL form is derived: strip the `data-` prefix, drop hyphens,
- * capitalize following letters (`data-toast-dismiss` → `toastDismiss`). If a
- * constant is renamed, the `dataset.*` property at the call site must be
- * renamed in lockstep.
+ * The dataset IDL form lives in `TOAST_DATASET` and is derived: strip the
+ * `data-` prefix, drop hyphens, capitalize following letters
+ * (`data-toast-dismiss` → `toastDismiss`). If a constant is renamed, the
+ * matching `TOAST_DATASET` entry must be renamed in lockstep (pinned by the
+ * derivation test).
  *
  * Flexy says: No bare "data-toast-*" string literals in selectors, getAttribute
- * calls, or dataset pairing docs where a constant family exists!
- * Usage: import { TOAST_DATA_ATTRIBUTES, TOAST_SELECTORS } from "@blueprint/shared";
+ * calls, or dataset reads where a constant family exists!
+ * Usage: import { TOAST_DATA_ATTRIBUTES, TOAST_SELECTORS, TOAST_DATASET } from "@blueprint/shared";
  *        active.closest(TOAST_SELECTORS.BY_ID)?.getAttribute(TOAST_DATA_ATTRIBUTES.ID);
  *        container.querySelectorAll(TOAST_SELECTORS.DISMISS_BUTTONS);
+ *        button.dataset[TOAST_DATASET.DISMISS] === neighborId;
  */
 export const TOAST_DATA_ATTRIBUTES = {
   /** Toast variant (success/error/warning/info) — test/type-scoped styling key */
@@ -2030,6 +2085,33 @@ export const TOAST_SELECTORS = {
   BY_ID: `[${TOAST_DATA_ATTRIBUTES.ID}]` as const,
   /** All dismiss buttons inside the toast container (`data-toast-dismiss` presence) */
   DISMISS_BUTTONS: `[${TOAST_DATA_ATTRIBUTES.DISMISS}]` as const,
+} as const;
+
+/**
+ * Toast `dataset` IDL Property Names (camelCase)
+ * Centralized source of truth for the camelCase `dataset.*` property names
+ * that mirror `TOAST_DATA_ATTRIBUTES` content attributes on toast DOM nodes.
+ *
+ * Pairing contract (three-way with `TOAST_DATA_ATTRIBUTES` / `TOAST_SELECTORS`,
+ * silent-failure): the write side is the JSX literal `data-toast-dismiss={…}`
+ * while the read side flows through `HTMLElement.dataset` which exposes the
+ * camelCase IDL form. A typo does not throw — the dataset property is
+ * `undefined` and the equality check silently fails. Concretely: **`DISMISS`**
+ * drift → `restoreFocusForDismiss`'s neighbor-button lookup never matches, so
+ * focus after auto-dismiss parks on the toast container instead of the next
+ * dismiss control (WCAG 2.4.3 Focus Order regression) while the toast still
+ * renders and dismisses normally.
+ * Derived from `TOAST_DATA_ATTRIBUTES`: strip the `data-` prefix, drop
+ * hyphens, capitalize following letters (`data-toast-dismiss` →
+ * `toastDismiss`) — byte-identity pinned by the derivation test.
+ *
+ * Flexy says: No bare dataset camelCase property literals where a constant family exists!
+ * Usage: import { TOAST_DATASET } from "@blueprint/shared";
+ *        button.dataset[TOAST_DATASET.DISMISS] === neighborId
+ */
+export const TOAST_DATASET = {
+  /** Dismiss-button target id — camelCase IDL form of `data-toast-dismiss` */
+  DISMISS: "toastDismiss" as const,
 } as const;
 
 /**

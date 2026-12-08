@@ -5,7 +5,11 @@
  * Flexy says: No hardcoded accessibility values - everything configurable!
  */
 
-import { ARIA_HIDDEN_VALUES, DOM_ATTRIBUTES } from "@blueprint/shared/config";
+import {
+  ARIA_HIDDEN_VALUES,
+  DOM_ATTRIBUTES,
+  HTML_CONTENT_ATTRIBUTE_SELECTORS,
+} from "@blueprint/shared/config";
 
 // ============================================================================
 // CSS Class Combinations
@@ -325,7 +329,7 @@ const FOCUSABLE_SELECTORS = [
   `select:not([disabled]):not([aria-hidden="${ARIA_HIDDEN_VALUES.TRUE}"])`,
   `textarea:not([disabled]):not([aria-hidden="${ARIA_HIDDEN_VALUES.TRUE}"])`,
   `[tabindex]:not([tabindex="-1"]):not([disabled]):not([aria-hidden="${ARIA_HIDDEN_VALUES.TRUE}"])`,
-  `[contenteditable]:not([aria-hidden="${ARIA_HIDDEN_VALUES.TRUE}"])`,
+  `${HTML_CONTENT_ATTRIBUTE_SELECTORS.CONTENTEDITABLE}:not([aria-hidden="${ARIA_HIDDEN_VALUES.TRUE}"])`,
 ] as const;
 
 /** Combined selector string for querySelector usage */

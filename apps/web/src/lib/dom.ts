@@ -1,6 +1,7 @@
 /**
  * DOM interaction helpers.
  */
+import { HTML_CONTENT_ATTRIBUTE_SELECTORS } from "@blueprint/shared";
 
 /**
  * Returns true when a keyboard event target is a text-editing surface whose
@@ -25,5 +26,8 @@ export function isEditableField(target: EventTarget | null): boolean {
   if (!(target instanceof HTMLElement)) {
     return false;
   }
-  return target.isContentEditable === true || target.closest("[contenteditable]") !== null;
+  return (
+    target.isContentEditable === true ||
+    target.closest(HTML_CONTENT_ATTRIBUTE_SELECTORS.CONTENTEDITABLE) !== null
+  );
 }
