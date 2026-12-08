@@ -35,7 +35,7 @@ Deliberately skipped: test files (`TemplateGrid.test.tsx` / `StepInfo.test.tsx` 
 
 | PR # | Branch | Title |
 | ---- | ------ | ----- |
-| TBD (this PR) | `flexy/iteration-229-tag-attr-selectors` | refactor(flexy): centralize HTML tag/content-attribute selectors and toast dataset IDL reads (Iteration 229) |
+| #4147 | `flexy/iteration-229-tag-attr-selectors` | refactor(flexy): centralize HTML tag/content-attribute selectors and toast dataset IDL reads (Iteration 229) |
 
 ### ✅ Flexy Iteration 228: Centralize Remaining Runtime `[data-*]` Read-Side Selectors (`data-autofocus`, `data-view-mode`)
 
