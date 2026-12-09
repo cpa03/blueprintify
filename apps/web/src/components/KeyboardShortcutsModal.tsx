@@ -29,6 +29,7 @@ import {
 import {
   ANIMATION_SCALE,
   KEYBOARD_EVENT_KEYS,
+  MODIFIER_KEYS,
   FRAMER_TYPE,
   DISPLAY_SYMBOLS,
   DIALOG_STATE_VALUES,
@@ -37,7 +38,7 @@ import {
 } from "@blueprint/shared";
 import { useFocusTrap, useScrollLock } from "../hooks";
 import { Icon, type IconName } from "./Icon";
-import { getModifierLabel, getAltKeyLabel, isMacOS } from "../lib/platform";
+import { getModifierLabel, getAltKeyLabel, isMacOS, getAriaShortcutKey } from "../lib/platform";
 import { isEditableField } from "../lib/dom";
 import { ACCESSIBILITY_LABELS, KEY_DISPLAY } from "../config/constants/content";
 import {
@@ -81,6 +82,11 @@ const getShortcutItems = (): ShortcutItem[] => {
     {
       keys: [KEYBOARD_EVENT_KEYS.QUESTION_MARK],
       description: "Show/hide keyboard shortcuts",
+      category: SHORTCUT_CATEGORIES.GENERAL,
+    },
+    {
+      keys: [modifier, KEYBOARD_SHORTCUTS.SEARCH_SHORTCUTS.KEY.toUpperCase()],
+      description: KEYBOARD_SHORTCUTS.SEARCH_SHORTCUTS.DESCRIPTION,
       category: SHORTCUT_CATEGORIES.GENERAL,
     },
     {
@@ -397,6 +403,7 @@ function KeyboardShortcutsModalComponent({ isOpen, onClose }: KeyboardShortcutsM
                                focus:outline-none focus:ring-2 focus:ring-primary-500/50 focus:border-primary-500/50
                                transition-all duration-200"
                     aria-label={ACCESSIBILITY_LABELS.KEYBOARD_SHORTCUTS.SEARCH}
+                    aria-keyshortcuts={getAriaShortcutKey(KEYBOARD_EVENT_KEYS.F, MODIFIER_KEYS.CMD)}
                     role={ARIA_ROLES.SEARCHBOX}
                     autoComplete={HTML_AUTOCOMPLETE_VALUES.OFF}
                     enterKeyHint={ENTER_KEY_HINTS.SEARCH}
