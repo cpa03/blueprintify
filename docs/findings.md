@@ -2,6 +2,20 @@
 
 > **Incoming signals and observations** — append-only cycle record (one entry per orchestration cycle; prior cycles are retained here for auditability and also preserved in git history).
 
+## RepoKeeper Cycle 61 — hygiene + doc-sync (branch `agent/repokeeper-20261209-cycle61`), 0 deletions
+
+**Date:** 2026-12-09 · **Base:** `origin/main` `86e83484` (0-behind at branch cut)
+
+**Hygiene scan:** 0 redundant/temp/unused files; 0 conflict markers; all 9 scripts wired (incl. `opencode-run.sh` → 5 workflows); all runners `ubuntu-24.04-arm`; 642 tracked files; CHANGELOG 1,101 lines; no orphan docs; README architecture tree ↔ filesystem; no temp/empty/build artifacts; 25 skills (README "25+" left per prior-cycle precedent); mirror drift `.agent/skill/` (0 files) vs `.opencode/skill/` (25) remains report-only under standing canonical-loader deferral.
+
+**Retention (15th check):** 0 reports aged ≥31 days — 30 reports (Runs 133–162), oldest 2026-11-19 = 20 days old; **0 purges**.
+
+**Stale live fields fixed (3):** tests claim 3,209 → **3,223** (web 1,544 → 1,546, +2 from #4149 `KeyboardShortcutsModal.test.tsx`; shared 1,107 → 1,119, +12 from #4147 flexy Iteration 229 `config.test.ts`; api unchanged 558) in `docs/bugs.md` header + footer + `docs/knowledge-review.md` Status + `docs/ci-configuration.md` pre-push claim. Root cause: 4 merges since BugFixer 64's measurement at `0b6529f4`, only #4147/#4149 test-affecting.
+
+**Fatal gates green:** typecheck 0 · eslint `--max-warnings=0` 0 (323 files) · format:check 0 · build 0 errors 0 warnings · build:api 0 · test:all **3,223** (web 1,546/96 files + api 558/35 + shared 1,119/5) · scan:secrets 0 (362 files) · audit prod 0 + full 0/0 · validate:wrangler 0 · validate:models 0 (56 agents).
+
+**Known drift held (not fixed):** `DOC-004` CHANGELOG 1,101 lines vs 642 tracked files; README "25+ reusable skills" with exactly 25; stale remote `origin/agent-*` branches (out of scope — remote deletion risky).
+
 ## RepoKeeper Cycle 60 — hygiene + doc-sync (branch `agent/repokeeper-20261207-cycle60`), 0 deletions
 
 **Date:** 2026-12-07 · **Base:** `origin/main` `9bfc465d` (0-behind at branch cut)
