@@ -2,6 +2,7 @@ import { render, screen, fireEvent } from "@testing-library/react";
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { KeyboardShortcutsModal } from "./KeyboardShortcutsModal";
 import { ACCESSIBILITY_LABELS } from "../config/constants/content";
+import { isMacOS } from "../lib/platform";
 
 vi.mock("framer-motion", () => ({
   motion: {
@@ -159,6 +160,26 @@ describe("KeyboardShortcutsModal", () => {
     render(<KeyboardShortcutsModal {...defaultProps} />);
 
     expect(screen.getByText("Save content now")).toBeInTheDocument();
+  });
+
+  it("lists the modal's own Ctrl/Cmd+F search shortcut", () => {
+    render(<KeyboardShortcutsModal {...defaultProps} />);
+
+    expect(screen.getByText("Search keyboard shortcuts")).toBeInTheDocument();
+
+    const search = screen.getByRole("searchbox");
+    fireEvent.change(search, { target: { value: "search" } });
+
+    expect(screen.getByText("Search keyboard shortcuts")).toBeInTheDocument();
+  });
+
+  it("exposes the Ctrl/Cmd+F shortcut on the search input", () => {
+    render(<KeyboardShortcutsModal {...defaultProps} />);
+
+    expect(screen.getByRole("searchbox")).toHaveAttribute(
+      "aria-keyshortcuts",
+      isMacOS() ? "Meta+f" : "Control+f"
+    );
   });
 
   it("makes the scrollable shortcut list a named, keyboard-focusable region", () => {
