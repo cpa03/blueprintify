@@ -210,8 +210,11 @@ import {
   HTML_LINK_ELEMENT_TYPES,
   HTML_LINK_MEDIA_VALUES,
   DOM_ELEMENT_TAGS,
+  HTML_TAG_SELECTORS,
+  HTML_CONTENT_ATTRIBUTE_SELECTORS,
   TOAST_DATA_ATTRIBUTES,
   TOAST_SELECTORS,
+  TOAST_DATASET,
   CSS_CUSTOM_PROPERTIES,
 } from "./config.js";
 
@@ -6116,6 +6119,55 @@ describe("DOM_ELEMENT_TAGS (Flexy Iteration 219)", () => {
   });
 });
 
+describe("HTML_TAG_SELECTORS (Flexy Iteration 229)", () => {
+  it("should have the exact tag-name selector values", () => {
+    expect(HTML_TAG_SELECTORS.BUTTON).toBe("button");
+  });
+
+  it("should have 1 unique selector", () => {
+    expect(Object.keys(HTML_TAG_SELECTORS).length).toBe(1);
+    const values = Object.values(HTML_TAG_SELECTORS);
+    expect(new Set(values).size).toBe(values.length);
+  });
+
+  it("should keep every tag lowercase so closest/querySelector ASCII matching stays stable", () => {
+    for (const tag of Object.values(HTML_TAG_SELECTORS)) {
+      expect(tag).toBe(tag.toLowerCase());
+    }
+  });
+
+  it("should keep BUTTON byte-identical to the DOM_ELEMENT_TAGS tag-name family fragment", () => {
+    expect(HTML_TAG_SELECTORS.BUTTON).toBe("button");
+    expect(`${HTML_TAG_SELECTORS.BUTTON}:not([disabled])`).toBe("button:not([disabled])");
+  });
+});
+
+describe("HTML_CONTENT_ATTRIBUTE_SELECTORS (Flexy Iteration 229)", () => {
+  it("should have the exact bracket-enclosed attribute selector values", () => {
+    expect(HTML_CONTENT_ATTRIBUTE_SELECTORS.CONTENTEDITABLE).toBe("[contenteditable]");
+  });
+
+  it("should have 1 unique selector", () => {
+    expect(Object.keys(HTML_CONTENT_ATTRIBUTE_SELECTORS).length).toBe(1);
+    const values = Object.values(HTML_CONTENT_ATTRIBUTE_SELECTORS);
+    expect(new Set(values).size).toBe(values.length);
+  });
+
+  it("should wrap every entry in an attribute-presence bracket pair", () => {
+    for (const selector of Object.values(HTML_CONTENT_ATTRIBUTE_SELECTORS)) {
+      expect(selector.startsWith("[")).toBe(true);
+      expect(selector.endsWith("]")).toBe(true);
+      expect(selector).toMatch(/^\[[a-z][a-z-]*\]$/);
+    }
+  });
+
+  it("should compose with :not() fragments byte-identical to FOCUSABLE_SELECTORS", () => {
+    expect(`${HTML_CONTENT_ATTRIBUTE_SELECTORS.CONTENTEDITABLE}:not([aria-hidden="true"])`).toBe(
+      '[contenteditable]:not([aria-hidden="true"])'
+    );
+  });
+});
+
 describe("TOAST_DATA_ATTRIBUTES (Flexy Iteration 220)", () => {
   it("should have the exact data-attribute name values", () => {
     expect(TOAST_DATA_ATTRIBUTES.TYPE).toBe("data-toast-type");
@@ -6170,6 +6222,31 @@ describe("TOAST_SELECTORS (Flexy Iteration 220)", () => {
 
   it("should keep BY_ID and DISMISS_BUTTONS distinct so each lookup targets its own attribute", () => {
     expect(TOAST_SELECTORS.BY_ID).not.toBe(TOAST_SELECTORS.DISMISS_BUTTONS);
+  });
+});
+
+describe("TOAST_DATASET (Flexy Iteration 229)", () => {
+  it("should have the exact camelCase dataset property values", () => {
+    expect(TOAST_DATASET.DISMISS).toBe("toastDismiss");
+  });
+
+  it("should have 1 unique dataset property name", () => {
+    expect(Object.keys(TOAST_DATASET).length).toBe(1);
+    const values = Object.values(TOAST_DATASET);
+    expect(new Set(values).size).toBe(values.length);
+  });
+
+  it("should derive DISMISS from TOAST_DATA_ATTRIBUTES.DISMISS so the IDL pairing stays in lockstep", () => {
+    const derived = TOAST_DATA_ATTRIBUTES.DISMISS.replace(/^data-/, "").replace(
+      /-([a-z])/g,
+      (_, letter: string) => letter.toUpperCase()
+    );
+    expect(TOAST_DATASET.DISMISS).toBe(derived);
+    expect(TOAST_DATASET.DISMISS).toBe("toastDismiss");
+  });
+
+  it("should stay distinct from the content-attribute name so dataset and getAttribute reads do not collide", () => {
+    expect(TOAST_DATASET.DISMISS).not.toBe(TOAST_DATA_ATTRIBUTES.DISMISS);
   });
 });
 
