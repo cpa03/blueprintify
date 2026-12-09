@@ -35,7 +35,7 @@
  */
 
 import { useEffect, useRef, useCallback, memo } from "react";
-import { DOM_EVENTS, DIRECTION } from "@blueprint/shared/config";
+import { DOM_EVENTS, DIRECTION, HTML_TAG_SELECTORS } from "@blueprint/shared/config";
 import * as motion from "framer-motion/m";
 import { AnimatePresence } from "framer-motion";
 import {
@@ -146,7 +146,7 @@ export const ConfirmDialog = memo(function ConfirmDialog({
         // button's click handler. Intercepting here would override the
         // focused button and run the destructive confirm action instead —
         // a surprising and dangerous outcome for keyboard users.
-        if (e.target instanceof Element && e.target.closest("button")) {
+        if (e.target instanceof Element && e.target.closest(HTML_TAG_SELECTORS.BUTTON)) {
           return;
         }
         e.preventDefault();
