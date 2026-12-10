@@ -83,6 +83,7 @@ The repository relies on three quality/security gates. Their enforcement layers 
 
 - `pr-gatekeeper.yml` STAGE 1 Health Checks (L58–66) run only `typecheck` / `lint` / `build`; L131 Final Integrity runs `build && typecheck` — **no `test:all`**. A PR whose changes break tests can pass the gatekeeper.
 - **Local mitigation active:** `.husky/pre-push` runs `npm run check` which includes `test:all` (3,223 tests passing on main; re-verified 2026-12-10 BugFixer Cycle 65).- **Fix (deferred):** add `npm run test:all` to `pr-gatekeeper.yml` STAGE 1. **Push-blocked** on `workflows:write` (same as above).
+- **Local mitigation active:** `.husky/pre-push` runs `npm run check` which includes `test:all` (3,223 tests passing on main; re-verified 2026-12-10 RepoKeeper Cycle 62).- **Fix (deferred):** add `npm run test:all` to `pr-gatekeeper.yml` STAGE 1. **Push-blocked** on `workflows:write` (same as above).
 
 ### Required human action
 
