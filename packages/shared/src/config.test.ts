@@ -211,6 +211,7 @@ import {
   HTML_LINK_MEDIA_VALUES,
   DOM_ELEMENT_TAGS,
   HTML_TAG_SELECTORS,
+  HTML_TAG_NAME_COMPARISONS,
   HTML_CONTENT_ATTRIBUTE_SELECTORS,
   TOAST_DATA_ATTRIBUTES,
   TOAST_SELECTORS,
@@ -6139,6 +6140,30 @@ describe("HTML_TAG_SELECTORS (Flexy Iteration 229)", () => {
   it("should keep BUTTON byte-identical to the DOM_ELEMENT_TAGS tag-name family fragment", () => {
     expect(HTML_TAG_SELECTORS.BUTTON).toBe("button");
     expect(`${HTML_TAG_SELECTORS.BUTTON}:not([disabled])`).toBe("button:not([disabled])");
+  });
+});
+
+describe("HTML_TAG_NAME_COMPARISONS (Flexy Iteration 230)", () => {
+  it("should have the exact uppercase tagName IDL comparison values", () => {
+    expect(HTML_TAG_NAME_COMPARISONS.INPUT).toBe("INPUT");
+    expect(HTML_TAG_NAME_COMPARISONS.TEXTAREA).toBe("TEXTAREA");
+  });
+
+  it("should have 2 unique entries", () => {
+    expect(Object.keys(HTML_TAG_NAME_COMPARISONS).length).toBe(2);
+    const values = Object.values(HTML_TAG_NAME_COMPARISONS);
+    expect(new Set(values).size).toBe(values.length);
+  });
+
+  it("should keep every value uppercase so HTML tagName IDL matching stays stable", () => {
+    for (const tag of Object.values(HTML_TAG_NAME_COMPARISONS)) {
+      expect(tag).toBe(tag.toUpperCase());
+    }
+  });
+
+  it("should keep TEXTAREA byte-identical to the DOM_ELEMENT_TAGS createElement fragment (case-shifted)", () => {
+    expect(HTML_TAG_NAME_COMPARISONS.TEXTAREA).toBe(DOM_ELEMENT_TAGS.TEXTAREA.toUpperCase());
+    expect(HTML_TAG_NAME_COMPARISONS.TEXTAREA).not.toBe(DOM_ELEMENT_TAGS.TEXTAREA);
   });
 });
 
