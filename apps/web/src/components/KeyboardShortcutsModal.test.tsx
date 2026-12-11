@@ -3,6 +3,7 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 import { KeyboardShortcutsModal } from "./KeyboardShortcutsModal";
 import { ACCESSIBILITY_LABELS } from "../config/constants/content";
 import { isMacOS } from "../lib/platform";
+import { useReducedMotion } from "../hooks/useReducedMotion";
 
 vi.mock("framer-motion", () => ({
   motion: {
@@ -15,6 +16,10 @@ vi.mock("framer-motion", () => ({
   AnimatePresence: vi.fn(({ children }) => <>{children}</>),
 }));
 
+vi.mock("../hooks/useReducedMotion", () => ({
+  useReducedMotion: vi.fn(() => false),
+}));
+
 describe("KeyboardShortcutsModal", () => {
   const defaultProps = {
     isOpen: true,
@@ -23,6 +28,7 @@ describe("KeyboardShortcutsModal", () => {
 
   beforeEach(() => {
     vi.clearAllMocks();
+    vi.mocked(useReducedMotion).mockReturnValue(false);
   });
 
   it("renders dialog and search box when isOpen is true", () => {
@@ -219,5 +225,32 @@ describe("KeyboardShortcutsModal", () => {
     // close button or <body> (WCAG 2.4.3 Focus Order).
     expect(document.activeElement).toBe(trigger);
     document.body.removeChild(trigger);
+  });
+
+  it("marks data-reduced-motion=false when motion is preferred", () => {
+    render(<KeyboardShortcutsModal {...defaultProps} />);
+
+    expect(screen.getByRole("dialog")).toHaveAttribute("data-reduced-motion", "false");
+  });
+
+  it("marks data-reduced-motion=true and keeps the modal usable when reduced motion is preferred", () => {
+    vi.mocked(useReducedMotion).mockReturnValue(true);
+    render(<KeyboardShortcutsModal {...defaultProps} />);
+
+    // whileHover/whileTap are stripped by the framer-motion mock, so assert via
+    // data attribute + that filtering and Escape still work with animations gated.
+    const dialog = screen.getByRole("dialog");
+    expect(dialog).toHaveAttribute("data-reduced-motion", "true");
+
+    const search = screen.getByRole("searchbox");
+    fireEvent.change(search, { target: { value: "Save" } });
+    expect(dialog).toHaveAttribute("data-has-query", "true");
+    expect(screen.getByText("Save content now")).toBeInTheDocument();
+
+    fireEvent.keyDown(document, { key: "Escape" });
+    expect(search).toHaveValue("");
+
+    fireEvent.keyDown(document, { key: "Escape" });
+    expect(defaultProps.onClose).toHaveBeenCalledTimes(1);
   });
 });
