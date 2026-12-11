@@ -44,6 +44,7 @@ import {
   ARIA_LIVE_VALUES,
   ARIA_ROLES,
   DATA_BOOLEAN_VALUES,
+  HTML_TAG_NAME_COMPARISONS,
   KEYBOARD_EVENT_KEYS,
   UI_MESSAGES,
   WIZARD_STEP_KEYS,
@@ -128,7 +129,7 @@ function WizardComponent(): JSX.Element {
     (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key === KEYBOARD_EVENT_KEYS.ENTER) {
         if (currentStep === WIZARD_STEP_KEYS.GENERATING) return;
-        if (document.activeElement?.tagName === "TEXTAREA") return;
+        if (document.activeElement?.tagName === HTML_TAG_NAME_COMPARISONS.TEXTAREA) return;
 
         const primaryBtn = document.querySelector<HTMLButtonElement>(
           `.${CSS_CLASSES.BTN_PRIMARY}:not(:disabled)`

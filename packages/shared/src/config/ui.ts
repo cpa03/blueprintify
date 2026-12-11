@@ -1993,6 +1993,42 @@ export const HTML_TAG_SELECTORS = {
 } as const;
 
 /**
+ * HTML `tagName` IDL Comparison Literals
+ * Centralized source of truth for the uppercase tag-name strings compared
+ * against `HTMLElement.tagName` (IDL property read) in runtime code.
+ *
+ * Pairing contract (two-way, silent-failure): the write side is the rendered
+ * HTML element tree (React JSX tag names — literal-required per Iteration
+ * 206/216 precedent) while the read side flows through `el.tagName === "…"`.
+ * The HTML spec requires `tagName` to return the *uppercase* form for HTML
+ * elements, which is the opposite case convention of the sibling families
+ * `DOM_ELEMENT_TAGS` (lowercase `createElement` argument) and
+ * `HTML_TAG_SELECTORS` (lowercase CSS selector fragment) — the three families
+ * must never be interchanged. A typo on the comparison side does not throw:
+ * the equality check silently returns `false` and the guard takes the wrong
+ * branch. Concretely:
+ * - **`TEXTAREA`** typo in Wizard's Cmd/Ctrl+Enter handler → the
+ *   active-element guard never matches, so the shortcut fires the primary
+ *   button click while the user is typing in the description textarea
+ *   (interrupts input / double-action mid-keystroke).
+ * - **`INPUT`/`TEXTAREA`** typo in `useFocusOnStepChange` → the
+ *   select()-on-focus branch never runs, so an already-populated field
+ *   receives focus without selecting its value (user must manually select
+ *   before overwriting — UX regression with zero type errors).
+ *
+ * Flexy says: No bare uppercase tagName string literals in === comparisons
+ * where a constant family exists!
+ * Usage: import { HTML_TAG_NAME_COMPARISONS } from "@blueprint/shared";
+ *        if (el.tagName === HTML_TAG_NAME_COMPARISONS.TEXTAREA) …
+ */
+export const HTML_TAG_NAME_COMPARISONS = {
+  /** Text input — useFocusOnStepChange select()-on-focus guard */
+  INPUT: "INPUT" as const,
+  /** Textarea — Wizard Cmd+Enter guard + useFocusOnStepChange select()-on-focus */
+  TEXTAREA: "TEXTAREA" as const,
+} as const;
+
+/**
  * HTML Content-Attribute Selectors (non-`data-*`, closest / querySelector)
  * Centralized source of truth for presence-check selectors on HTML content
  * attributes (attributes that are not `data-*` and not ARIA) passed to
