@@ -33,7 +33,7 @@ Deliberately skipped: test files (`EditorEmptyState.test.tsx` `tagName).not.toBe
 
 | PR # | Branch | Title |
 | ---- | ------ | ----- |
-| TBD (this PR) | `flexy/iteration-230-tag-name-idl` | refactor(flexy): centralize HTML tagName IDL comparison literals (Iteration 230) |
+| #4157 | `flexy/iteration-230-tag-name-idl` | refactor(flexy): centralize HTML tagName IDL comparison literals (Iteration 230) |
 
 ### ✅ Flexy Iteration 229: Centralize HTML Tag Selectors, Content-Attribute Selectors & Toast `dataset` IDL Reads
 
