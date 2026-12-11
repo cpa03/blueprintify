@@ -22,6 +22,7 @@ import {
   ARIA_ROLES,
   DOM_ATTRIBUTES,
   DOM_ELEMENT_TAGS,
+  HTML_TAG_NAME_COMPARISONS,
 } from "@blueprint/shared";
 
 /** Configuration options for step change focus behavior */
@@ -88,7 +89,8 @@ export function useFocusOnStepChange(stepId: string, options: UseFocusOnStepChan
 
       const inputElement = firstElement as HTMLInputElement;
       if (
-        (firstElement.tagName === "INPUT" || firstElement.tagName === "TEXTAREA") &&
+        (firstElement.tagName === HTML_TAG_NAME_COMPARISONS.INPUT ||
+          firstElement.tagName === HTML_TAG_NAME_COMPARISONS.TEXTAREA) &&
         inputElement.value.length > 0
       ) {
         inputElement.select();
