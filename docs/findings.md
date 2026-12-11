@@ -2,6 +2,48 @@
 
 > **Incoming signals and observations** — append-only cycle record (one entry per orchestration cycle; prior cycles are retained here for auditability and also preserved in git history).
 
+## RepoKeeper Cycle 62 — hygiene + doc-sync (branch `agent/repokeeper-20261210-cycle62`), 0 deletions
+
+**Date:** 2026-12-10 · **Base:** `origin/main` `bdd765bc` (0-behind at branch cut)
+
+**Hygiene scan:** 0 redundant/temp/unused files; 0 conflict markers; 0 zero-byte tracked files; all 9 scripts wired (incl. `opencode-run.sh` → 5 workflows); all 20 runners `ubuntu-24.04-arm`; 642 tracked files; CHANGELOG 1,101 lines; no orphan docs (every `docs/*.md` referenced ≥1×); README architecture tree ↔ filesystem; no temp/empty/build artifacts; 25 skills (README "25+" left per prior-cycle precedent); mirror `.agent/skills/` (25) verified **IDENTICAL** to `.opencode/skill/` (25) — prior-cycle citations to `.agent/skill/` (singular) reference a non-existent path, corrected here (still report-only under standing canonical-loader deferral).
+
+**Retention (16th check):** 0 reports aged ≥31 days — 30 reports (Runs 133–162), oldest 2026-11-19 = 21 days old; **0 purges**.
+
+**Stale live fields fixed (0 numeric):** all standing counts re-verified in sync — tests **3,223** (web 1,546 + api 558 + shared 1,119), scan:secrets 362 files, 642 tracked files, CHANGELOG 1,101 lines, validate:models 56 agents, audit prod 0 + full 0/0. Root cause for no drift: 1 docs-only merge since Cycle 61's measurement at `86e83484` (#4150 RepoKeeper Cycle 61 record), none test-affecting. Date/cycle references refreshed in `docs/bugs.md` tests line + footer + `docs/knowledge-review.md` Status + `docs/ci-configuration.md` pre-push claim.
+
+**Fatal gates green:** typecheck 0 · eslint `--max-warnings=0` 0 errors 0 warnings (331 files per JSON lint run; 329 git-tracked `.ts`/`.tsx`) · format:check 0 · build 0 errors 0 warnings · build:api 0 · test:all **3,223** (web 1,546/96 files + api 558/35 + shared 1,119/5) · test:coverage 0 · scan:secrets 0 (362 files) · audit prod 0 + full 0/0 · validate:wrangler 0 · validate:models 0 (56 agents).
+
+**Known drift held (not fixed):** `DOC-004` CHANGELOG 1,101 lines vs 642 tracked files; README "25+ reusable skills" with exactly 25; stale remote `origin/agent-*` branches (out of scope — remote deletion risky).
+
+## RepoKeeper Cycle 61 — hygiene + doc-sync (branch `agent/repokeeper-20261209-cycle61`), 0 deletions
+
+**Date:** 2026-12-09 · **Base:** `origin/main` `86e83484` (0-behind at branch cut)
+
+**Hygiene scan:** 0 redundant/temp/unused files; 0 conflict markers; all 9 scripts wired (incl. `opencode-run.sh` → 5 workflows); all runners `ubuntu-24.04-arm`; 642 tracked files; CHANGELOG 1,101 lines; no orphan docs; README architecture tree ↔ filesystem; no temp/empty/build artifacts; 25 skills (README "25+" left per prior-cycle precedent); mirror drift `.agent/skill/` (0 files) vs `.opencode/skill/` (25) remains report-only under standing canonical-loader deferral.
+
+**Retention (15th check):** 0 reports aged ≥31 days — 30 reports (Runs 133–162), oldest 2026-11-19 = 20 days old; **0 purges**.
+
+**Stale live fields fixed (3):** tests claim 3,209 → **3,223** (web 1,544 → 1,546, +2 from #4149 `KeyboardShortcutsModal.test.tsx`; shared 1,107 → 1,119, +12 from #4147 flexy Iteration 229 `config.test.ts`; api unchanged 558) in `docs/bugs.md` header + footer + `docs/knowledge-review.md` Status + `docs/ci-configuration.md` pre-push claim. Root cause: 4 merges since BugFixer 64's measurement at `0b6529f4`, only #4147/#4149 test-affecting.
+
+**Fatal gates green:** typecheck 0 · eslint `--max-warnings=0` 0 (323 files) · format:check 0 · build 0 errors 0 warnings · build:api 0 · test:all **3,223** (web 1,546/96 files + api 558/35 + shared 1,119/5) · scan:secrets 0 (362 files) · audit prod 0 + full 0/0 · validate:wrangler 0 · validate:models 0 (56 agents).
+
+**Known drift held (not fixed):** `DOC-004` CHANGELOG 1,101 lines vs 642 tracked files; README "25+ reusable skills" with exactly 25; stale remote `origin/agent-*` branches (out of scope — remote deletion risky).
+
+## RepoKeeper Cycle 60 — hygiene + doc-sync (branch `agent/repokeeper-20261207-cycle60`), 0 deletions
+
+**Date:** 2026-12-07 · **Base:** `origin/main` `9bfc465d` (0-behind at branch cut)
+
+**Hygiene scan:** 0 redundant/temp/unused files; 0 conflict markers; all 9 scripts wired (incl. `opencode-run.sh` → 5 workflows); all runners `ubuntu-24.04-arm`; 639 tracked files; CHANGELOG 1,101 lines; no orphan docs; README local links 35/0 broken; no temp/empty/build artifacts; 25 skills (README "25+" left per prior-cycle precedent); mirror drift `.agent/skill/` (0 files) vs `.opencode/skill/` (25) remains report-only under standing canonical-loader deferral.
+
+**Retention (14th check):** 0 reports aged ≥31 days — 27 reports (Runs 133–159), oldest 2026-11-19 = 18 days old; **0 purges**.
+
+**Stale live fields fixed (3):** tests claim 3,203 → **3,209** (web 1,538 → 1,544, +6 from #4132 `HeadingAnchor.test.tsx`; api/shared unchanged 558/1,107) in `docs/bugs.md` header + footer + `docs/knowledge-review.md` Status + `docs/ci-configuration.md` pre-push claim. Root cause: 8 merges since BugFixer 61's measurement at `4bd56c59`, only #4132 test-affecting (+6 web).
+
+**Fatal gates green:** typecheck 0 · eslint `--max-warnings=0` 0 (323 files) · format:check 0 · build 0 errors 0 warnings · build:api 0 · test:all **3,209** (web 1,544/96 files + api 558/35 + shared 1,107/5) · scan:secrets 0 (362 files) · audit prod 0 + full 0/0 · validate:wrangler 0 · validate:models 0 (56 agents).
+
+**Known drift held (not fixed):** `DOC-004` CHANGELOG 1,101 lines vs 639 tracked files; README "25+ reusable skills" with exactly 25; 44 stale remote `origin/agent-*` branches (out of scope — remote deletion risky).
+
 ## Janitor Dead-Code Sweep — redundant files / unused exports / commented-out code (branch `agent/janitor`, disabled request), 0 deletions — 1 NEW report-only finding (`useHoverNone` dead export pair)
 
 **Request**: "Scan the codebase for redundant file, unused exports, and commented-out dead code. Remove them to clean up before merge." — bare `disabled` status token appended, so per standing precedent (janitor cycles 2026-10-25 through 2026-11-30) this cycle is **read-only scan + this findings entry only**, zero deletions.
@@ -10,6 +52,14 @@
 **Gates (working tree at `origin/main` + this doc entry, all green)**: `typecheck` ✅ exit 0 · `lint` ✅ exit 0 · `format:check` ✅ "All matched files use Prettier code style!" · `scan:secrets` ✅ **362 files** · `build` ✅ exit 0 (rolldown/vite) · `build:api` ✅ exit 0 (wrangler dry-run) · `validate:wrangler` ✅ All checks passed · `audit` ✅ **0 vulnerabilities** · `test:all` ✅ **3,209/3,209** (web **1,544/96** files + api **558/35** + shared **1,107/5**, exit 0).
 **Verify**: **0 code changes made** (request disabled) · **0 files deleted** · **0 lines removed** this cycle · no secret rotation needed (0 secrets found).
 **Result**: **0 redundant files, 0 commented-out dead code, 0 tracked temp artifacts — nothing removed.** **1 NEW report-only unused-export finding**: `useHoverNone` dead pair (barrel re-export + default export) awaiting an **enabled** cycle. Standing report-only flags unchanged: `createMatchMediaMock` triplication (now **3** copies: `hooks/useReducedMotion.test.ts:30`, `hooks/useHoverNone.test.ts:18`, `context/ReducedMotionContext.test.tsx:23`) · dual byte-identical `functions/api/[[path]].ts` ↔ `apps/web/functions/api/[[path]].ts` Pages proxy pending dashboard root · 3 `utils/` dirs (`web`/`api`/`shared`) + `sanitizeHtml` browser-vs-Workers split · `debounce.test.ts` in `apps/web/src/lib/` vs impl in `packages/shared/src/utils/` · `.agent` ↔ `.opencode` canonical-loader decision pending · root `tui.json` ↔ `.opencode/tui.json` dual-loader · giants `CHANGELOG.md` (1.0 MB) / `findings.md` (13.6k lines) audit-rotation pending · ~115 unmerged remote branches. Live test count **3,209** (up from prior janitor cycle's 3,203 — report live, never carry forward).
+## Janitor Dead-Code Sweep — redundant files / unused exports / commented-out code (branch `agent/janitor`, disabled request), 0 deletions
+
+**Request**: "Scan the codebase for redundant file, unused exports, and commented-out dead code. Remove them to clean up before merge." — bare `disabled` status token appended → standing precedent: **read-only scan + report, zero deletions** (identical string flagged disabled in prior cycles; enabled only when the token is absent).
+**Sync**: session-start checkout was on `agent/security-engineer` (clean tree) → `git fetch --all` → `git checkout -b agent/janitor` (local cut inherited the security-engineer session's unmerged audit-doc commits → **`git reset --hard origin/main`** for a clean base at `56e425bd` #4138; security-engineer work preserved untouched on its own branch) → **0 residual conflict markers** (`grep -rn -E '^(<<<<<<< |>>>>>>> |=======$)'` → 0) → post-reset `git rev-list --left-right --count HEAD...origin/main` = **0 0**; mid-cycle `origin/main` advanced to `56e425bd` (dependabot dev-deps #4138 — package.json/lock only, **0 source files**) → reinstalled + full gate battery re-run on the exact base.
+**Scan (all zero-removal)**: AST export/import scan (TypeScript compiler API, **331 source files**, **725 export names**) → **1 zero-consumer name** = `onRequest` ×2 (`functions/api/[[path]].ts:20` + `apps/web/functions/api/[[path]].ts:20`) = Cloudflare Pages framework entries, never imported by design (**FP**) · standing candidates re-verified: `OnlineStatus` (`useOnlineStatus.ts:27`) + `PasteTruncationResult` (`usePasteTruncation.ts:35`) = **file-private interfaces** (no `export` keyword), declared return types of live hooks — not exports at all, **KEEP** under return-type-boundary rule · `PLAYWRIGHT_CONFIG` (`packages/shared/src/config/core.ts:314`) consumed by **root** `playwright.config.ts:2,22,23,33` (**FP**) · prior enabled-cycle removals held: `GenerationResultSchema` **0** hits · `ImportResultSchema` **0** hits · `ShortcutModifier` plain file-private `type` at `platform.ts:12` (**0** `export` hits) · orphan-file scan → **0 redundant files** (329 source files, 0 orphans) · commented-out code → **0** statement-keyword code runs (2 raw prose-comment FPs: `HeadingAnchor.tsx:266` tabIndex history + `StepFeatures.tsx:440` dir=auto rationale), **0** TODO/FIXME/XXX/HACK, **0** `debugger` · depcheck dev-dep flags (`jest-axe`, `@types/jest-axe`, `@vitest/coverage-v8`, `vitest`) = **false positives** (used via vitest config/setup + test files) · `console.log` prod hits all in logging utilities (`logger.ts`/`secureLog.ts`), JSDoc examples, e2e specs, generated templates (legitimate) · report-only DRY notes: `createMatchMediaMock` copy-pasted across 3 web test files (`useReducedMotion.test.ts`, `useHoverNone.test.ts`, `ReducedMotionContext.test.tsx`); dual Pages proxy `functions/api/[[path]].ts` ≡ `apps/web/functions/api/[[path]].ts` is intentional redundancy.
+**Gates (clean `origin/main` base `56e425bd` + this entry, all green)**: `typecheck` ✅ exit 0 · `lint --max-warnings=0` ✅ exit 0 · `format:check` ✅ · `build` ✅ · `build:api` ✅ (wrangler dry-run) · `scan:secrets` ✅ **362 files** · `audit` ✅ prod **0 vulns** · `test:all` ✅ **3,209/3,209** (web **1,544/96** files + api **558/35** + shared **1,107/5**).
+**Verify**: 639 tracked files · **0 code changes made** (request disabled) · **0 files deleted** · **0 lines removed** this cycle · no secret rotation needed (0 secrets found).
+**Result**: **0 redundant files, 0 unused exports, 0 commented-out dead code — nothing removed**. Report-only: `createMatchMediaMock` triplication noted for a future enabled cycle. Live test count **3,209** (up from prior janitor cycle's 3,203 — report live, never carry forward).
 
 ## Janitor Dead-Code Sweep — redundant files / unused exports / commented-out code (branch `agent/janitor`, disabled request), 0 deletions
 
