@@ -5808,21 +5808,27 @@ describe("MEDIA_QUERIES (Flexy Iteration 208)", () => {
   });
 });
 
-describe("HTML_CONTROL_TYPES (Flexy Iteration 212)", () => {
+describe("HTML_CONTROL_TYPES (Flexy Iterations 212 + 231)", () => {
   it("should have exact control type values", () => {
     expect(HTML_CONTROL_TYPES.BUTTON).toBe("button");
     expect(HTML_CONTROL_TYPES.SUBMIT).toBe("submit");
     expect(HTML_CONTROL_TYPES.TEXT).toBe("text");
+    expect(HTML_CONTROL_TYPES.HIDDEN).toBe("hidden");
   });
 
-  it("should have 3 unique control type values", () => {
-    expect(Object.keys(HTML_CONTROL_TYPES).length).toBe(3);
+  it("should have 4 unique control type values", () => {
+    expect(Object.keys(HTML_CONTROL_TYPES).length).toBe(4);
     const values = Object.values(HTML_CONTROL_TYPES);
     expect(new Set(values).size).toBe(values.length);
   });
 
   it("should keep BUTTON and SUBMIT distinct so neutral buttons never silently submit forms", () => {
     expect(HTML_CONTROL_TYPES.BUTTON).not.toBe(HTML_CONTROL_TYPES.SUBMIT);
+  });
+
+  it("should keep HIDDEN distinct from TEXT so focusable selectors exclude hidden inputs", () => {
+    expect(HTML_CONTROL_TYPES.HIDDEN).not.toBe(HTML_CONTROL_TYPES.TEXT);
+    expect(HTML_CONTROL_TYPES.HIDDEN).toBe("hidden");
   });
 });
 
