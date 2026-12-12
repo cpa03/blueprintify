@@ -9,6 +9,7 @@ import {
   ARIA_HIDDEN_VALUES,
   DOM_ATTRIBUTES,
   HTML_CONTENT_ATTRIBUTE_SELECTORS,
+  HTML_CONTROL_TYPES,
 } from "@blueprint/shared/config";
 
 // ============================================================================
@@ -325,7 +326,7 @@ export const AUTOFOCUS_VALUES = {
 const FOCUSABLE_SELECTORS = [
   `button:not([disabled]):not([aria-hidden="${ARIA_HIDDEN_VALUES.TRUE}"])`,
   `a[href]:not([aria-hidden="${ARIA_HIDDEN_VALUES.TRUE}"])`,
-  `input:not([disabled]):not([type="hidden"]):not([aria-hidden="${ARIA_HIDDEN_VALUES.TRUE}"])`,
+  `input:not([disabled]):not([type="${HTML_CONTROL_TYPES.HIDDEN}"]):not([aria-hidden="${ARIA_HIDDEN_VALUES.TRUE}"])`,
   `select:not([disabled]):not([aria-hidden="${ARIA_HIDDEN_VALUES.TRUE}"])`,
   `textarea:not([disabled]):not([aria-hidden="${ARIA_HIDDEN_VALUES.TRUE}"])`,
   `[tabindex]:not([tabindex="-1"]):not([disabled]):not([aria-hidden="${ARIA_HIDDEN_VALUES.TRUE}"])`,

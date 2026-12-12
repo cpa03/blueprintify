@@ -1542,11 +1542,18 @@ export const DIVIDER_BUTTON_STATE_VALUES = {
  * 2. **Input keyboard/validation contract**: `<input type="text">` is the
  *    HTML default; a typo changes the virtual keyboard layout, autofill
  *    category, and constraint-validation behavior with no type error.
+ * 3. **Hidden-input focus-exclusion contract**: CSS/JS focusable-element
+ *    selectors must exclude `input[type="hidden"]` (the HTML spec makes
+ *    hidden inputs non-focusable / non-rendered). A typo'd `"hidden"`
+ *    inside a selector fragment (e.g. `"hiden"`) silently re-includes
+ *    hidden inputs in the focusable set — focus traps and roving-tabindex
+ *    navigation can land on invisible fields with zero type errors.
  *
- * Flexy says: No hardcoded type="button"/"submit"/"text" strings in components!
+ * Flexy says: No hardcoded type="button"/"submit"/"text"/"hidden" strings in components!
  * Usage: import { HTML_CONTROL_TYPES } from "@blueprint/shared";
  *        <button type={HTML_CONTROL_TYPES.BUTTON} onClick={onCancel} />
  *        <input type={HTML_CONTROL_TYPES.TEXT} value={value} />
+ *        document.querySelector(`input:not([type="${HTML_CONTROL_TYPES.HIDDEN}"])`)
  */
 export const HTML_CONTROL_TYPES = {
   /** Neutral button — never submits an enclosing form (pair: SUBMIT) */
@@ -1555,6 +1562,8 @@ export const HTML_CONTROL_TYPES = {
   SUBMIT: "submit" as const,
   /** Single-line text input (HTML default input type) */
   TEXT: "text" as const,
+  /** Non-rendered, non-focusable input (pair: TEXT — excluded from focusable selectors) */
+  HIDDEN: "hidden" as const,
 } as const;
 
 /**
