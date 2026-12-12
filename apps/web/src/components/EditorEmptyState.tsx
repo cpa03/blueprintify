@@ -30,6 +30,7 @@ import {
   ARIA_ROLES,
   DISPLAY_SYMBOLS,
   EMPTY_STATE_VALUES,
+  HTML_CONTROL_TYPES,
   PERCENT_SCALE,
 } from "@blueprint/shared/config";
 import { EDITOR_EMPTY_STATE_LABELS } from "../config/constants/content";
@@ -301,7 +302,7 @@ export const EditorEmptyState = memo(function EditorEmptyState({
             return (
               <motion.button
                 key={item.key}
-                type="button"
+                type={HTML_CONTROL_TYPES.BUTTON}
                 onClick={handleShowShortcuts}
                 {...badgeMotion}
                 aria-keyshortcuts={DISPLAY_SYMBOLS.QUESTION_MARK}
