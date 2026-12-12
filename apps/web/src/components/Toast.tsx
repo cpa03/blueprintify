@@ -334,8 +334,16 @@ const ToastItem = memo(
     // announcements — advisory information that isn't time-sensitive.
     // Custom ariaLabel (e.g., for pro tips) overrides the default role/announcement.
     const isAlert = toast.type === TOAST_TYPES.ERROR || toast.type === TOAST_TYPES.WARNING;
-    const toastRole = toast.ariaLabel ? "status" : isAlert ? "alert" : "status";
-    const toastAriaLive = toast.ariaLabel ? "polite" : isAlert ? "assertive" : "polite";
+    const toastRole = toast.ariaLabel
+      ? ARIA_ROLES.STATUS
+      : isAlert
+        ? ARIA_ROLES.ALERT
+        : ARIA_ROLES.STATUS;
+    const toastAriaLive = toast.ariaLabel
+      ? ARIA_LIVE_VALUES.POLITE
+      : isAlert
+        ? ARIA_LIVE_VALUES.ASSERTIVE
+        : ARIA_LIVE_VALUES.POLITE;
 
     return (
       <motion.div

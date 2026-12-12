@@ -78,10 +78,10 @@ export const ENTRANCE_STAGGER = {
  * Flexy says: No hardcoded keyframe strings in components!
  */
 export const SKIP_LINK_ANIMATION = {
-  /** Arrow bounce animation string */
-  ARROW_BOUNCE: "skip-arrow-bounce 1.2s ease-in-out infinite",
-  /** Glow pulse animation string */
-  GLOW_PULSE: "skip-glow-pulse 2s ease-in-out infinite",
+  /** Arrow bounce — one-shot greeting on focus (not infinite; #3622 P3 / WCAG 2.3.3) */
+  ARROW_BOUNCE: "skip-arrow-bounce 1.2s ease-in-out 0s 1 normal both",
+  /** Glow pulse — one-shot; `both` holds end-state opacity so it doesn't snap to full */
+  GLOW_PULSE: "skip-glow-pulse 2s ease-in-out 0s 1 normal both",
   /** Keyframe definition for arrow bounce */
   ARROW_BOUNCE_KEYFRAMES: `@keyframes skip-arrow-bounce { 0%,100% { transform: translateX(0); } 50% { transform: translateX(3px); } }`,
   /** Keyframe definition for glow pulse */

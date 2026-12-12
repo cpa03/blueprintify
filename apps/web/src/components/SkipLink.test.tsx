@@ -102,8 +102,9 @@ describe("SkipLink", () => {
     // name and iteration count rather than the full serialized string.
     expect(getArrow()?.style.animation).toContain("skip-arrow-bounce");
     expect(getGlow()?.style.animation).toContain("skip-glow-pulse");
-    expect(getArrow()?.style.animation).toContain("infinite");
-    expect(getGlow()?.style.animation).toContain("infinite");
+    // One-shot greeting on focus (#3622 P3): must not loop forever.
+    expect(getArrow()?.style.animation).not.toContain("infinite");
+    expect(getGlow()?.style.animation).not.toContain("infinite");
 
     act(() => {
       fireEvent.blur(link);
