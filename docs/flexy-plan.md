@@ -33,7 +33,7 @@ Deliberately skipped: test files (`Toast.test.tsx` `<button type="button">` fixt
 
 | PR # | Branch | Title |
 | ---- | ------ | ----- |
-| TBD (this PR) | `flexy/iteration-231-toast-aria-type` | refactor(flexy): centralize toast ARIA role/live ternaries and remaining bare type= literals (Iteration 231) |
+| #4160 | `flexy/iteration-231-toast-aria-type` | refactor(flexy): centralize toast ARIA role/live ternaries and remaining bare type= literals (Iteration 231) |
 
 ### ✅ Flexy Iteration 230: Centralize HTML `tagName` IDL Comparison Literals
 
