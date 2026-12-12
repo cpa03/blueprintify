@@ -40,6 +40,7 @@ import {
   DATA_BOOLEAN_VALUES,
   TOAST_DATA_ATTRIBUTES,
   TOAST_SELECTORS,
+  TOAST_DATASET,
 } from "@blueprint/shared";
 import { useToastStore, type ToastType, type Toast } from "../store/toast";
 import {
@@ -601,7 +602,7 @@ function ToastContainerComponent(): JSX.Element {
       if (neighborId !== undefined) {
         const target = Array.from(
           container.querySelectorAll<HTMLElement>(TOAST_SELECTORS.DISMISS_BUTTONS)
-        ).find((button) => button.dataset.toastDismiss === neighborId);
+        ).find((button) => button.dataset[TOAST_DATASET.DISMISS] === neighborId);
         if (target) {
           target.focus();
           return;

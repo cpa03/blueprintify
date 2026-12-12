@@ -7,6 +7,7 @@
  * - Category-based organization (general, editor, navigation, generation)
  * - Focus trap for accessibility
  * - Escape key to close
+ * - Respects prefers-reduced-motion for entrance/list animations
  *
  * @module components/KeyboardShortcutsModal
  */
@@ -27,17 +28,21 @@ import {
   ANIMATION,
 } from "../config/constants";
 import {
+  ANIMATION_DEFAULTS,
   ANIMATION_SCALE,
   KEYBOARD_EVENT_KEYS,
+  MODIFIER_KEYS,
   FRAMER_TYPE,
   DISPLAY_SYMBOLS,
   DIALOG_STATE_VALUES,
   ANIMATION_X_OFFSET,
   ANIMATION_Y_OFFSET,
+  DATA_BOOLEAN_VALUES,
 } from "@blueprint/shared";
 import { useFocusTrap, useScrollLock } from "../hooks";
+import { useReducedMotion } from "../hooks/useReducedMotion";
 import { Icon, type IconName } from "./Icon";
-import { getModifierLabel, getAltKeyLabel, isMacOS } from "../lib/platform";
+import { getModifierLabel, getAltKeyLabel, isMacOS, getAriaShortcutKey } from "../lib/platform";
 import { isEditableField } from "../lib/dom";
 import { ACCESSIBILITY_LABELS, KEY_DISPLAY } from "../config/constants/content";
 import {
@@ -81,6 +86,11 @@ const getShortcutItems = (): ShortcutItem[] => {
     {
       keys: [KEYBOARD_EVENT_KEYS.QUESTION_MARK],
       description: "Show/hide keyboard shortcuts",
+      category: SHORTCUT_CATEGORIES.GENERAL,
+    },
+    {
+      keys: [modifier, KEYBOARD_SHORTCUTS.SEARCH_SHORTCUTS.KEY.toUpperCase()],
+      description: KEYBOARD_SHORTCUTS.SEARCH_SHORTCUTS.DESCRIPTION,
       category: SHORTCUT_CATEGORIES.GENERAL,
     },
     {
@@ -203,6 +213,11 @@ function matchesQuery(shortcut: ShortcutItem, query: string): boolean {
 function KeyboardShortcutsModalComponent({ isOpen, onClose }: KeyboardShortcutsModalProps) {
   const searchInputRef = useRef<HTMLInputElement>(null);
   const [searchQuery, setSearchQuery] = useState("");
+  // Respect prefers-reduced-motion (WCAG 2.3.3): the modal's spring entrance,
+  // staggered list cascade, slide-in rows, and count-flip pop are decorative —
+  // vestibular-sensitive users get a static fade (or instant mount) instead.
+  // Mirrors ConfirmDialog's gating pattern so both dialogs behave identically.
+  const shouldReduceMotion = useReducedMotion();
   // No returnFocusTo: the default (previousFocusRef) restores focus to the
   // element that opened this modal — the Header "?" button or the empty-state
   // shortcuts badge. Pointing returnFocusTo at the modal's own close button
@@ -305,27 +320,43 @@ function KeyboardShortcutsModalComponent({ isOpen, onClose }: KeyboardShortcutsM
       {isOpen && (
         <>
           <motion.div
-            initial={{ opacity: 0 }}
+            initial={shouldReduceMotion ? {} : { opacity: 0 }}
             animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: ANIMATION.MODAL_FADE }}
+            exit={shouldReduceMotion ? {} : { opacity: 0 }}
+            transition={
+              shouldReduceMotion
+                ? ANIMATION_DEFAULTS.ZERO_DURATION
+                : { duration: ANIMATION.MODAL_FADE }
+            }
             className="fixed inset-0 bg-dark-950/80 backdrop-blur-sm z-50"
             onClick={onClose}
             aria-hidden={ARIA_HIDDEN_VALUES.TRUE}
           />
 
           <motion.div
-            initial={{
-              opacity: 0,
-              scale: ANIMATION_SCALE.SUBTLE,
-              y: ANIMATION_Y_OFFSET.DROP_LARGE,
-            }}
+            initial={
+              shouldReduceMotion
+                ? {}
+                : {
+                    opacity: 0,
+                    scale: ANIMATION_SCALE.SUBTLE,
+                    y: ANIMATION_Y_OFFSET.DROP_LARGE,
+                  }
+            }
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: ANIMATION_SCALE.SUBTLE, y: ANIMATION_Y_OFFSET.DROP_LARGE }}
-            transition={{
-              type: FRAMER_TYPE.SPRING,
-              ...SPRING_CONFIG.GENTLE,
-            }}
+            exit={
+              shouldReduceMotion
+                ? {}
+                : { opacity: 0, scale: ANIMATION_SCALE.SUBTLE, y: ANIMATION_Y_OFFSET.DROP_LARGE }
+            }
+            transition={
+              shouldReduceMotion
+                ? ANIMATION_DEFAULTS.ZERO_DURATION
+                : {
+                    type: FRAMER_TYPE.SPRING,
+                    ...SPRING_CONFIG.GENTLE,
+                  }
+            }
             className="fixed inset-0 z-50 flex items-center justify-center p-4 pointer-events-none"
             role={ARIA_ROLES.DIALOG}
             aria-modal={ARIA_MODAL_VALUES.TRUE}
@@ -335,6 +366,9 @@ function KeyboardShortcutsModalComponent({ isOpen, onClose }: KeyboardShortcutsM
             data-has-query={Boolean(searchQuery)}
             data-results-count={filteredShortcuts.length}
             data-category-count={entries.length}
+            data-reduced-motion={
+              shouldReduceMotion ? DATA_BOOLEAN_VALUES.TRUE : DATA_BOOLEAN_VALUES.FALSE
+            }
           >
             <div
               ref={containerRef as React.RefObject<HTMLDivElement>}
@@ -397,6 +431,7 @@ function KeyboardShortcutsModalComponent({ isOpen, onClose }: KeyboardShortcutsM
                                focus:outline-none focus:ring-2 focus:ring-primary-500/50 focus:border-primary-500/50
                                transition-all duration-200"
                     aria-label={ACCESSIBILITY_LABELS.KEYBOARD_SHORTCUTS.SEARCH}
+                    aria-keyshortcuts={getAriaShortcutKey(KEYBOARD_EVENT_KEYS.F, MODIFIER_KEYS.CMD)}
                     role={ARIA_ROLES.SEARCHBOX}
                     autoComplete={HTML_AUTOCOMPLETE_VALUES.OFF}
                     enterKeyHint={ENTER_KEY_HINTS.SEARCH}
@@ -414,10 +449,18 @@ function KeyboardShortcutsModalComponent({ isOpen, onClose }: KeyboardShortcutsM
                   <AnimatePresence>
                     {searchQuery && (
                       <motion.button
-                        initial={{ opacity: 0, scale: ANIMATION_SCALE.STANDARD }}
+                        initial={
+                          shouldReduceMotion ? {} : { opacity: 0, scale: ANIMATION_SCALE.STANDARD }
+                        }
                         animate={{ opacity: 1, scale: 1 }}
-                        exit={{ opacity: 0, scale: ANIMATION_SCALE.STANDARD }}
-                        transition={{ duration: ANIMATION.FAST }}
+                        exit={
+                          shouldReduceMotion ? {} : { opacity: 0, scale: ANIMATION_SCALE.STANDARD }
+                        }
+                        transition={
+                          shouldReduceMotion
+                            ? ANIMATION_DEFAULTS.ZERO_DURATION
+                            : { duration: ANIMATION.FAST }
+                        }
                         onClick={handleClearSearch}
                         className="absolute right-3 top-1/2 -translate-y-1/2 text-dark-400 hover:text-white
                                    hover:bg-dark-700/50 rounded-md p-1 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500/50"
@@ -448,12 +491,20 @@ function KeyboardShortcutsModalComponent({ isOpen, onClose }: KeyboardShortcutsM
                   entries.map(([category, categoryShortcuts], categoryIndex) => (
                     <motion.div
                       key={category}
-                      initial={{ opacity: 0, y: ANIMATION_Y_OFFSET.DROP_STANDARD }}
+                      initial={
+                        shouldReduceMotion
+                          ? {}
+                          : { opacity: 0, y: ANIMATION_Y_OFFSET.DROP_STANDARD }
+                      }
                       animate={{ opacity: 1, y: 0 }}
-                      transition={{
-                        delay: categoryIndex * ANIMATION.STAGGER,
-                        duration: ANIMATION.SUBTLE_MOVE,
-                      }}
+                      transition={
+                        shouldReduceMotion
+                          ? ANIMATION_DEFAULTS.ZERO_DURATION
+                          : {
+                              delay: categoryIndex * ANIMATION.STAGGER,
+                              duration: ANIMATION.SUBTLE_MOVE,
+                            }
+                      }
                     >
                       <div className="flex items-center gap-2 mb-3">
                         <span
@@ -477,20 +528,32 @@ function KeyboardShortcutsModalComponent({ isOpen, onClose }: KeyboardShortcutsM
                           {categoryShortcuts.map((shortcut, index) => (
                             <motion.div
                               key={shortcut.description}
-                              layout
-                              initial={{ opacity: 0, x: ANIMATION_X_OFFSET.SLIDE_LEFT_FAR }}
+                              layout={!shouldReduceMotion}
+                              initial={
+                                shouldReduceMotion
+                                  ? {}
+                                  : { opacity: 0, x: ANIMATION_X_OFFSET.SLIDE_LEFT_FAR }
+                              }
                               animate={{ opacity: 1, x: 0 }}
-                              exit={{
-                                opacity: 0,
-                                x: ANIMATION_X_OFFSET.SLIDE_RIGHT_SMALL,
-                                scale: ANIMATION_SCALE.SUBTLE,
-                              }}
-                              transition={{
-                                delay:
-                                  categoryIndex * ANIMATION.STAGGER +
-                                  (index * ANIMATION.STAGGER) / 2,
-                                duration: ANIMATION.NORMAL,
-                              }}
+                              exit={
+                                shouldReduceMotion
+                                  ? {}
+                                  : {
+                                      opacity: 0,
+                                      x: ANIMATION_X_OFFSET.SLIDE_RIGHT_SMALL,
+                                      scale: ANIMATION_SCALE.SUBTLE,
+                                    }
+                              }
+                              transition={
+                                shouldReduceMotion
+                                  ? ANIMATION_DEFAULTS.ZERO_DURATION
+                                  : {
+                                      delay:
+                                        categoryIndex * ANIMATION.STAGGER +
+                                        (index * ANIMATION.STAGGER) / 2,
+                                      duration: ANIMATION.NORMAL,
+                                    }
+                              }
                               className="flex items-center justify-between py-2 px-3 rounded-lg hover:bg-dark-800/50 transition-colors duration-200 group"
                             >
                               <span className="text-dark-300 group-hover:text-white transition-colors duration-200">
@@ -516,7 +579,9 @@ function KeyboardShortcutsModalComponent({ isOpen, onClose }: KeyboardShortcutsM
                   ))
                 ) : (
                   <motion.div
-                    initial={{ opacity: 0, y: ANIMATION_Y_OFFSET.DROP_STANDARD }}
+                    initial={
+                      shouldReduceMotion ? {} : { opacity: 0, y: ANIMATION_Y_OFFSET.DROP_STANDARD }
+                    }
                     animate={{ opacity: 1, y: 0 }}
                     className="flex flex-col items-center justify-center py-16 text-dark-400"
                   >
@@ -563,12 +628,18 @@ function KeyboardShortcutsModalComponent({ isOpen, onClose }: KeyboardShortcutsM
                       <motion.span
                         key={filteredShortcuts.length}
                         className="tabular-nums inline-block"
-                        initial={{ scale: ANIMATION_SCALE.POP_IN, opacity: 0 }}
+                        initial={
+                          shouldReduceMotion ? {} : { scale: ANIMATION_SCALE.POP_IN, opacity: 0 }
+                        }
                         animate={{ scale: 1, opacity: 1 }}
-                        transition={{
-                          type: FRAMER_TYPE.SPRING,
-                          ...SPRING_CONFIG.COUNTER_FLIP,
-                        }}
+                        transition={
+                          shouldReduceMotion
+                            ? ANIMATION_DEFAULTS.ZERO_DURATION
+                            : {
+                                type: FRAMER_TYPE.SPRING,
+                                ...SPRING_CONFIG.COUNTER_FLIP,
+                              }
+                        }
                       >
                         {filteredShortcuts.length}
                       </motion.span>{" "}

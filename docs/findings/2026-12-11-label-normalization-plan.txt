@@ -1,0 +1,140 @@
+Total issues needing changes: 137
+  #846 [SECURITY] Share routes missing rate limiting and validation: +security,P2 -
+  #847 [SECURITY] Authentication bypass when API_KEY not set: +security,P1 -
+  #848 [SECURITY] CORS wildcard default allows all origins: +security,P2 -
+  #849 [CI/CD] Tests not running in PR gatekeeper workflow: +ci,P2 -
+  #850 [CI/CD] Add Dependabot for dependency security scanning: +ci,P3 -
+  #863 [DX] Add GitHub issue and PR templates: + -P3
+  #864 [SECURITY] Disable source map upload in production: + -area:security-engineer
+  #865 [REFACTOR] Split large files for maintainability: +refactor,P3 -type:refactor
+  #866 [BACKEND] Use DI container in routes instead of direct insta: +refactor,P3 -type:refactor
+  #867 [BACKEND] Add /health endpoint for load balancer health chec: +enhancement,P2 -type:feature,priority:medium
+  #868 [BACKEND] Add request ID middleware for traceability: +enhancement,P2 -type:feature,priority:medium
+  #869 [SHARED] Extract common utilities to shared package: +refactor,P2 -type:refactor,priority:medium
+  #870 [DOCUMENTATION] Add JSDoc to React components: +docs,P2 -documentation,priority:medium
+  #872 [TEST] Expand E2E test coverage with Playwright: +test,P2 -priority:medium
+  #873 [FRONTEND] Lower chunkSizeWarningLimit from 700 to 500: +enhancement,P3 -priority:low
+  #874 [FRONTEND] Convert ErrorBoundary from class to functional co: +refactor,P3 -type:refactor,priority:low
+  #875 [FRONTEND] Remove Framer Motion from SkipLink for accessibil: +enhancement,P3 -priority:low
+  #876 [BUILD] Add TypeScript project references for monorepo: +enhancement,P2 -type:feature,priority:medium
+  #877 [AI-AGENT] Add missing skills for Cloudflare and E2E testing: +enhancement,P3 -type:feature,priority:low
+  #878 [AI-AGENT] Add missing commands (deploy, lint, typecheck, au: +enhancement,P3 -type:feature,priority:low
+  #879 [AI-AGENT] Implement plugin/hook system for extensible agent: +enhancement,P3 -type:feature,priority:low
+  #880 [CODE-QUALITY] Fix unsafe type assertions across codebase: +refactor,P2 -type:refactor,priority:medium
+  #881 [CODE-QUALITY] Standardize logging with secureLog utilities: +refactor,P3 -type:refactor,priority:low
+  #885 [PLATFORM] Standardize actions/checkout to v5 across all wor: +ci,P2 -type:refactor,priority:medium
+  #890 [SECURITY] Replace CORS wildcard default with explicit origi: +P2 -area:security-engineer
+  #891 [SECURITY] Add production warning when API_KEY not configure: +P2 -area:security-engineer
+  #892 [SECURITY] Add ownership verification for share deletion: +P2 -area:security-engineer
+  #893 [BACKEND] Implement D1 Database Service for production: +enhancement,P3 -type:feature
+  #894 [PLATFORM] Add automated Cloudflare Workers deployment workf: +ci,P3 -type:feature
+  #896 [BACKEND] Align share route with project validation and erro: +refactor,P2 -type:refactor,priority:medium
+  #897 [PLATFORM] Configure GitHub Environments with protection rul: +enhancement,P2 -type:feature,priority:medium
+  #899 [CODE-QUALITY] Remove unused asyncHandler middleware: +refactor,P3 -type:refactor,priority:low
+  #900 [CODE-QUALITY] Replace z.unknown() with typed schemas: +refactor,P3 -type:refactor,priority:low
+  #905 [SECURITY] Share route ID validation allows potential inject: +P1 -area:security-engineer
+  #906 [SECURITY] Export/Import endpoints missing rate limiting: +P2 -area:security-engineer
+  #908 [BACKEND] Export/Import routes missing max length validation: +enhancement,P3 -
+  #909 [BACKEND] Inconsistent error response format in share routes: +enhancement,P3 -
+  #910 [BACKEND] Duplicate validation in share routes: +enhancement,P2 -priority:medium
+  #911 [BACKEND] OpenAI service missing tests with mocked client: +test,P2 -priority:medium
+  #912 [FRONTEND] Missing useMemo optimizations in Wizard component: +enhancement,P2 -priority:medium
+  #913 [FRONTEND] Missing Suspense boundaries around lazy component: +enhancement,P2 -priority:medium
+  #914 [PLATFORM] Add rollback procedure documentation: +enhancement,P2 -priority:medium
+  #915 [PLATFORM] Add CodeQL security scanning workflow: +security,P2 -priority:medium,area:security-engineer
+  #916 [PLATFORM] Add performance budget enforcement: +enhancement,P2 -priority:medium
+  #917 [TESTING] Add integration tests for API routes: +test,P2 -priority:medium
+  #918 [TESTING] Add accessibility tests with jest-axe: +test,P2 -priority:medium
+  #919 [SHARED] Extract HTTP status codes to shared package: +enhancement,P2 -priority:medium
+  #920 [SHARED] Add Share schema types to shared package: +enhancement,P2 -priority:medium
+  #921 [SHARED] Extract security validation patterns to shared pack: +enhancement,P2 -priority:medium
+  #924 [DOCUMENTATION] Add component documentation with Storybook: +docs,P3 -priority:low
+  #927 [FRONTEND] Add error boundary per feature section: +enhancement,P2 -priority:medium
+  #928 [SECURITY] Add input sanitization for blueprint content: +security,P2 -area:security-engineer
+  #930 [SECURITY] MEDIUM: Permissive CORS Default (Wildcard): +P2 -priority:medium
+  #934 [CODE QUALITY] MEDIUM: Store Load/Save State Duplication: +P2 -type:refactor,priority:medium
+  #935 [TESTING] HIGH: API Controllers Have Zero Test Coverage: +test,P1 -
+  #936 [TESTING] HIGH: Zustand Stores Have Zero Test Coverage: +test,P1 -
+  #947 REFACTOR: Extract route handler factory to eliminate duplica: +refactor,P3 -type:refactor
+  #951 TEST: Add functional E2E tests for critical user workflows: +test,P2 -
+  #953 CI: Add test execution to PR gatekeeper workflow: +ci,P2 -priority:medium
+  #954 TEST: Add tests for critical untested files: +test,P2 -priority:medium
+  #955 SECURITY: Strengthen Content-Security-Policy: +P3 -priority:low
+  #958 CLEANUP: Remove console statements from production code: +P3 -priority:low
+  #973 SECURITY: ajv package has 9 moderate severity vulnerabilitie: +P2 -priority:medium,area:security-engineer
+  #974 INNOVATION: Add AI-powered code review automation to CI pipe: +P2 -priority:medium
+  #1014 [HIGH] Insufficient Component Test Coverage - Only 4 tests f: + -enhancement
+  #1015 [MEDIUM] Missing playwright.config.ts - Playwright not usabl: +test,P2 -priority:medium,enhancement
+  #1016 [LOW] ESLint configuration verification needed: +P3 -priority:low
+  #1019 [MEDIUM] Minimal E2E Test Coverage - Only 1 test for critica: +test,P2 -priority:medium,enhancement
+  #1046 [SECURITY] MEDIUM: Share IDs Accessible Without Authenticati: +P2 -priority:medium
+  #1049 [DEVOPS] MEDIUM: No Backup CI Pipeline - Single Point of Fai: +ci,P2 -priority:medium
+  #1051 [API] LOW: Mixed Validation Patterns Across Routes: +enhancement,P3 -priority:low
+  #1052 [FRONTEND] LOW: ErrorBoundary Class Component Could Be Moder: +enhancement,P3 -priority:low
+  #1053 [TESTING] MEDIUM: API Middleware Lacks Test Coverage - auth,: +test,P2 -priority:medium
+  #1054 [INNOVATION] Add Local Dev Docker Support for Environment Pa: +enhancement,P3 -priority:low
+  #1084 [DEVOPS] MEDIUM: No Dependency Vulnerability Scanning in CI: + -enhancement
+  #1088 [DEVOPS] MEDIUM: No Secrets Detection in CI: + -enhancement
+  #1116 [INNOVATION-001] AI-Powered Blueprint Auto-Completion Featur: +P3 -priority:low
+  #1117 [DX-001] Improve Local Development Experience: +P3 -priority:low
+  #1118 [UX-001] Improve Accessibility - Keyboard Navigation and Scr: +P3 -priority:low
+  #1141 TEST-001: Missing Test Coverage - API Utils & Services: +P2 -priority:medium
+  #1142 DX-001: Developer Experience Enhancement Opportunities: +P3 -priority:low
+  #1143 INNOVATION-001: AI-Native Feature Enhancement Opportunities: +P3 -priority:low
+  #1161 [Chore] Upgrade outdated dependencies: +P2 -priority:medium
+  #1163 [Refactor] Split large constants files into smaller modules: +P2 -type:refactor,priority:medium
+  #1165 [Infra] Replace placeholder Cloudflare resource IDs in wrang: +P2 -priority:medium
+  #1166 [Infra] Add .nvmrc for Node version specification: +P3 -priority:low
+  #1167 [Security] Implement localStorage encryption for sensitive d: +P3 -priority:low
+  #3554 [OCR Scan] .agent/registry/index.json — 8 findings (1 high/c: +bug,P2 -
+  #3555 [OCR Scan] .opencode/opencode.json — 2 findings (1 high/crit: +bug,P2 -
+  #3556 [OCR Scan] apps/api/package.json — 2 findings (2 high/critic: +bug,P1 -
+  #3557 [OCR Scan] apps/api/wrangler.test.toml — 5 findings (1 high/: +bug,P2 -
+  #3558 [OCR Scan] apps/api/wrangler.toml — 5 findings (2 high/criti: +bug,P1 -
+  #3559 [OCR Scan] apps/web/index.html — 8 findings (1 high/critical: +bug,P2 -
+  #3560 [OCR Scan] apps/web/package.json — 5 findings (2 high/critic: +bug,P1 -
+  #3561 [OCR Scan] apps/web/postcss.config.js — 2 findings (0 high/c: +bug,P3 -
+  #3562 [OCR Scan] apps/web/src/index.css — 6 findings (0 high/criti: +bug,P3 -
+  #3563 [OCR Scan] apps/web/src/styles/markdown.css — 3 findings (0 : +bug,P3 -
+  #3564 [OCR Scan] apps/web/tailwind.config.js — 4 findings (1 high/: +bug,P2 -
+  #3565 [OCR Scan] eslint.config.js — 3 findings (0 high/critical): +bug,P3 -
+  #3566 [OCR Scan] package.json — 5 findings (3 high/critical): +bug,P1 -
+  #3567 [OCR Scan] packages/shared/fix-esm.mjs — 5 findings (1 high/: +bug,P2 -
+  #3568 [OCR Scan] packages/shared/package.json — 2 findings (2 high: +bug,P1 -
+  #3569 [OCR Scan] schema.sql — 6 findings (3 high/critical): +bug,P1 -
+  #3570 [OCR Scan] scripts/brocula-hunt.mjs — 5 findings (2 high/cri: +bug,P1 -
+  #3571 [OCR Scan] scripts/brocula-sweep.mjs — 7 findings (3 high/cr: +bug,P1 -
+  #3572 [OCR Scan] scripts/lh-warm.mjs — 6 findings (3 high/critical: +bug,P1 -
+  #3573 [OCR Scan] scripts/normalize-issue-labels.mjs — 9 findings (: +bug,P1 -
+  #3574 [OCR Scan] scripts/scan-secrets.mjs — 9 findings (3 high/cri: +bug,P1 -
+  #3575 [OCR Scan] scripts/validate-wrangler.mjs — 6 findings (3 hig: +bug,P1 -
+  #3576 [OCR Scan] apps/api/src/config/constants.ts — 2 findings (0 : +bug,P3 -
+  #3577 [OCR Scan] apps/api/src/config/constants/env.ts — 1 findings: +bug,P3 -
+  #3578 [OCR Scan] apps/api/src/config/constants/network.ts — 1 find: +bug,P3 -
+  #3579 [OCR Scan] apps/api/src/config/constants/prompts.ts — 1 find: +bug,P3 -
+  #3580 [OCR Scan] apps/api/src/config/constants/share.ts — 2 findin: +bug,P2 -
+  #3581 [OCR Scan] apps/api/src/config/constants/storage.ts — 1 find: +bug,P3 -
+  #3582 [OCR Scan] apps/api/src/config/env.ts — 3 findings (0 high/c: +bug,P3 -
+  #3583 [OCR Scan] apps/api/src/config/prompt-security.ts — 2 findin: +bug,P2 -
+  #3584 [OCR Scan] apps/api/src/di/container.ts — 1 findings (0 high: +bug,P3 -
+  #3585 [OCR Scan] apps/api/src/di/index.ts — 2 findings (0 high/cri: +bug,P3 -
+  #3586 [OCR Scan] apps/api/src/errors.ts — 2 findings (0 high/criti: +bug,P3 -
+  #3587 [OCR Scan] apps/api/src/middleware/auth.ts — 2 findings (0 h: +bug,P3 -
+  #3588 [OCR Scan] apps/api/src/middleware/bodyLimit.ts — 2 findings: +bug,P2 -
+  #3589 [OCR Scan] apps/web/src/components/AnimatedCopyButton.tsx — : +bug,P3 -
+  #3591 [OCR Scan] apps/web/src/components/CharacterCounter.tsx — 7 : +bug,P1 -
+  #3592 [OCR Scan] apps/web/src/components/CircularProgress.tsx — 2 : +bug,P3 -
+  #3594 [OCR Scan] apps/web/src/components/EditorEmptyState.tsx — 2 : +bug,P3 -
+  #3595 [OCR Scan] apps/web/src/components/ErrorBoundary.tsx — 2 fin: +bug,P3 -
+  #3596 [OCR Scan] apps/web/src/components/ErrorFallback.tsx — 3 fin: +bug,P3 -
+  #3598 [OCR Scan] apps/web/src/components/Header.tsx — 2 findings (: +bug,P3 -
+  #3600 [OCR Scan] apps/web/src/components/LastSavedIndicator.tsx — : +bug,P3 -
+  #3601 [OCR Scan] packages/shared/src/config/core.ts — 4 findings (: +bug,P3 -
+  #3602 [OCR Scan] packages/shared/src/config/storage.ts — 2 finding: +bug,P3 -
+  #3603 [OCR Scan] packages/shared/src/config/templates.ts — 1 findi: +bug,P3 -
+  #3604 [OCR Scan] packages/shared/src/config/ui.ts — 2 findings (0 : +bug,P3 -
+  #3605 [OCR Scan] packages/shared/src/index.ts — 2 findings (0 high: +bug,P3 -
+  #3607 [OCR Scan] packages/shared/src/types.ts — 1 findings (0 high: +bug,P3 -
+  #3622 Excessive idle motion: 13 infinite animations on static land: +bug,P1 -
+
+Dry run — no changes applied. Re-run with --apply to mutate labels.

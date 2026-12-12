@@ -4,6 +4,70 @@
 
 Eliminate hardcoded values and build a modular, single-source-of-truth system.
 
+### ✅ Flexy Iteration 230: Centralize HTML `tagName` IDL Comparison Literals
+
+**Problem**: 2 unique uppercase `tagName` comparison literals survived 229 iterations across 2 web runtime files, with no constant family anywhere — and Iteration 219's `DOM_ELEMENT_TAGS` (lowercase `createElement` argument) plus Iteration 229's `HTML_TAG_SELECTORS` (lowercase CSS selector fragment) covered the other two tag-identity surfaces while the third leg — the HTML-spec-mandated *uppercase* `HTMLElement.tagName` IDL read — was left bare. Breakdown: 1× Wizard (`document.activeElement?.tagName === "TEXTAREA"` — Cmd/Ctrl+Enter active-element guard so the shortcut does not fire the primary button while the user types in the description textarea) plus 2× `useFocusOnStepChange` (`firstElement.tagName === "INPUT" || firstElement.tagName === "TEXTAREA"` — select()-on-focus so an already-populated field's value is selected when step focus lands). Each participates in a silent-failure pairing contract: the write side is the rendered React JSX element tree (literal-required per Iteration 206/216 precedent) while the read side flows through `el.tagName === "…"`. The HTML spec requires `tagName` to return the *uppercase* form for HTML elements — the opposite case convention of the sibling families — so a typo (or case-convention mixup with `DOM_ELEMENT_TAGS.TEXTAREA === "textarea"`) does not throw: the equality check silently returns `false` and the guard takes the wrong branch. Concretely: (1) **`TEXTAREA`** typo in Wizard's Cmd/Ctrl+Enter handler → the active-element guard never matches, so the shortcut fires the primary button click while the user is typing in the description textarea (interrupts input / double-action mid-keystroke) while the identical guard still works nowhere else; (2) **`INPUT`/`TEXTAREA`** typo in `useFocusOnStepChange` → the select()-on-focus branch never runs, so an already-populated field receives focus without selecting its value (user must manually select before overwriting — UX regression with zero type errors). Flexy says: no bare uppercase tagName string literals in `===` comparisons where a constant family exists!
+
+| File | Change |
+|------|--------|
+| `packages/shared/src/config/ui.ts` | NEW `HTML_TAG_NAME_COMPARISONS` (INPUT, TEXTAREA — 2 entries, two-way pairing-contract docblock covering JSX-tag write vs `tagName ===` read silent-failure + case-convention warning against `DOM_ELEMENT_TAGS`/`HTML_TAG_SELECTORS` interchange + Wizard Cmd+Enter and useFocusOnStepChange select() regression modes), placed after `HTML_TAG_SELECTORS` |
+| `packages/shared/src/index.ts` | Exported `HTML_TAG_NAME_COMPARISONS` on the root barrel |
+| `packages/shared/src/config.test.ts` | +1 describe `HTML_TAG_NAME_COMPARISONS` (exact uppercase values, entry count 2 + uniqueness, uppercase IDL invariant, TEXTAREA byte-identity case-shifted against `DOM_ELEMENT_TAGS.TEXTAREA` + distinctness from the lowercase form) |
+| `apps/web/src/components/Wizard.tsx` | 1 site: bare `document.activeElement?.tagName === "TEXTAREA"` → `HTML_TAG_NAME_COMPARISONS.TEXTAREA` (+ import on existing `@blueprint/shared` line) |
+| `apps/web/src/hooks/useFocusOnStepChange.ts` | 1 site: bare `tagName === "INPUT" \|\| tagName === "TEXTAREA"` → `HTML_TAG_NAME_COMPARISONS.INPUT` / `.TEXTAREA` (+ import on existing `@blueprint/shared` line) |
+| `docs/flexy-plan.md` | Iteration 230 entry |
+
+Deliberately skipped: test files (`EditorEmptyState.test.tsx` `tagName).not.toBe("BUTTON")`, `MarkdownRenderer.test.tsx` `tagName).toBe("CODE")` — constants preserve the identical byte value so assertions stay green — Iteration 194/196/206/208/212/213/217/218/219/220/221/222/223/224/225/226/227/228/229 precedent); JSX tag *names* on the write side (literal-required per Iteration 206/216); `DOM_ELEMENT_TAGS` lowercase values (createElement argument domain — case-convention pinned by the case-shift byte-identity test); `HTML_TAG_SELECTORS` lowercase values (CSS selector domain); `instanceof HTMLInputElement` / `HTMLTextAreaElement` constructor checks in `lib/dom.ts` (IDL type guards, not string comparisons); `node_modules`/`dist`.
+
+## Verification (Iteration 230)
+
+- ✅ `npm run typecheck` — clean (shared / api / web)
+- ✅ `npx eslint . --ext .ts,.tsx --max-warnings 0` — zero errors, zero warnings (fatal gate passes)
+- ✅ `npm run build` + `npm run build:api` (dry-run) — clean
+- ✅ `npm run scan:secrets` — clean
+- ✅ `npx prettier --check` (touched files) — clean
+- ✅ `npm run test:all` — all tests passing (+4 shared net new assertions)
+- ✅ Residual scan — 0 bare `"INPUT"` / `"TEXTAREA"` tagName comparison literals in runtime source (excluding tests, the centralized `HTML_TAG_NAME_COMPARISONS` config, config docblocks & docs)
+
+## PR (Iteration 230)
+
+| PR # | Branch | Title |
+| ---- | ------ | ----- |
+| #4157 | `flexy/iteration-230-tag-name-idl` | refactor(flexy): centralize HTML tagName IDL comparison literals (Iteration 230) |
+
+### ✅ Flexy Iteration 229: Centralize HTML Tag Selectors, Content-Attribute Selectors & Toast `dataset` IDL Reads
+
+**Problem**: 3 hardcoded selector/dataset literals survived 228 iterations across 3 web runtime files, with no constant family anywhere — and Iteration 228's skipped list explicitly deferred the non-`data-*` categories (`closest("button")` tag selector, `closest("[contenteditable]")` content-attribute selector) while the `TOAST_DATA_ATTRIBUTES` docblock itself documented `dataset.toastDismiss` as the third leg of the three-way toast pairing contract but left the call site bare. Breakdown: 1× ConfirmDialog (`closest("button")` — Enter-key native-activation bypass so a focused dialog button's native click fires instead of a second destructive `handleConfirm()`), 1× `lib/dom.ts` (`closest("[contenteditable]")` — jsdom fallback for `isEditableField` so `?` inside CodeMirror doesn't open the shortcuts modal), 1× Toast (`button.dataset.toastDismiss === neighborId` — camelCase IDL read of `data-toast-dismiss` for post-dismiss focus hand-off). Each participates in a silent-failure pairing contract: (1) the tag-selector write side is the rendered React JSX element tree (literal-required) while the read side flows through `closest()` — a typo returns `null` and ConfirmDialog's Enter guard silently takes the wrong branch, re-running destructive confirm while the dialog looks healthy; (2) the content-attribute write side is CodeMirror/React `contenteditable` while the read side is `closest("[contenteditable]")` — a typo makes the jsdom `isContentEditable` fallback never match, so global shortcuts hijack typing in the editor; (3) the dataset write side is the JSX literal `data-toast-dismiss={…}` while the read side is `HTMLElement.dataset` camelCase IDL — a typo makes the property `undefined`, the equality check fails, and focus after auto-dismiss parks on the container instead of the neighbor dismiss button (WCAG 2.4.3). Flexy says: no bare tag/content-attribute selector strings or dataset camelCase property literals where a constant family exists!
+
+| File | Change |
+|------|--------|
+| `packages/shared/src/config/ui.ts` | NEW `HTML_TAG_SELECTORS` (BUTTON — 1 entry, tag-selector pairing-contract docblock covering JSX-tag write vs closest read silent-failure + ConfirmDialog destructive-confirm regression); NEW `HTML_CONTENT_ATTRIBUTE_SELECTORS` (CONTENTEDITABLE — 1 entry, bracket-presence pairing-contract docblock covering contenteditable write vs closest read + shortcut-hijack regression + FOCUSABLE_SELECTORS byte-identity); NEW `TOAST_DATASET` (DISMISS — 1 entry, three-way toast pairing-contract docblock covering JSX data-attr write vs dataset IDL read + WCAG 2.4.3 + derivation from `TOAST_DATA_ATTRIBUTES`); `TOAST_DATA_ATTRIBUTES` docblock updated: bare `dataset.toastDismiss` → `TOAST_DATASET.DISMISS` |
+| `packages/shared/src/index.ts` | Exported `HTML_TAG_SELECTORS`, `HTML_CONTENT_ATTRIBUTE_SELECTORS`, `TOAST_DATASET` on the root barrel |
+| `packages/shared/src/config.test.ts` | +3 describes: `HTML_TAG_SELECTORS` (exact value, count 1 + uniqueness, lowercase, byte-identity with DOM_ELEMENT_TAGS fragment), `HTML_CONTENT_ATTRIBUTE_SELECTORS` (exact `[contenteditable]`, count 1 + uniqueness, bracket-pair invariant, `:not()` composition byte-identity), `TOAST_DATASET` (exact `toastDismiss`, count 1 + uniqueness, derivation lockstep with `TOAST_DATA_ATTRIBUTES.DISMISS`, distinctness from content-attribute name) |
+| `apps/web/src/lib/dom.ts` | 1 site: bare `closest("[contenteditable]")` → `HTML_CONTENT_ATTRIBUTE_SELECTORS.CONTENTEDITABLE` (+ import) |
+| `apps/web/src/components/ConfirmDialog.tsx` | 1 site: bare `closest("button")` → `HTML_TAG_SELECTORS.BUTTON` (+ import on existing `@blueprint/shared/config` line) |
+| `apps/web/src/components/Toast.tsx` | 1 site: bare `button.dataset.toastDismiss` → `button.dataset[TOAST_DATASET.DISMISS]` (+ `TOAST_DATASET` added to existing `@blueprint/shared` import) |
+| `apps/web/src/config/constants/accessibility.ts` | 1 site: `FOCUSABLE_SELECTORS` bare `` `[contenteditable]:not(…)` `` fragment → composed from `HTML_CONTENT_ATTRIBUTE_SELECTORS.CONTENTEDITABLE` (+ import) |
+| `docs/flexy-plan.md` | Iteration 229 entry |
+
+Deliberately skipped: test files (`TemplateGrid.test.tsx` / `StepInfo.test.tsx` / `StepStack.test.tsx` `.closest("button")`, `ScrollToTop.test.tsx` `setAttribute("contenteditable", "true")`, `Toast.test.tsx` `[data-toast-dismiss=…]` selectors, `dom.test.ts` `setAttribute("contenteditable", "true")` fixtures — constants preserve the identical byte value so assertions stay green — Iteration 194/196/206/208/212/213/217/218/219/220/221/222/223/224/225/226/227/228 precedent); `index.css.caret.test.ts` `[contenteditable="true"]` CSS selector fixture (stylesheet read side — CSS cannot import TS, Iteration 211/222 precedent); `index.css` caret-color rule and any stylesheet `[contenteditable]` selectors (CSS read side, byte-identity pinned by composed-selector test); `closest(`.${CSS_CLASSES.GLASS_CARD}`)` in StepGenerating (already centralized class selector); `.cm-scroller` in Editor.tsx (third-party CodeMirror class, no write side in our source — Iteration 228 skip); `lib/templates/*` (generated templates embedding their own `addEventListener('click')` / `querySelector` strings); JSX attribute *names* on write sides (`contenteditable={…}`, `data-toast-dismiss={…}` — JSX requires literal prop names, Iteration 206/216 precedent); `HTMLElement.isContentEditable` IDL property (camelCase property access, not a string literal); comment/JSDoc prose mentioning the selectors; `node_modules`/`dist`.
+
+## Verification (Iteration 229)
+
+- ✅ `npm run typecheck` — clean (shared / api / web)
+- ✅ `npx eslint . --ext .ts,.tsx --max-warnings 0` — zero errors, zero warnings (fatal gate passes)
+- ✅ `npm run build` + `npm run build:api` (dry-run) — clean
+- ✅ `npm run scan:secrets` — clean
+- ✅ `npx prettier --check` (touched files) — clean
+- ✅ `npm run test:all` — all tests passing (+12 shared net new assertions; 1,544 web / 558 api / 1,119 shared = 3,221 total)
+- ✅ Residual scan — 0 bare `closest("button")` / `closest("[contenteditable]")` / `dataset.toastDismiss` literals in runtime source (excluding tests, the centralized `HTML_TAG_SELECTORS`/`HTML_CONTENT_ATTRIBUTE_SELECTORS`/`TOAST_DATASET` config, config docblocks & docs)
+
+## PR (Iteration 229)
+
+| PR # | Branch | Title |
+| ---- | ------ | ----- |
+| #4147 | `flexy/iteration-229-tag-attr-selectors` | refactor(flexy): centralize HTML tag/content-attribute selectors and toast dataset IDL reads (Iteration 229) |
+
 ### ✅ Flexy Iteration 228: Centralize Remaining Runtime `[data-*]` Read-Side Selectors (`data-autofocus`, `data-view-mode`)
 
 **Problem**: 3 hardcoded `[data-*]` selector literals survived 227 iterations across 2 web runtime files, bypassing the `DATA_SELECTORS` family that Iteration 227 had just created — even though all 3 participate in exactly the two-way silent-failure pairing contract that family was built for, with runtime `querySelector` read sides paired with bare JSX attribute-name write sides. Breakdown: 2× `[data-autofocus="${AUTOFOCUS_VALUES.COMPLETE}"]` / `[data-autofocus="${AUTOFOCUS_VALUES.ERROR}"]` (StepGenerating post-generation focus-restore for the "View in Editor" / "Try Again" CTAs — the *values* were already centralized by `AUTOFOCUS_VALUES` but the *attribute name* inside the selector string stayed bare) plus 1× `[data-view-mode="${nextMode}"]` (EditorToolbar keyboard arrow-navigation focus-restore across the view-mode radios, dynamic value). Each participates in a silent-failure pairing contract: the write side is a React JSX attribute name (literal-required per Iteration 206/216 precedent — `data-autofocus={...}` in RippleButton/StepGenerating, `data-view-mode={...}` in EditorHeader/EditorToolbar) while the read side flows through `document.querySelector` in runtime source. A typo on either side does not throw: `querySelector` returns `null` and the optional-chained `.focus()` silently no-ops. Concretely: (1) **`AUTOFOCUS_COMPLETE`/`AUTOFOCUS_ERROR`** drift means post-generation keyboard focus falls to `<body>` instead of the primary CTA (WCAG 2.4.3 Focus Order regression) while the button still renders and clicks normally — the exact failure mode Iteration 227 documented for `EDITOR_TOGGLE`. (2) **`data-view-mode`** drift means keyboard arrow navigation through the edit/split/preview radios never restores focus to the next radio, leaving focus stranded on the previous button (WCAG 2.4.3) while mouse clicks still work. Flexy says: no bare `[data-*]` selector string literals in querySelector/closest calls where a constant family exists!
