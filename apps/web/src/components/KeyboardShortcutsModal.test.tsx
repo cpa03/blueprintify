@@ -54,6 +54,15 @@ describe("KeyboardShortcutsModal", () => {
     expect(search).toHaveAttribute("autocorrect", "off");
   });
 
+  it("describes the search input with the live result-count tip region", () => {
+    render(<KeyboardShortcutsModal {...defaultProps} />);
+
+    const search = screen.getByRole("searchbox");
+    const tip = screen.getByRole("status");
+    expect(search).toHaveAttribute("aria-describedby", tip.id);
+    expect(tip.id).toBe("keyboard-shortcuts-tip");
+  });
+
   it("updates data-has-query and data-results-count attributes when filtering", () => {
     render(<KeyboardShortcutsModal {...defaultProps} />);
 
