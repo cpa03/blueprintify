@@ -171,4 +171,41 @@ describe("ShowEditorButton", () => {
     const button = screen.getByRole("button");
     expect(button).toHaveAttribute("data-reduced-motion", "false");
   });
+
+  it("keeps a persistent polite live region mounted (empty) when idle", () => {
+    render(<ShowEditorButton {...defaultProps} hasContent={false} isGenerating={false} />);
+
+    const region = document.querySelector('[data-announcing="idle"]');
+    expect(region).toBeInTheDocument();
+    expect(region).toHaveAttribute("aria-live", "polite");
+    expect(region).toHaveAttribute("role", "status");
+    expect(region).toHaveAttribute("aria-atomic", "true");
+    expect(region?.textContent).toBe("");
+  });
+
+  it("updates the same live-region node's text across idle → generating → ready without remounting", () => {
+    const { rerender } = render(
+      <ShowEditorButton {...defaultProps} hasContent={false} isGenerating={false} />
+    );
+    const region = document.querySelector("[data-announcing]");
+    expect(region).not.toBeNull();
+
+    rerender(<ShowEditorButton {...defaultProps} hasContent={false} isGenerating={true} />);
+    expect(document.querySelector("[data-announcing]")).toBe(region);
+    expect(region?.textContent).toBe(EDITOR_ANNOUNCER.GENERATING_IN_BACKGROUND);
+    expect(region).toHaveAttribute("data-announcing", "generating");
+
+    rerender(<ShowEditorButton {...defaultProps} hasContent={true} isGenerating={false} />);
+    expect(document.querySelector("[data-announcing]")).toBe(region);
+    expect(region?.textContent).toBe(EDITOR_ANNOUNCER.CONTENT_READY);
+    expect(region).toHaveAttribute("data-announcing", "content-ready");
+  });
+
+  it("prefers the generating message over content-ready while both apply", () => {
+    render(<ShowEditorButton {...defaultProps} hasContent={true} isGenerating={true} />);
+
+    const region = document.querySelector("[data-announcing]");
+    expect(region?.textContent).toBe(EDITOR_ANNOUNCER.GENERATING_IN_BACKGROUND);
+    expect(region).toHaveAttribute("data-announcing", "generating");
+  });
 });
