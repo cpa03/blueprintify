@@ -5,17 +5,10 @@ export default {
     ...(process.env.NODE_ENV === "production"
       ? {
           cssnano: {
-            preset: [
-              "default",
-              {
-                discardComments: { removeAll: true },
-                discardUnused: true,
-                reduceIdents: false,
-                zindex: false,
-                mergeIdents: false,
-                normalizeUnicode: false,
-              },
-            ],
+            options: {
+              discardComments: { removeAll: true },
+            },
+            disable: ["normalizeUnicode"],
           },
         }
       : {}),
