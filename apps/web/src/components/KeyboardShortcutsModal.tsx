@@ -432,6 +432,12 @@ function KeyboardShortcutsModalComponent({ isOpen, onClose }: KeyboardShortcutsM
                                transition-all duration-200"
                     aria-label={ACCESSIBILITY_LABELS.KEYBOARD_SHORTCUTS.SEARCH}
                     aria-keyshortcuts={getAriaShortcutKey(KEYBOARD_EVENT_KEYS.F, MODIFIER_KEYS.CMD)}
+                    // Announce the live result count / tip when the field receives
+                    // focus. The tip region is role="status" and only speaks on
+                    // change, so first focus (and refocus with a steady query)
+                    // would otherwise leave screen-reader users with no idea how
+                    // many shortcuts match until they retype.
+                    aria-describedby={DOM_ELEMENT_IDS.KEYBOARD_SHORTCUTS_TIP}
                     role={ARIA_ROLES.SEARCHBOX}
                     autoComplete={HTML_AUTOCOMPLETE_VALUES.OFF}
                     enterKeyHint={ENTER_KEY_HINTS.SEARCH}
