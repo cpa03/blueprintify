@@ -16,7 +16,7 @@ import { TimeoutError } from "./timeout";
 /**
  * Configuration options for retry behavior
  */
-export interface RetryOptions {
+interface RetryOptions {
   /** Maximum number of retry attempts (default from RETRY_CONFIG) */
   retries?: number;
   /** Initial delay in milliseconds before first retry */
