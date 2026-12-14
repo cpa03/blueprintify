@@ -20,8 +20,10 @@
 import { memo, useState, useEffect, useRef } from "react";
 import {
   ANIMATION_ENTRANCE_DELAYS,
+  ARIA_ATOMIC_VALUES,
   ARIA_HIDDEN_VALUES,
   ARIA_LIVE_VALUES,
+  ARIA_ROLES,
   BUTTON_TRANSITION_DEFAULTS,
   EDITOR_BUTTON_STATE_VALUES,
   ENTRANCE_STAGGER_DEFAULTS,
@@ -185,21 +187,30 @@ function ShowEditorButtonComponent({
               />
             </svg>
             {isGenerating && (
-              <>
-                <span
-                  className={`ml-1.5 w-2 h-2 rounded-full bg-accent-emerald ${CSS_CLASSES.MOTION_SAFE_ANIMATE_PULSE}`}
-                  aria-hidden={ARIA_HIDDEN_VALUES.TRUE}
-                />
-                <span className={CSS_CLASSES.SR_ONLY} aria-live={ARIA_LIVE_VALUES.POLITE}>
-                  {EDITOR_ANNOUNCER.GENERATING_IN_BACKGROUND}
-                </span>
-              </>
+              <span
+                className={`ml-1.5 w-2 h-2 rounded-full bg-accent-emerald ${CSS_CLASSES.MOTION_SAFE_ANIMATE_PULSE}`}
+                aria-hidden={ARIA_HIDDEN_VALUES.TRUE}
+              />
             )}
-            {hasContent && !isGenerating && (
-              <span className={CSS_CLASSES.SR_ONLY} aria-live={ARIA_LIVE_VALUES.POLITE}>
-                {EDITOR_ANNOUNCER.CONTENT_READY}
-              </span>
-            )}
+            {/* Persistent live region: must exist in the DOM BEFORE its text
+                changes, otherwise screen readers routinely skip the announcement
+                (same pitfall as TypeIndicator / HeadingAnchor / LastSavedIndicator).
+                Mounting role/aria-live together with the message made the region
+                appear already filled, so idle→generating→ready flips went unannounced.
+                Starts empty on the static landing so page load stays silent. */}
+            <span
+              className={CSS_CLASSES.SR_ONLY}
+              role={ARIA_ROLES.STATUS}
+              aria-live={ARIA_LIVE_VALUES.POLITE}
+              aria-atomic={ARIA_ATOMIC_VALUES.TRUE}
+              data-announcing={isGenerating ? "generating" : hasContent ? "content-ready" : "idle"}
+            >
+              {isGenerating
+                ? EDITOR_ANNOUNCER.GENERATING_IN_BACKGROUND
+                : hasContent
+                  ? EDITOR_ANNOUNCER.CONTENT_READY
+                  : ""}
+            </span>
             <kbd
               aria-hidden={ARIA_HIDDEN_VALUES.TRUE}
               className={`ml-2 ${CSS_CLASSES.KBD_SHORTCUT} ${CSS_CLASSES.ANIMATE_FADE_IN}`}
