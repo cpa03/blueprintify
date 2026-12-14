@@ -78,6 +78,50 @@ gh pr create --title "fix(ci): run test suite in PR gatekeeper before auto-merge
 # merge only when CI green: gh pr merge --admin --squash
 ```
 
+**Patch (also recoverable from local branch `agent/fix-849-gatekeeper-tests`, commit `25c43c12`;
+embedded here because that branch cannot be pushed without `workflows` permission):**
+
+```diff
+diff --git a/.github/workflows/pr-gatekeeper.yml b/.github/workflows/pr-gatekeeper.yml
+index 3299fce8..f1ab7ee8 100644
+--- a/.github/workflows/pr-gatekeeper.yml
++++ b/.github/workflows/pr-gatekeeper.yml
+@@ -60,9 +60,10 @@ jobs:
+           npm run typecheck > typecheck.log 2>&1 || echo "Typecheck Failed"
+           npm run lint > lint.log 2>&1 || echo "Lint Failed"
+           npm run build > build.log 2>&1 || echo "Build Failed"
++          npm run test:all > test.log 2>&1 || echo "Tests Failed" >> test.log
+
+           # Check for failures
+-          if grep -q "Failed" typecheck.log || grep -q "Failed" lint.log || grep -q "Failed" build.log; then
++          if grep -q "Failed" typecheck.log || grep -q "Failed" lint.log || grep -q "Failed" build.log || grep -q "Failed" test.log; then
+              echo "Health check failed. Engaging Debugger."
+              echo "status=fail" >> $GITHUB_OUTPUT
+              exit 1
+@@ -77,7 +78,7 @@ jobs:
+         timeout-minutes: 30 # Increased buffer to prevent waste
+         run: |
+           echo "Health check failed. Asking Debugger to fix..."
+-          cat typecheck.log lint.log build.log > validation_errors.log
++          cat typecheck.log lint.log build.log test.log > validation_errors.log
+
+           ./scripts/opencode-run.sh --agent debugger \
+              "The active PR failed validation checks. Analyze the logs in validation_errors.log and FIX the code errors to make the build pass. Focus ONLY on fixing errors." \
+@@ -126,8 +127,8 @@ jobs:
+         id: final_verify
+         run: |
+           echo "🛡️ Verifying system integrity after agent interventions..."
+-          # Fail immediately if build/types are still broken after fixes
+-          npm run build && npm run typecheck
++          # Fail immediately if build/types/tests are still broken after fixes
++          npm run build && npm run typecheck && npm run test:all
+
+       - name: Enable Auto-Merge
+         if: steps.final_verify.outcome == 'success'
+```
+
+Recovery: `git checkout -b agent/fix-849-gatekeeper-tests origin/main && git apply <(sed -n '/^```diff$/,/^```$/p' docs/issue-manager-cycle-2026-12-14.md | sed '1d;$d')` — or cherry-pick `25c43c12` if the local branch survives.
+
 ## Skills used
 
 - `.opencode/skill/ci-pipeline-update` — followed: analyzed `.github/workflows/`, identified
