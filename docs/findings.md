@@ -2,6 +2,7 @@
 
 > **Incoming signals and observations** — append-only cycle record (one entry per orchestration cycle; prior cycles are retained here for auditability and also preserved in git history).
 
+<<<<<<< HEAD
 ## Janitor Dead-Code Sweep — redundant files / unused exports / commented-out code (branch `agent/janitor`, disabled request), 0 deletions — 4 carried report-only surfaces reconfirmed + packages/shared README stale-schema-rows doc-drift carried
 
 **Request**: "Scan the codebase for redundant file, unused exports, and commented-out dead code. Remove them to clean up before merge." — bare `disabled` status token appended, so per standing precedent (janitor cycles 2026-10-25 through present) this cycle is **read-only scan + this findings entry only**, zero deletions.
@@ -11,6 +12,8 @@
 **Verify**: **0 code changes shipped** (request disabled) · **0 files deleted** · **0 lines removed** this cycle · no secret rotation needed.
 **Result**: **0 redundant files, 0 commented-out dead code, 0 tracked temp artifacts, 0 new dead exports — nothing removed.** 4 carried report-only surfaces await an **enabled** cycle (trial diff already proven green): `useHoverNone` dead default + dead barrel line · `useReducedMotion` dead default · `ScrollToTop` dead default · plus `createMatchMediaMock` consolidation. **Carried report-only doc-drift** (precise location): `packages/shared/README.md` schema catalog rows stale — `ErrorResponseSchema`/`ErrorTypeSchema`/`ErrorDetailSchema` rows have **0** live TS refs (all three `git grep` exit 1) + live `CreateShareSchema` (`schema.ts:311`) / `VerifySharePassphraseSchema` (`schema.ts:331`) rows missing from the table. Standing report-only flags unchanged: dual byte-identical Pages proxy pending dashboard root · 3 `utils/` dirs (`web`/`api`/`shared`) + `sanitizeHtml` browser-vs-Workers split · `debounce.test.ts` in `apps/web/src/lib/` vs impl in `packages/shared/src/utils/` · `.agent` ↔ `.opencode` canonical-loader decision pending · root `tui.json` ↔ `.opencode/tui.json` dual-loader · giants `CHANGELOG.md` / `findings.md` audit-rotation pending · ~unmerged remote branches. Live test count reported from gate run, never carried forward.
 
+=======
+>>>>>>> origin/main
 ## Janitor Dead-Code Sweep — redundant files / unused exports / commented-out code (branch `agent/janitor`, disabled request), 0 deletions — 4 carried report-only surfaces reconfirmed + 1 NEW report-only named export (`RetryOptions`) + README stale-schema-rows doc-drift carried
 
 **Request**: "Scan the codebase for redundant file, unused exports, and commented-out dead code. Remove them to clean up before merge." — bare `disabled` status token appended, so per standing precedent (janitor cycles 2026-10-25 through present) this cycle is **read-only scan + this findings entry only**, zero deletions.
