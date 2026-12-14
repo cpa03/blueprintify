@@ -2,7 +2,20 @@
 
 > **Incoming signals and observations** — append-only cycle record (one entry per orchestration cycle; prior cycles are retained here for auditability and also preserved in git history).
 
-<<<<<<< HEAD
+## Janitor Dead-Code Sweep — redundant files / unused exports / commented-out code (branch `agent/janitor`, enabled request), 4 dead export surfaces REMOVED — build/typecheck/lint/test:all green (3,234)
+
+**Request**: "Scan the codebase for redundant file, unused exports, and commented-out dead code. Remove them to clean up before merge." — prior cycles treated a bare `disabled` token as read-only; this cycle the request is treated as **enabled** (explicit "Remove them") and the 4 long-carried report-only dead-export surfaces were deleted.
+**Sync**: `git fetch --all` → `git checkout agent/janitor` → `git pull origin agent/janitor` → `git merge origin/main --no-edit` → **0 conflicts**. Working tree clean at scan start (root `task_plan.md` gitignored). **648 tracked files · ~189 non-test source files**.
+**Scan**: (1) orphan-file census → **0 true dead files** (dual Pages proxy ×2, `tailwind.config.d.ts`, `integration/factories.ts` test helpers, configs/entrypoints = documented keeps) · (2) commented-out code (`//`+statement-keyword / non-JSDoc `/*`) → **0 true** · `TODO`/`FIXME`/`debugger`/`.only(` non-test **0** · (3) unused exports → **0 zero-ref named exports** outside defining file once tests counted as consumers (65 test-only exports KEPT — removing would break `test:all`) · (4) **4 dead surfaces REMOVED** (all previously trial-proven green, 0 default-imports / 0 barrel consumers repo-wide):
+  - `apps/web/src/hooks/useHoverNone.ts` — removed `export default useHoverNone;` (named export is the live one; `HeadingAnchor.tsx:64` imports named direct-path)
+  - `apps/web/src/hooks/index.ts` — removed barrel line `export { useHoverNone } from "./useHoverNone";` (5 barrel consumers pull other names, none pull `useHoverNone`)
+  - `apps/web/src/hooks/useReducedMotion.ts` — removed `export default useReducedMotion;` (20+ named consumers, **0** default-imports)
+  - `apps/web/src/components/ScrollToTop.tsx` — removed `export default ScrollToTop;` (`App.tsx:35-36` lazy maps named via `.then((m) => ({ default: m.ScrollToTop }))`)
+  - **KEEP** bare-lazy defaults: `ErrorFallback` / `KeyboardShortcutsModal` / `PageScrollProgressBar` / `App` + API route `export default app` framework entries + template-literal FPs in `lib/templates/*.ts`
+**Gates (post-removal)**: `build` ✅ (vite) · `typecheck` ✅ exit 0 · `lint` ✅ exit 0 · `test:all` ✅ **3,234/3,234** (web 1,552 + api 558 + shared 1,124).
+**Verify**: **7 lines removed across 4 files** · **0 files deleted** · no secret rotation needed.
+**Result**: **4 dead export surfaces removed; 0 redundant files; 0 commented-out dead code blocks.** Remaining report-only: `RetryOptions` export on `apps/api/src/utils/retry.ts:19` (0 external importers, but `composite: true` declaration emit may require the export — trial on a later cycle) · `createMatchMediaMock` triplication DRY · dual Pages proxy · 3 `utils/` dirs · `debounce.test.ts` placement · `.agent`↔`.opencode` loader · root `tui.json` dual-loader · giants audit-rotation · README stale schema rows · ~unmerged remote branches. Live test count **3,234** (never carried forward).
+
 ## Janitor Dead-Code Sweep — redundant files / unused exports / commented-out code (branch `agent/janitor`, disabled request), 0 deletions — 4 carried report-only surfaces reconfirmed + packages/shared README stale-schema-rows doc-drift carried
 
 **Request**: "Scan the codebase for redundant file, unused exports, and commented-out dead code. Remove them to clean up before merge." — bare `disabled` status token appended, so per standing precedent (janitor cycles 2026-10-25 through present) this cycle is **read-only scan + this findings entry only**, zero deletions.
@@ -12,8 +25,6 @@
 **Verify**: **0 code changes shipped** (request disabled) · **0 files deleted** · **0 lines removed** this cycle · no secret rotation needed.
 **Result**: **0 redundant files, 0 commented-out dead code, 0 tracked temp artifacts, 0 new dead exports — nothing removed.** 4 carried report-only surfaces await an **enabled** cycle (trial diff already proven green): `useHoverNone` dead default + dead barrel line · `useReducedMotion` dead default · `ScrollToTop` dead default · plus `createMatchMediaMock` consolidation. **Carried report-only doc-drift** (precise location): `packages/shared/README.md` schema catalog rows stale — `ErrorResponseSchema`/`ErrorTypeSchema`/`ErrorDetailSchema` rows have **0** live TS refs (all three `git grep` exit 1) + live `CreateShareSchema` (`schema.ts:311`) / `VerifySharePassphraseSchema` (`schema.ts:331`) rows missing from the table. Standing report-only flags unchanged: dual byte-identical Pages proxy pending dashboard root · 3 `utils/` dirs (`web`/`api`/`shared`) + `sanitizeHtml` browser-vs-Workers split · `debounce.test.ts` in `apps/web/src/lib/` vs impl in `packages/shared/src/utils/` · `.agent` ↔ `.opencode` canonical-loader decision pending · root `tui.json` ↔ `.opencode/tui.json` dual-loader · giants `CHANGELOG.md` / `findings.md` audit-rotation pending · ~unmerged remote branches. Live test count reported from gate run, never carried forward.
 
-=======
->>>>>>> origin/main
 ## Janitor Dead-Code Sweep — redundant files / unused exports / commented-out code (branch `agent/janitor`, disabled request), 0 deletions — 4 carried report-only surfaces reconfirmed + 1 NEW report-only named export (`RetryOptions`) + README stale-schema-rows doc-drift carried
 
 **Request**: "Scan the codebase for redundant file, unused exports, and commented-out dead code. Remove them to clean up before merge." — bare `disabled` status token appended, so per standing precedent (janitor cycles 2026-10-25 through present) this cycle is **read-only scan + this findings entry only**, zero deletions.

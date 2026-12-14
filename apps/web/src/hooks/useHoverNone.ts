@@ -46,5 +46,3 @@ export function useHoverNone(): boolean {
     getHoverNoneServerSnapshot
   );
 }
-
-export default useHoverNone;

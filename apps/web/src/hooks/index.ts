@@ -1,5 +1,4 @@
 export { useReducedMotion } from "./useReducedMotion";
-export { useHoverNone } from "./useHoverNone";
 export { useFocusTrap } from "./useFocusTrap";
 export { useEditorPanelFocus } from "./useEditorPanelFocus";
 export { useTemplatesExitFocus } from "./useTemplatesExitFocus";
