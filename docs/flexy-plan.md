@@ -33,7 +33,7 @@ Deliberately skipped: test files (no test references the gradient IDs/offsets â€
 
 | PR # | Branch | Title |
 | ---- | ------ | ----- |
-| TBD (this PR) | `flexy/iteration-232-svg-gradient-paint-servers` | refactor(flexy): centralize SVG paint-server gradient IDs, axis coordinates and stop offsets (Iteration 232) |
+| #4184 | `flexy/iteration-232-svg-gradient-paint-servers` | refactor(flexy): centralize SVG paint-server gradient IDs, axis coordinates and stop offsets (Iteration 232) |
 
 ### âœ… Flexy Iteration 231: Centralize Toast ARIA Role/Live Ternaries & Remaining Bare `type=` Literals
 
