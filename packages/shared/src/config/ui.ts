@@ -1164,6 +1164,76 @@ export const SVG_ICON_DEFAULTS = {
 } as const;
 
 /**
+ * SVG Paint-Server Gradient IDs
+ * Centralized source of truth for inline `<linearGradient>` element IDs used as
+ * SVG paint servers. Each ID participates in a two-way silent-failure pairing
+ * contract: the write side is the `<linearGradient id={…}>` definition, while
+ * the read side flows through a `url(#…)` paint reference on a consuming
+ * `<path>`/`<circle>` element. A typo on either side does not throw — SVG
+ * resolves the unmatched fragment to nothing, so the shape renders with no
+ * fill/stroke (visually transparent) while the component still looks healthy
+ * in the DOM. Compose the read side as `` `url(#${SVG_GRADIENT_IDS.X})` `` so
+ * both legs stay byte-identical by construction (Iteration 220 affix pattern).
+ *
+ * Flexy says: No bare gradient ID string literals in SVG defs or url(#) paint
+ * references where a constant family exists!
+ * Usage: import { SVG_GRADIENT_IDS } from "@blueprint/shared";
+ *        <linearGradient id={SVG_GRADIENT_IDS.GEN_LIGHTNING} …>
+ *        <path fill={`url(#${SVG_GRADIENT_IDS.GEN_LIGHTNING})`} …>
+ */
+export const SVG_GRADIENT_IDS = {
+  /** Generation-step lightning bolt gradient (StepGenerating defs × path fill) */
+  GEN_LIGHTNING: "gen-lightning-grad" as const,
+  /** Editor-toolbar export spinner arc gradient (EditorToolbar defs × circle stroke) */
+  TOOLBAR_EXPORT_SPINNER: "toolbar-export-spinner-grad" as const,
+} as const;
+
+/**
+ * SVG Gradient Axis Coordinates
+ * Centralized source of truth for `<linearGradient>` x1/y1/x2/y2 axis endpoint
+ * coordinate strings. These are SVG *number* content attributes: a typo'd value
+ * (e.g. `"O"` letter-O, `"1."`) is parsed as invalid, the browser falls back to
+ * the SVG-spec default bbox coordinates, and the gradient direction silently
+ * changes (or collapses) while the element still renders. The diagonal
+ * MIN→MAX pair is the default objectBoundingBox direction both app gradients
+ * use.
+ *
+ * Flexy says: No bare "0"/"1" axis coordinate string literals on linearGradient!
+ * Usage: import { SVG_GRADIENT_AXES } from "@blueprint/shared";
+ *        <linearGradient x1={SVG_GRADIENT_AXES.MIN} y1={SVG_GRADIENT_AXES.MIN}
+ *                        x2={SVG_GRADIENT_AXES.MAX} y2={SVG_GRADIENT_AXES.MAX} …>
+ */
+export const SVG_GRADIENT_AXES = {
+  /** Axis start coordinate (objectBoundingBox min edge) */
+  MIN: "0" as const,
+  /** Axis end coordinate (objectBoundingBox max edge) */
+  MAX: "1" as const,
+} as const;
+
+/**
+ * SVG Gradient Stop Offsets
+ * Centralized source of truth for `<stop offset={…}>` percentage strings on
+ * inline gradients. These are SVG *percentage* content attributes: a typo'd
+ * value (e.g. `"5O%"` letter-O, `"5%"` dropped zero) is parsed as invalid, the
+ * stop snaps to the SVG-spec default offset, and the color banding silently
+ * shifts while the gradient still renders — with zero type errors. Multi-stop
+ * gradients (the three-stop lightning pair) drift band-by-band against their
+ * single-source sibling when one offset is bare and another is constant.
+ *
+ * Flexy says: No bare "0%"/"50%"/"100%" stop offset literals on SVG stops!
+ * Usage: import { SVG_GRADIENT_STOP_OFFSETS } from "@blueprint/shared";
+ *        <stop offset={SVG_GRADIENT_STOP_OFFSETS.HALF} stopColor={…} />
+ */
+export const SVG_GRADIENT_STOP_OFFSETS = {
+  /** First stop at the axis start */
+  ZERO: "0%" as const,
+  /** Middle stop (three-stop gradients only) */
+  HALF: "50%" as const,
+  /** Last stop at the axis end */
+  FULL: "100%" as const,
+} as const;
+
+/**
  * Icon Path Data
  * Centralized source of truth for inline SVG path `d` attributes.
  * Flexy says: No hardcoded "M9 5l7 7-7 7" chevron paths in components!

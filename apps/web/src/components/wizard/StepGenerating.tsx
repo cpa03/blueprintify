@@ -41,6 +41,9 @@ import {
   LOADING_DOTS_COUNT,
   MODIFIER_KEYS,
   SHORTCUT_DESCRIPTIONS,
+  SVG_GRADIENT_AXES,
+  SVG_GRADIENT_IDS,
+  SVG_GRADIENT_STOP_OFFSETS,
   SVG_ICON_DEFAULTS,
   TIME_UNITS,
   UI_TIMEOUTS,
@@ -542,15 +545,30 @@ export const StepGenerating = memo(function StepGenerating({
                   aria-hidden={ARIA_HIDDEN_VALUES.TRUE}
                 >
                   <defs>
-                    <linearGradient id="gen-lightning-grad" x1="0" y1="0" x2="1" y2="1">
-                      <stop offset="0%" stopColor={COLORS.primary[400]} />
-                      <stop offset="50%" stopColor={COLORS.accent.purple} />
-                      <stop offset="100%" stopColor={COLORS.accent.pink} />
+                    <linearGradient
+                      id={SVG_GRADIENT_IDS.GEN_LIGHTNING}
+                      x1={SVG_GRADIENT_AXES.MIN}
+                      y1={SVG_GRADIENT_AXES.MIN}
+                      x2={SVG_GRADIENT_AXES.MAX}
+                      y2={SVG_GRADIENT_AXES.MAX}
+                    >
+                      <stop
+                        offset={SVG_GRADIENT_STOP_OFFSETS.ZERO}
+                        stopColor={COLORS.primary[400]}
+                      />
+                      <stop
+                        offset={SVG_GRADIENT_STOP_OFFSETS.HALF}
+                        stopColor={COLORS.accent.purple}
+                      />
+                      <stop
+                        offset={SVG_GRADIENT_STOP_OFFSETS.FULL}
+                        stopColor={COLORS.accent.pink}
+                      />
                     </linearGradient>
                   </defs>
                   <path
                     d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"
-                    fill="url(#gen-lightning-grad)"
+                    fill={`url(#${SVG_GRADIENT_IDS.GEN_LIGHTNING})`}
                     stroke={SVG_ICON_DEFAULTS.STROKE_NONE}
                   />
                 </svg>
