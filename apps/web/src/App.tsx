@@ -661,7 +661,7 @@ function App(): JSX.Element {
               >
                 <Icon
                   name="plus"
-                  className="w-3.5 h-3.5 motion-safe:group-hover:rotate-90 transition-transform duration-200"
+                  className="w-3.5 h-3.5 motion-safe:group-hover:rotate-90 motion-safe:group-focus-visible:rotate-90 transition-transform duration-200"
                 />
                 {UI_CONTENT.BUTTONS.NEW_PROJECT}
               </button>

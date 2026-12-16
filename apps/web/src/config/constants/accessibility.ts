@@ -51,20 +51,22 @@ export const CSS_CLASSES = {
   SCROLL_SHADOW_BOTTOM:
     "absolute bottom-0 left-0 right-0 z-10 pointer-events-none transition-opacity duration-200" as const,
 
-  /** Icon hover rotate-90 transition used across wizard steps.
+  /** Icon hover/focus-visible rotate-90 transition used across wizard steps.
+   * group-focus-visible mirrors group-hover so keyboard users get the same
+   * affordance cue as mouse users (group sits on the focusable control).
    * Flexy says: No hardcoded icon hover rotation class strings! */
   ICON_HOVER_ROTATE_90:
-    "w-4 h-4 transition-transform duration-200 motion-safe:group-hover:rotate-90" as const,
+    "w-4 h-4 transition-transform duration-200 motion-safe:group-hover:rotate-90 motion-safe:group-focus-visible:rotate-90" as const,
 
-  /** Icon hover rotate-8 transition used in StepReview chevrons.
+  /** Icon hover/focus-visible rotate-8 transition used in StepReview chevrons.
    * Flexy says: No hardcoded icon hover rotation class strings! */
   ICON_HOVER_ROTATE_8:
-    "w-4 h-4 transition-transform duration-200 motion-safe:group-hover:rotate-8" as const,
+    "w-4 h-4 transition-transform duration-200 motion-safe:group-hover:rotate-8 motion-safe:group-focus-visible:rotate-8" as const,
 
-  /** Icon hover horizontal shift transition used across wizard steps.
+  /** Icon hover/focus-visible horizontal shift transition used across wizard steps.
    * Flexy says: No hardcoded icon hover shift class strings! */
   ICON_HOVER_SHIFT:
-    "w-5 h-5 transition-transform duration-200 group-hover:translate-x-0.5" as const,
+    "w-5 h-5 transition-transform duration-200 group-hover:translate-x-0.5 group-focus-visible:translate-x-0.5" as const,
 
   /** Disabled element visual state — lower opacity and not-allowed cursor.
    * Used in RippleButton (disabled prop), TemplateGrid (unselected templates), and

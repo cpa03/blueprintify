@@ -168,11 +168,13 @@ function ShowEditorButtonComponent({
             {hasContent
               ? UI_CONTENT.EDITOR.VIEW_BLUEPRINT_BUTTON
               : UI_CONTENT.EDITOR.SHOW_EDITOR_BUTTON}
-            {/* Direction arrow — subtle chevron that glides right on hover,
-                visually hinting that clicking reveals the editor panel from
-                the right side of the layout. */}
+            {/* Direction arrow — subtle chevron that glides right on hover
+                (and on keyboard focus via group-focus-within: the wrapper
+                div holds `group`, so focus-within — not focus-visible —
+                matches when the inner button receives focus), giving keyboard
+                users the same affordance cue mouse users get. */}
             <svg
-              className="w-4 h-4 ml-1.5 -mr-1 transition-transform motion-safe:group-hover:translate-x-0.5 opacity-60 group-hover:opacity-100"
+              className="w-4 h-4 ml-1.5 -mr-1 transition-transform motion-safe:group-hover:translate-x-0.5 motion-safe:group-focus-within:translate-x-0.5 opacity-60 group-hover:opacity-100 group-focus-within:opacity-100"
               style={{ transitionDuration: `${BUTTON_TRANSITION_DEFAULTS.CHEVRON_DURATION_MS}ms` }}
               fill={SVG_ICON_DEFAULTS.FILL_NONE}
               stroke={SVG_ICON_DEFAULTS.STROKE_CURRENT}
