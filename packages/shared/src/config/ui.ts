@@ -1164,6 +1164,76 @@ export const SVG_ICON_DEFAULTS = {
 } as const;
 
 /**
+ * SVG Paint-Server Gradient IDs
+ * Centralized source of truth for inline `<linearGradient>` element IDs used as
+ * SVG paint servers. Each ID participates in a two-way silent-failure pairing
+ * contract: the write side is the `<linearGradient id={…}>` definition, while
+ * the read side flows through a `url(#…)` paint reference on a consuming
+ * `<path>`/`<circle>` element. A typo on either side does not throw — SVG
+ * resolves the unmatched fragment to nothing, so the shape renders with no
+ * fill/stroke (visually transparent) while the component still looks healthy
+ * in the DOM. Compose the read side as `` `url(#${SVG_GRADIENT_IDS.X})` `` so
+ * both legs stay byte-identical by construction (Iteration 220 affix pattern).
+ *
+ * Flexy says: No bare gradient ID string literals in SVG defs or url(#) paint
+ * references where a constant family exists!
+ * Usage: import { SVG_GRADIENT_IDS } from "@blueprint/shared";
+ *        <linearGradient id={SVG_GRADIENT_IDS.GEN_LIGHTNING} …>
+ *        <path fill={`url(#${SVG_GRADIENT_IDS.GEN_LIGHTNING})`} …>
+ */
+export const SVG_GRADIENT_IDS = {
+  /** Generation-step lightning bolt gradient (StepGenerating defs × path fill) */
+  GEN_LIGHTNING: "gen-lightning-grad" as const,
+  /** Editor-toolbar export spinner arc gradient (EditorToolbar defs × circle stroke) */
+  TOOLBAR_EXPORT_SPINNER: "toolbar-export-spinner-grad" as const,
+} as const;
+
+/**
+ * SVG Gradient Axis Coordinates
+ * Centralized source of truth for `<linearGradient>` x1/y1/x2/y2 axis endpoint
+ * coordinate strings. These are SVG *number* content attributes: a typo'd value
+ * (e.g. `"O"` letter-O, `"1."`) is parsed as invalid, the browser falls back to
+ * the SVG-spec default bbox coordinates, and the gradient direction silently
+ * changes (or collapses) while the element still renders. The diagonal
+ * MIN→MAX pair is the default objectBoundingBox direction both app gradients
+ * use.
+ *
+ * Flexy says: No bare "0"/"1" axis coordinate string literals on linearGradient!
+ * Usage: import { SVG_GRADIENT_AXES } from "@blueprint/shared";
+ *        <linearGradient x1={SVG_GRADIENT_AXES.MIN} y1={SVG_GRADIENT_AXES.MIN}
+ *                        x2={SVG_GRADIENT_AXES.MAX} y2={SVG_GRADIENT_AXES.MAX} …>
+ */
+export const SVG_GRADIENT_AXES = {
+  /** Axis start coordinate (objectBoundingBox min edge) */
+  MIN: "0" as const,
+  /** Axis end coordinate (objectBoundingBox max edge) */
+  MAX: "1" as const,
+} as const;
+
+/**
+ * SVG Gradient Stop Offsets
+ * Centralized source of truth for `<stop offset={…}>` percentage strings on
+ * inline gradients. These are SVG *percentage* content attributes: a typo'd
+ * value (e.g. `"5O%"` letter-O, `"5%"` dropped zero) is parsed as invalid, the
+ * stop snaps to the SVG-spec default offset, and the color banding silently
+ * shifts while the gradient still renders — with zero type errors. Multi-stop
+ * gradients (the three-stop lightning pair) drift band-by-band against their
+ * single-source sibling when one offset is bare and another is constant.
+ *
+ * Flexy says: No bare "0%"/"50%"/"100%" stop offset literals on SVG stops!
+ * Usage: import { SVG_GRADIENT_STOP_OFFSETS } from "@blueprint/shared";
+ *        <stop offset={SVG_GRADIENT_STOP_OFFSETS.HALF} stopColor={…} />
+ */
+export const SVG_GRADIENT_STOP_OFFSETS = {
+  /** First stop at the axis start */
+  ZERO: "0%" as const,
+  /** Middle stop (three-stop gradients only) */
+  HALF: "50%" as const,
+  /** Last stop at the axis end */
+  FULL: "100%" as const,
+} as const;
+
+/**
  * Icon Path Data
  * Centralized source of truth for inline SVG path `d` attributes.
  * Flexy says: No hardcoded "M9 5l7 7-7 7" chevron paths in components!
@@ -1218,6 +1288,24 @@ export const ICON_PATHS = {
   /** GitHub brand octocat logo path */
   GITHUB:
     "M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" as const,
+  /** Right-pointing arrow (skip-link directional cue, 24×24) */
+  ARROW_RIGHT: "M13 7l5 5m0 0l-5 5m5-5H6" as const,
+  /** External-link chain icon (heading anchor permalink, 24×24) */
+  LINK: "M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" as const,
+  /** Wi-Fi-off / offline indicator (offline banner, 24×24) */
+  WIFI_OFF:
+    "M18.364 5.636a9 9 0 010 12.728m-2.829-2.829a5 5 0 000-7.07m-4.243 4.243a1 1 0 010-1.414" as const,
+  /** Download-to-disk icon (editor toolbar export, 24×24) */
+  DOWNLOAD:
+    "M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" as const,
+  /** Five-point star (celebration particle burst, 24×24) */
+  STAR: "M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" as const,
+  /** Close/X glyph scaled for the 48×48 large viewBox (generation error dismiss) */
+  CLOSE_LARGE: "M16 16L32 32M32 16L16 32" as const,
+  /** Lightning bolt (generation loading indicator, 24×24 — pairs with ICONS.lightning.path) */
+  LIGHTNING: "M13 2L4 14h7l-1 8 9-12h-7l1-8z" as const,
+  /** Checkmark scaled for the 16×16 small viewBox (animated copy-button success) */
+  CHECKMARK_SMALL: "M3 8L6.5 11.5L13 5" as const,
 } as const;
 
 /**
