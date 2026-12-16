@@ -28,21 +28,21 @@ describe("CSS_CLASSES — Iteration 185 additions", () => {
     );
   });
 
-  it("defines ICON_HOVER_ROTATE_90 for wizard step chevrons", () => {
+  it("defines ICON_HOVER_ROTATE_90 for wizard step chevrons (hover + keyboard focus parity)", () => {
     expect(CSS_CLASSES.ICON_HOVER_ROTATE_90).toBe(
-      "w-4 h-4 transition-transform duration-200 motion-safe:group-hover:rotate-90"
+      "w-4 h-4 transition-transform duration-200 motion-safe:group-hover:rotate-90 motion-safe:group-focus-visible:rotate-90"
     );
   });
 
-  it("defines ICON_HOVER_ROTATE_8 for StepReview chevrons", () => {
+  it("defines ICON_HOVER_ROTATE_8 for StepReview chevrons (hover + keyboard focus parity)", () => {
     expect(CSS_CLASSES.ICON_HOVER_ROTATE_8).toBe(
-      "w-4 h-4 transition-transform duration-200 motion-safe:group-hover:rotate-8"
+      "w-4 h-4 transition-transform duration-200 motion-safe:group-hover:rotate-8 motion-safe:group-focus-visible:rotate-8"
     );
   });
 
-  it("defines ICON_HOVER_SHIFT for wizard step arrow icons", () => {
+  it("defines ICON_HOVER_SHIFT for wizard step arrow icons (hover + keyboard focus parity)", () => {
     expect(CSS_CLASSES.ICON_HOVER_SHIFT).toBe(
-      "w-5 h-5 transition-transform duration-200 group-hover:translate-x-0.5"
+      "w-5 h-5 transition-transform duration-200 group-hover:translate-x-0.5 group-focus-visible:translate-x-0.5"
     );
   });
 
