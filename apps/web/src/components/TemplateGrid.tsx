@@ -305,7 +305,7 @@ function TemplateGridComponent({ onSelect }: { onSelect?: () => void }): JSX.Ele
                   <h3
                     className={`
                     font-semibold transition-colors duration-200
-                    ${isSelected ? "text-accent-emerald" : "text-white group-hover:text-primary-300"}
+                    ${isSelected ? "text-accent-emerald" : "text-white group-hover:text-primary-300 group-focus-visible:text-primary-300"}
                   `}
                   >
                     {template.name}
