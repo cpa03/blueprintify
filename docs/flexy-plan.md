@@ -37,7 +37,7 @@ Deliberately skipped: test files (no test references any of the 8 bare path lite
 
 | PR # | Branch | Title |
 | ---- | ------ | ----- |
-| TBD (this PR) | `flexy/iteration-233-svg-path-data` | refactor(flexy): centralize bare SVG path d= literals (Iteration 233) |
+| #4186 | `flexy/iteration-233-svg-path-data` | refactor(flexy): centralize bare SVG path d= literals (Iteration 233) |
 
 ### ✅ Flexy Iteration 232: Centralize SVG Paint-Server Gradient Definitions (IDs, Axis Coordinates, Stop Offsets & `url(#…)` Paint References)
 
