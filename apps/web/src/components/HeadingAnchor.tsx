@@ -62,7 +62,7 @@ import { COLORS } from "../config/theme";
 import { copyToClipboard } from "../lib/export";
 import { useReducedMotion } from "../hooks/useReducedMotion";
 import { useHoverNone } from "../hooks/useHoverNone";
-import { SVG_ICON_DEFAULTS, ICON_PATHS } from "@blueprint/shared/config";
+import { SVG_ICON_DEFAULTS, ICON_PATHS, TAB_INDEX_IDL } from "@blueprint/shared/config";
 import { ANIMATE_PRESENCE_MODES } from "@blueprint/shared/config";
 
 interface Particle {
@@ -265,7 +265,7 @@ export const HeadingAnchor = memo(function HeadingAnchor({
         // isVisible was a chicken-and-egg trap: focus set isVisible, but
         // tabIndex=0 required isVisible — so keyboard users could never focus
         // the button. onFocus below flips isVisible, fading the button in.
-        tabIndex={0}
+        tabIndex={TAB_INDEX_IDL.TABBABLE}
       >
         <AnimatePresence mode={ANIMATE_PRESENCE_MODES.WAIT}>
           {showCopied ? (

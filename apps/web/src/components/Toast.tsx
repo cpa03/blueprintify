@@ -85,7 +85,7 @@ import {
   ICON_RECTS,
   CIRCLE_GEOMETRY,
 } from "@blueprint/shared/config";
-import { ANIMATE_PRESENCE_MODES } from "@blueprint/shared/config";
+import { ANIMATE_PRESENCE_MODES, TAB_INDEX_IDL } from "@blueprint/shared/config";
 
 const toastIcons: Record<ToastType, string> = {
   [TOAST_TYPES.SUCCESS]: TOAST_CONFIG.ICONS.SUCCESS,
@@ -721,7 +721,7 @@ function ToastContainerComponent(): JSX.Element {
   return (
     <motion.div
       ref={containerRef}
-      tabIndex={-1}
+      tabIndex={TAB_INDEX_IDL.NOT_FOCUSABLE}
       className={TOAST_SPRING.CONTAINER_CLASSES}
       role={ARIA_ROLES.REGION}
       aria-label={ACCESSIBILITY_LABELS.TOAST.REGION}

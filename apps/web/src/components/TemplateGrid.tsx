@@ -28,7 +28,7 @@
  */
 
 import { useState, memo, useCallback, useRef, useEffect } from "react";
-import { DOM_EVENTS } from "@blueprint/shared/config";
+import { DOM_EVENTS, TAB_INDEX_IDL } from "@blueprint/shared/config";
 import {
   STARTER_TEMPLATES,
   KEYBOARD_EVENT_KEYS,
@@ -226,7 +226,7 @@ function TemplateGridComponent({ onSelect }: { onSelect?: () => void }): JSX.Ele
                 shouldReduceMotion ? DATA_BOOLEAN_VALUES.TRUE : DATA_BOOLEAN_VALUES.FALSE
               }
               role={ARIA_ROLES.OPTION}
-              tabIndex={focusIndex === index ? 0 : -1}
+              tabIndex={focusIndex === index ? TAB_INDEX_IDL.TABBABLE : TAB_INDEX_IDL.NOT_FOCUSABLE}
               style={
                 {
                   animationDelay: `${index * ANIMATION.CARD_ENTRANCE_DELAY}s`,

@@ -204,6 +204,7 @@ import {
   HTML_TEXT_DIRECTION,
   DOM_ATTRIBUTES,
   TAB_INDEX_VALUES,
+  TAB_INDEX_IDL,
   ARIA_CURRENT_VALUES,
   HTML_LINK_TARGETS,
   HTML_LINK_RELS,
@@ -6016,6 +6017,32 @@ describe("TAB_INDEX_VALUES (Flexy Iteration 216)", () => {
     expect(String(Number.parseInt(TAB_INDEX_VALUES.NOT_FOCUSABLE, 10))).toBe(
       TAB_INDEX_VALUES.NOT_FOCUSABLE
     );
+  });
+});
+
+describe("TAB_INDEX_IDL (Flexy Iteration 234)", () => {
+  it("should have the exact tabbable and not-focusable IDL values", () => {
+    expect(TAB_INDEX_IDL.TABBABLE).toBe(0);
+    expect(TAB_INDEX_IDL.NOT_FOCUSABLE).toBe(-1);
+  });
+
+  it("should have 2 unique entries", () => {
+    expect(Object.keys(TAB_INDEX_IDL).length).toBe(2);
+    expect(TAB_INDEX_IDL.TABBABLE).not.toBe(TAB_INDEX_IDL.NOT_FOCUSABLE);
+  });
+
+  it("should be integers so React forwards them to the numeric tabIndex IDL unchanged", () => {
+    expect(Number.isInteger(TAB_INDEX_IDL.TABBABLE)).toBe(true);
+    expect(Number.isInteger(TAB_INDEX_IDL.NOT_FOCUSABLE)).toBe(true);
+  });
+
+  it("should stay byte-identical with the TAB_INDEX_VALUES string sibling (three-leg pairing)", () => {
+    expect(String(TAB_INDEX_IDL.NOT_FOCUSABLE)).toBe(TAB_INDEX_VALUES.NOT_FOCUSABLE);
+    expect(TAB_INDEX_IDL.NOT_FOCUSABLE).toBe(Number.parseInt(TAB_INDEX_VALUES.NOT_FOCUSABLE, 10));
+  });
+
+  it("should keep TABBABLE at the HTML-spec default tab order 0", () => {
+    expect(TAB_INDEX_IDL.TABBABLE).toBe(0);
   });
 });
 

@@ -1,5 +1,5 @@
 import { useState, lazy, Suspense, useEffect, useCallback, useRef } from "react";
-import { DOM_EVENTS } from "@blueprint/shared/config";
+import { DOM_EVENTS, TAB_INDEX_IDL } from "@blueprint/shared/config";
 import {
   ANIMATION_ENTRANCE_DELAYS,
   ARIA_HIDDEN_VALUES,
@@ -390,7 +390,11 @@ function App(): JSX.Element {
       )}
 
       {/* Main Content */}
-      <main id={DOM_ELEMENT_IDS.MAIN_CONTENT} className={LAYOUT.MAIN_CONTENT} tabIndex={-1}>
+      <main
+        id={DOM_ELEMENT_IDS.MAIN_CONTENT}
+        className={LAYOUT.MAIN_CONTENT}
+        tabIndex={TAB_INDEX_IDL.NOT_FOCUSABLE}
+      >
         <div className={LAYOUT.CONTENT_CONTAINER}>
           {/* Hero section (only on first view) - Critical LCP element, no opacity animation on title.
               Subtitle gets a subtle delayed entrance for a polished cascade feel.
@@ -463,7 +467,7 @@ function App(): JSX.Element {
               // Focusable container (tabIndex -1) so useTemplatesExitFocus has
               // a home inside the panel while the lazy wizard is still
               // loading; the next Tab then lands on the first wizard control.
-              tabIndex={-1}
+              tabIndex={TAB_INDEX_IDL.NOT_FOCUSABLE}
               className={`${LAYOUT.GLASS_CARD_FLEX} ${
                 showEditor ? LAYOUT.HALF_WIDTH : LAYOUT.FULL_WIDTH
               }`}
@@ -525,7 +529,7 @@ function App(): JSX.Element {
                 // makes the jump announce as "Editor panel" for screen readers.
                 role={ARIA_ROLES.REGION}
                 aria-label={ACCESSIBILITY_LABELS.EDITOR.PANEL}
-                tabIndex={-1}
+                tabIndex={TAB_INDEX_IDL.NOT_FOCUSABLE}
                 className={`${LAYOUT.HALF_WIDTH} ${LAYOUT.GLASS_CARD} ${
                   editorExiting
                     ? CSS_CLASSES.ANIMATE_SLIDE_OUT_RIGHT

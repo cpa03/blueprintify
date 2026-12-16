@@ -76,7 +76,7 @@ import { CharacterCounterCompact } from "../CharacterCounter";
 import { Icon } from "../Icon";
 import { getModifierLabel, getAltKeyLabel, getAriaShortcutKey } from "../../lib/platform";
 import { ACCESSIBILITY_LABELS } from "../../config/constants/content";
-import { SVG_ICON_DEFAULTS } from "@blueprint/shared/config";
+import { SVG_ICON_DEFAULTS, TAB_INDEX_IDL } from "@blueprint/shared/config";
 import { ANIMATE_PRESENCE_MODES, MOTION_VARIANT_STATES } from "@blueprint/shared/config";
 
 interface StepFeaturesProps {
@@ -300,7 +300,7 @@ export const StepFeatures = memo(function StepFeatures({
                 aria-describedby={`${DOM_ELEMENT_IDS.FEATURE_INPUT_COUNTER} ${DOM_ELEMENT_IDS.FEATURE_INPUT_HINT}`}
                 maxLength={FORM_LIMITS.FEATURE.MAX}
                 readOnly={isAtMaxCount}
-                tabIndex={isAtMaxCount ? -1 : 0}
+                tabIndex={isAtMaxCount ? TAB_INDEX_IDL.NOT_FOCUSABLE : TAB_INDEX_IDL.TABBABLE}
               />
               <AnimatePresence>
                 {newFeature && (
