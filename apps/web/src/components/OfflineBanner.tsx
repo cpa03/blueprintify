@@ -57,7 +57,7 @@ import {
 } from "../config/constants";
 import { Icon } from "./Icon";
 import { SmartTooltip } from "./SmartTooltip";
-import { SVG_ICON_DEFAULTS } from "@blueprint/shared/config";
+import { SVG_ICON_DEFAULTS, ICON_PATHS } from "@blueprint/shared/config";
 import { ANIMATION_OPACITY } from "@blueprint/shared";
 
 /**
@@ -246,7 +246,7 @@ function OfflineBannerComponent(): JSX.Element | null {
                         strokeLinecap={SVG_ICON_DEFAULTS.STROKE_LINECAP_ROUND}
                         strokeLinejoin={SVG_ICON_DEFAULTS.STROKE_LINEJOIN_ROUND}
                         strokeWidth={SVG_ICON_DEFAULTS.STROKE_WIDTH_DEFAULT}
-                        d="M18.364 5.636a9 9 0 010 12.728m-2.829-2.829a5 5 0 000-7.07m-4.243 4.243a1 1 0 010-1.414"
+                        d={ICON_PATHS.WIFI_OFF}
                       />
                     </svg>
                   </span>

@@ -134,6 +134,9 @@ import {
   SCROLL_PULSE_DEFAULTS,
   SVG_TRANSITION_DEFAULTS,
   SVG_ICON_DEFAULTS,
+  SVG_GRADIENT_IDS,
+  SVG_GRADIENT_AXES,
+  SVG_GRADIENT_STOP_OFFSETS,
   ICON_PATHS,
   ICON_RECTS,
   COLOR_MIX_OPACITY,
@@ -3762,14 +3765,68 @@ describe("ICON_PATHS", () => {
     expect(ICON_PATHS.GITHUB).toBeTruthy();
   });
 
-  it("should have 21 entries", () => {
-    expect(Object.keys(ICON_PATHS).length).toBe(21);
+  it("should define right-pointing arrow path (Iteration 233)", () => {
+    expect(ICON_PATHS.ARROW_RIGHT).toBe("M13 7l5 5m0 0l-5 5m5-5H6");
+  });
+
+  it("should define link/chain path (Iteration 233)", () => {
+    expect(ICON_PATHS.LINK).toBe(
+      "M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"
+    );
+  });
+
+  it("should define wifi-off path (Iteration 233)", () => {
+    expect(ICON_PATHS.WIFI_OFF).toBe(
+      "M18.364 5.636a9 9 0 010 12.728m-2.829-2.829a5 5 0 000-7.07m-4.243 4.243a1 1 0 010-1.414"
+    );
+  });
+
+  it("should define download path (Iteration 233)", () => {
+    expect(ICON_PATHS.DOWNLOAD).toBe(
+      "M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+    );
+  });
+
+  it("should define star path (Iteration 233)", () => {
+    expect(ICON_PATHS.STAR).toBe(
+      "M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"
+    );
+  });
+
+  it("should define large close path for 48x48 viewBox (Iteration 233)", () => {
+    expect(ICON_PATHS.CLOSE_LARGE).toBe("M16 16L32 32M32 16L16 32");
+  });
+
+  it("should define lightning path matching ICONS.lightning.path (Iteration 233)", () => {
+    expect(ICON_PATHS.LIGHTNING).toBe("M13 2L4 14h7l-1 8 9-12h-7l1-8z");
+  });
+
+  it("should define small checkmark path for 16x16 viewBox (Iteration 233)", () => {
+    expect(ICON_PATHS.CHECKMARK_SMALL).toBe("M3 8L6.5 11.5L13 5");
+  });
+
+  it("should have 29 entries", () => {
+    expect(Object.keys(ICON_PATHS).length).toBe(29);
   });
 
   it("should have unique path values", () => {
     const paths = Object.values(ICON_PATHS);
     const uniquePaths = new Set(paths);
     expect(uniquePaths.size).toBe(paths.length);
+  });
+
+  it("should keep close size-variants distinct (Iteration 233)", () => {
+    expect(ICON_PATHS.CLOSE).not.toBe(ICON_PATHS.CLOSE_LARGE);
+  });
+
+  it("should keep checkmark size-variants distinct (Iteration 233)", () => {
+    expect(ICON_PATHS.CHECKMARK).not.toBe(ICON_PATHS.CHECKMARK_SMALL);
+    expect(ICON_PATHS.CHECKMARK).not.toBe(ICON_PATHS.CHECKMARK_LARGE);
+    expect(ICON_PATHS.CHECKMARK_SMALL).not.toBe(ICON_PATHS.CHECKMARK_LARGE);
+  });
+
+  it("should keep lightning distinct from zap (Iteration 233)", () => {
+    expect(ICON_PATHS.LIGHTNING).not.toBe(ICON_PATHS.ZAP);
   });
 });
 
@@ -6319,5 +6376,103 @@ describe("CSS_CUSTOM_PROPERTIES (Flexy Iteration 222)", () => {
 
   it("should keep GLOW_COLOR and TECH_GLOW distinct so each binding targets its own stylesheet read", () => {
     expect(CSS_CUSTOM_PROPERTIES.GLOW_COLOR).not.toBe(CSS_CUSTOM_PROPERTIES.TECH_GLOW);
+  });
+});
+
+describe("SVG_GRADIENT_IDS (Flexy Iteration 232)", () => {
+  it("should have the exact paint-server gradient ID values", () => {
+    expect(SVG_GRADIENT_IDS.GEN_LIGHTNING).toBe("gen-lightning-grad");
+    expect(SVG_GRADIENT_IDS.TOOLBAR_EXPORT_SPINNER).toBe("toolbar-export-spinner-grad");
+  });
+
+  it("should have 2 unique gradient IDs", () => {
+    expect(Object.keys(SVG_GRADIENT_IDS).length).toBe(2);
+    const values = Object.values(SVG_GRADIENT_IDS);
+    expect(new Set(values).size).toBe(values.length);
+  });
+
+  it("should keep every ID lowercase kebab-case so url(#…) fragment resolution stays stable", () => {
+    for (const id of Object.values(SVG_GRADIENT_IDS)) {
+      expect(id).toBe(id.toLowerCase());
+      expect(id).toMatch(/^[a-z][a-z0-9-]*$/);
+    }
+  });
+
+  it("should compose url(#) paint references byte-identical to the historical bare literals", () => {
+    expect(`url(#${SVG_GRADIENT_IDS.GEN_LIGHTNING})`).toBe("url(#gen-lightning-grad)");
+    expect(`url(#${SVG_GRADIENT_IDS.TOOLBAR_EXPORT_SPINNER})`).toBe(
+      "url(#toolbar-export-spinner-grad)"
+    );
+  });
+
+  it("should keep GEN_LIGHTNING and TOOLBAR_EXPORT_SPINNER distinct so each paint reference targets its own defs", () => {
+    expect(SVG_GRADIENT_IDS.GEN_LIGHTNING).not.toBe(SVG_GRADIENT_IDS.TOOLBAR_EXPORT_SPINNER);
+  });
+});
+
+describe("SVG_GRADIENT_AXES (Flexy Iteration 232)", () => {
+  it("should have the exact axis coordinate values", () => {
+    expect(SVG_GRADIENT_AXES.MIN).toBe("0");
+    expect(SVG_GRADIENT_AXES.MAX).toBe("1");
+  });
+
+  it("should have 2 unique axis coordinates", () => {
+    expect(Object.keys(SVG_GRADIENT_AXES).length).toBe(2);
+    const values = Object.values(SVG_GRADIENT_AXES);
+    expect(new Set(values).size).toBe(values.length);
+  });
+
+  it("should keep every coordinate a plain SVG number literal so linearGradient parsing stays valid", () => {
+    for (const coordinate of Object.values(SVG_GRADIENT_AXES)) {
+      expect(coordinate).toMatch(/^-?\d+(\.\d+)?$/);
+    }
+  });
+
+  it("should keep MIN and MAX distinct so the diagonal axis does not collapse to a point", () => {
+    expect(SVG_GRADIENT_AXES.MIN).not.toBe(SVG_GRADIENT_AXES.MAX);
+  });
+
+  it("should compose the historical diagonal x1/y1→x2/y2 pair byte-identically", () => {
+    const x1 = SVG_GRADIENT_AXES.MIN;
+    const y1 = SVG_GRADIENT_AXES.MIN;
+    const x2 = SVG_GRADIENT_AXES.MAX;
+    const y2 = SVG_GRADIENT_AXES.MAX;
+    expect(`${x1}${y1}${x2}${y2}`).toBe("0011");
+  });
+});
+
+describe("SVG_GRADIENT_STOP_OFFSETS (Flexy Iteration 232)", () => {
+  it("should have the exact stop offset percentage values", () => {
+    expect(SVG_GRADIENT_STOP_OFFSETS.ZERO).toBe("0%");
+    expect(SVG_GRADIENT_STOP_OFFSETS.HALF).toBe("50%");
+    expect(SVG_GRADIENT_STOP_OFFSETS.FULL).toBe("100%");
+  });
+
+  it("should have 3 unique stop offsets", () => {
+    expect(Object.keys(SVG_GRADIENT_STOP_OFFSETS).length).toBe(3);
+    const values = Object.values(SVG_GRADIENT_STOP_OFFSETS);
+    expect(new Set(values).size).toBe(values.length);
+  });
+
+  it("should keep every offset a valid SVG percentage so stop parsing stays valid", () => {
+    for (const offset of Object.values(SVG_GRADIENT_STOP_OFFSETS)) {
+      expect(offset).toMatch(/^\d+%$/);
+    }
+  });
+
+  it("should order ZERO < HALF < FULL so multi-stop gradients stay monotonic", () => {
+    const parse = (value: string): number => parseInt(value, 10);
+    expect(parse(SVG_GRADIENT_STOP_OFFSETS.ZERO)).toBeLessThan(
+      parse(SVG_GRADIENT_STOP_OFFSETS.HALF)
+    );
+    expect(parse(SVG_GRADIENT_STOP_OFFSETS.HALF)).toBeLessThan(
+      parse(SVG_GRADIENT_STOP_OFFSETS.FULL)
+    );
+  });
+
+  it("should compose the historical three-stop lightning sequence byte-identically", () => {
+    expect(
+      `${SVG_GRADIENT_STOP_OFFSETS.ZERO},${SVG_GRADIENT_STOP_OFFSETS.HALF},${SVG_GRADIENT_STOP_OFFSETS.FULL}`
+    ).toBe("0%,50%,100%");
   });
 });
