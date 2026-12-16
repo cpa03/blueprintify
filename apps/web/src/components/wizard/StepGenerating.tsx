@@ -490,7 +490,7 @@ export const StepGenerating = memo(function StepGenerating({
                 }}
               />
               <motion.path
-                d="M16 16L32 32M32 16L16 32"
+                d={ICON_PATHS.CLOSE_LARGE}
                 stroke={SVG_ICON_DEFAULTS.STROKE_CURRENT}
                 strokeWidth={SVG_ICON_DEFAULTS.STROKE_WIDTH_HEAVY}
                 strokeLinecap={SVG_ICON_DEFAULTS.STROKE_LINECAP_ROUND}
@@ -567,7 +567,7 @@ export const StepGenerating = memo(function StepGenerating({
                     </linearGradient>
                   </defs>
                   <path
-                    d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"
+                    d={ICON_PATHS.LIGHTNING}
                     fill={`url(#${SVG_GRADIENT_IDS.GEN_LIGHTNING})`}
                     stroke={SVG_ICON_DEFAULTS.STROKE_NONE}
                   />

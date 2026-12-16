@@ -7,7 +7,7 @@ import {
 } from "../config/constants";
 import { useReducedMotion } from "../hooks/useReducedMotion";
 import { Z_INDEX } from "../config/theme";
-import { SVG_ICON_DEFAULTS } from "@blueprint/shared/config";
+import { SVG_ICON_DEFAULTS, ICON_PATHS } from "@blueprint/shared/config";
 
 export const SkipLink = memo(function SkipLink(): JSX.Element {
   const shouldReduceMotion = useReducedMotion();
@@ -59,7 +59,7 @@ export const SkipLink = memo(function SkipLink(): JSX.Element {
             strokeLinecap={SVG_ICON_DEFAULTS.STROKE_LINECAP_ROUND}
             strokeLinejoin={SVG_ICON_DEFAULTS.STROKE_LINEJOIN_ROUND}
             strokeWidth={SVG_ICON_DEFAULTS.STROKE_WIDTH_MEDIUM}
-            d="M13 7l5 5m0 0l-5 5m5-5H6"
+            d={ICON_PATHS.ARROW_RIGHT}
           />
         </svg>
         <span>{ACCESSIBILITY_LABELS_SKIP.SKIP_TO_MAIN_CONTENT}</span>
