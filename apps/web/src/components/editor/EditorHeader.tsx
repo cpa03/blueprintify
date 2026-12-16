@@ -47,6 +47,7 @@ import {
   KEYBOARD_EVENT_KEYS,
   MODIFIER_KEYS,
   DIRECTION,
+  TAB_INDEX_IDL,
 } from "@blueprint/shared/config";
 import { EditorToolbar, type ViewMode } from "./EditorToolbar";
 import { Icon } from "../Icon";
@@ -137,7 +138,7 @@ const TabButton = React.memo(function TabButton({
       }
       id={`${DYNAMIC_ID_AFFIXES.TAB_PREFIX}${id}`}
       onClick={onClick}
-      tabIndex={isActive ? 0 : -1}
+      tabIndex={isActive ? TAB_INDEX_IDL.TABBABLE : TAB_INDEX_IDL.NOT_FOCUSABLE}
       className={clsx(
         "relative px-4 py-2 rounded-md text-sm font-medium transition-colors duration-200",
         "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500/50 focus-visible:ring-offset-2 focus-visible:ring-offset-dark-950",

@@ -76,7 +76,7 @@ import { CharacterCounterCompact } from "../CharacterCounter";
 import { Icon } from "../Icon";
 import { getModifierLabel, getAltKeyLabel, getAriaShortcutKey } from "../../lib/platform";
 import { ACCESSIBILITY_LABELS } from "../../config/constants/content";
-import { SVG_ICON_DEFAULTS } from "@blueprint/shared/config";
+import { SVG_ICON_DEFAULTS, TAB_INDEX_IDL } from "@blueprint/shared/config";
 import { ANIMATE_PRESENCE_MODES, MOTION_VARIANT_STATES } from "@blueprint/shared/config";
 
 interface StepFeaturesProps {
@@ -300,7 +300,7 @@ export const StepFeatures = memo(function StepFeatures({
                 aria-describedby={`${DOM_ELEMENT_IDS.FEATURE_INPUT_COUNTER} ${DOM_ELEMENT_IDS.FEATURE_INPUT_HINT}`}
                 maxLength={FORM_LIMITS.FEATURE.MAX}
                 readOnly={isAtMaxCount}
-                tabIndex={isAtMaxCount ? -1 : 0}
+                tabIndex={isAtMaxCount ? TAB_INDEX_IDL.NOT_FOCUSABLE : TAB_INDEX_IDL.TABBABLE}
               />
               <AnimatePresence>
                 {newFeature && (
@@ -728,10 +728,11 @@ export const StepFeatures = memo(function StepFeatures({
             )}
           >
             <svg
-              className="w-5 h-5 transition-transform duration-200 group-hover:-translate-x-0.5"
+              className="w-5 h-5 transition-transform duration-200 group-hover:-translate-x-0.5 group-focus-visible:-translate-x-0.5"
               fill={SVG_ICON_DEFAULTS.FILL_NONE}
               stroke={SVG_ICON_DEFAULTS.STROKE_CURRENT}
               viewBox={SVG_ICON_DEFAULTS.VIEW_BOX}
+              aria-hidden={ARIA_HIDDEN_VALUES.TRUE}
             >
               <path
                 strokeLinecap={SVG_ICON_DEFAULTS.STROKE_LINECAP_ROUND}

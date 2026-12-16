@@ -7,6 +7,7 @@ import {
   TEST_IDS,
   DATA_SELECTORS,
   AUTOFOCUS_VALUES,
+  FOCUSABLE_SELECTOR_STRING,
 } from "./accessibility";
 
 describe("CSS_CLASSES — Iteration 185 additions", () => {
@@ -28,21 +29,21 @@ describe("CSS_CLASSES — Iteration 185 additions", () => {
     );
   });
 
-  it("defines ICON_HOVER_ROTATE_90 for wizard step chevrons", () => {
+  it("defines ICON_HOVER_ROTATE_90 for wizard step chevrons (hover + keyboard focus parity)", () => {
     expect(CSS_CLASSES.ICON_HOVER_ROTATE_90).toBe(
-      "w-4 h-4 transition-transform duration-200 motion-safe:group-hover:rotate-90"
+      "w-4 h-4 transition-transform duration-200 motion-safe:group-hover:rotate-90 motion-safe:group-focus-visible:rotate-90"
     );
   });
 
-  it("defines ICON_HOVER_ROTATE_8 for StepReview chevrons", () => {
+  it("defines ICON_HOVER_ROTATE_8 for StepReview chevrons (hover + keyboard focus parity)", () => {
     expect(CSS_CLASSES.ICON_HOVER_ROTATE_8).toBe(
-      "w-4 h-4 transition-transform duration-200 motion-safe:group-hover:rotate-8"
+      "w-4 h-4 transition-transform duration-200 motion-safe:group-hover:rotate-8 motion-safe:group-focus-visible:rotate-8"
     );
   });
 
-  it("defines ICON_HOVER_SHIFT for wizard step arrow icons", () => {
+  it("defines ICON_HOVER_SHIFT for wizard step arrow icons (hover + keyboard focus parity)", () => {
     expect(CSS_CLASSES.ICON_HOVER_SHIFT).toBe(
-      "w-5 h-5 transition-transform duration-200 group-hover:translate-x-0.5"
+      "w-5 h-5 transition-transform duration-200 group-hover:translate-x-0.5 group-focus-visible:translate-x-0.5"
     );
   });
 
@@ -628,5 +629,18 @@ describe("DATA_SELECTORS — Iterations 227 + 228", () => {
       `[data-autofocus="${AUTOFOCUS_VALUES.COMPLETE}"]`
     );
     expect(DATA_SELECTORS.AUTOFOCUS_ERROR).toBe(`[data-autofocus="${AUTOFOCUS_VALUES.ERROR}"]`);
+  });
+});
+
+describe("FOCUSABLE_SELECTORS tabindex leg — Iteration 234", () => {
+  it('byte-matches the historical bare [tabindex]/[tabindex="-1"] fragment so focus-trap membership is unchanged', () => {
+    expect(FOCUSABLE_SELECTOR_STRING).toContain(
+      '[tabindex]:not([tabindex="-1"]):not([disabled]):not([aria-hidden="true"])'
+    );
+  });
+
+  it("excludes not-focusable nodes from the focusable set via the TAB_INDEX_VALUES sibling", () => {
+    expect(FOCUSABLE_SELECTOR_STRING).toContain(`not([tabindex="-1"])`);
+    expect(FOCUSABLE_SELECTOR_STRING).toContain(`[tabindex]:not(`);
   });
 });

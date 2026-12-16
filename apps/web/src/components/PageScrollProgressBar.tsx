@@ -37,7 +37,7 @@
  */
 
 import { useState, useEffect, useCallback, useRef, memo } from "react";
-import { DOM_EVENTS } from "@blueprint/shared/config";
+import { DOM_EVENTS, TAB_INDEX_IDL } from "@blueprint/shared/config";
 import * as motion from "framer-motion/m";
 import {
   ANIMATION_SCALE,
@@ -244,7 +244,7 @@ function PageScrollProgressBarComponent({
       aria-valuetext={ACCESSIBILITY_LABELS.SCROLL_PROGRESS.PAGE_SCROLL_PERCENT(scrollProgress)}
       aria-label={ACCESSIBILITY_LABELS.SCROLL_PROGRESS.PAGE_SCROLL_POSITION}
       aria-hidden={isBarVisible ? ARIA_HIDDEN_VALUES.FALSE : ARIA_HIDDEN_VALUES.TRUE}
-      tabIndex={isBarVisible ? 0 : -1}
+      tabIndex={isBarVisible ? TAB_INDEX_IDL.TABBABLE : TAB_INDEX_IDL.NOT_FOCUSABLE}
       onKeyDown={isBarVisible ? handleBarClick : undefined}
       onFocus={() => setIsFocused(true)}
       onBlur={() => setIsFocused(false)}

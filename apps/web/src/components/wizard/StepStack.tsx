@@ -561,10 +561,11 @@ export const StepStack = memo(function StepStack({
             )}
           >
             <svg
-              className="w-5 h-5 transition-transform duration-200 group-hover:-translate-x-0.5"
+              className="w-5 h-5 transition-transform duration-200 group-hover:-translate-x-0.5 group-focus-visible:-translate-x-0.5"
               fill={SVG_ICON_DEFAULTS.FILL_NONE}
               stroke={SVG_ICON_DEFAULTS.STROKE_CURRENT}
               viewBox={SVG_ICON_DEFAULTS.VIEW_BOX}
+              aria-hidden={ARIA_HIDDEN_VALUES.TRUE}
             >
               <path
                 strokeLinecap={SVG_ICON_DEFAULTS.STROKE_LINECAP_ROUND}
