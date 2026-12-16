@@ -314,7 +314,7 @@ function AnimatedCopyButtonComponent({
                 }}
               >
                 <motion.path
-                  d="M3 8L6.5 11.5L13 5"
+                  d={ICON_PATHS.CHECKMARK_SMALL}
                   stroke={SVG_ICON_DEFAULTS.STROKE_CURRENT}
                   strokeWidth={SVG_ICON_DEFAULTS.STROKE_WIDTH_MEDIUM}
                   strokeLinecap={SVG_ICON_DEFAULTS.STROKE_LINECAP_ROUND}
