@@ -57,7 +57,7 @@ import {
 import * as motion from "framer-motion/m";
 import { AnimatePresence } from "framer-motion";
 import { ANIMATION_SCALE, ANIMATION_Y_OFFSET, TIME_FORMAT } from "@blueprint/shared";
-import { ANIMATE_PRESENCE_MODES } from "@blueprint/shared/config";
+import { ANIMATE_PRESENCE_MODES, TAB_INDEX_IDL } from "@blueprint/shared/config";
 import { memo, useCallback, useRef, useEffect, useState, useMemo } from "react";
 import { STORAGE_KEYS } from "../../config/keys";
 interface ElapsedTime {
@@ -385,7 +385,7 @@ export const StepGenerating = memo(function StepGenerating({
       const priorTabIndex =
         focusTarget === editorPanel ? editorPanel.getAttribute(DOM_ATTRIBUTES.TAB_INDEX) : null;
       if (focusTarget === editorPanel) {
-        editorPanel.tabIndex = -1;
+        editorPanel.tabIndex = TAB_INDEX_IDL.NOT_FOCUSABLE;
       }
       focusTarget.focus({ preventScroll: true });
 
@@ -1149,7 +1149,7 @@ export const StepGenerating = memo(function StepGenerating({
                       : WIZARD_GENERATING_LABELS.CANCEL_GENERATION_ARIA
                   }
                   aria-keyshortcuts={KEYBOARD_EVENT_KEYS.ESCAPE}
-                  tabIndex={cancelButtonReady ? undefined : -1}
+                  tabIndex={cancelButtonReady ? undefined : TAB_INDEX_IDL.NOT_FOCUSABLE}
                   disabled={isCancelling}
                   isLoading={isCancelling}
                 >

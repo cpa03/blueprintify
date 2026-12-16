@@ -1847,6 +1847,39 @@ export const TAB_INDEX_VALUES = {
 } as const;
 
 /**
+ * Numeric `tabIndex` IDL Values
+ * Centralized source of truth for the numeric `element.tabIndex` IDL property
+ * written from JSX (`tabIndex={…}` prop) and imperative assignments
+ * (`el.tabIndex = …`).
+ *
+ * Pairing contract (three legs that must stay in step): (1) this numeric
+ * family expresses the same intent as the string content-attribute sibling
+ * `TAB_INDEX_VALUES.NOT_FOCUSABLE` — `String(TAB_INDEX_IDL.NOT_FOCUSABLE)`
+ * must byte-equal `TAB_INDEX_VALUES.NOT_FOCUSABLE`, because legacy engines
+ * and the `FOCUSABLE_SELECTORS` read side consume the content attribute, not
+ * the IDL; (2) the read side is the `[tabindex="-1"]` fragment inside
+ * `FOCUSABLE_SELECTORS` (`apps/web/src/config/constants/accessibility.ts`),
+ * which decides whether programmatically-focusable-only nodes stay out of the
+ * focus-trap candidate set. A typo on any leg does not throw: `tabIndex={-2}`
+ * or a swapped `0`/`-1` silently adds or drops the element from the
+ * sequential tab order (WCAG 2.4.3 Focus Order — focus lands on an invisible
+ * off-screen node, or a skip-link/announcer target becomes unreachable), and
+ * a drifted selector fragment silently widens or narrows the focusable set,
+ * with zero type errors.
+ *
+ * Flexy says: No bare numeric 0/-1 tabIndex literals in components!
+ * Usage: import { TAB_INDEX_IDL } from "@blueprint/shared";
+ *        <div tabIndex={TAB_INDEX_IDL.NOT_FOCUSABLE}>
+ *        el.tabIndex = TAB_INDEX_IDL.NOT_FOCUSABLE;
+ */
+export const TAB_INDEX_IDL = {
+  /** Element participates in the sequential tab order (default tabbable) */
+  TABBABLE: 0 as const,
+  /** Leaves the sequential tab order while remaining programmatically focusable */
+  NOT_FOCUSABLE: -1 as const,
+} as const;
+
+/**
  * HTML Anchor `target` Attribute Values
  * Centralized source of truth for the `target` content attribute on `<a>`
  * elements that open a new browsing context.

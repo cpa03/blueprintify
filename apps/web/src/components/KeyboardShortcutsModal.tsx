@@ -61,7 +61,7 @@ import {
   SVG_ICON_DEFAULTS,
   getPlatformShortcutLabel,
 } from "@blueprint/shared/config";
-import { ANIMATE_PRESENCE_MODES } from "@blueprint/shared/config";
+import { ANIMATE_PRESENCE_MODES, TAB_INDEX_IDL } from "@blueprint/shared/config";
 
 /**
  * Props for the KeyboardShortcutsModal component.
@@ -491,7 +491,7 @@ function KeyboardShortcutsModalComponent({ isOpen, onClose }: KeyboardShortcutsM
                 // no search matches, where the empty state's own "clear search"
                 // button keeps the container reachable instead of adding an
                 // inert stop with nothing to scroll.
-                tabIndex={hasResults ? 0 : -1}
+                tabIndex={hasResults ? TAB_INDEX_IDL.TABBABLE : TAB_INDEX_IDL.NOT_FOCUSABLE}
               >
                 {hasResults ? (
                   entries.map(([category, categoryShortcuts], categoryIndex) => (

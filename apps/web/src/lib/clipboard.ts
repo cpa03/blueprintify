@@ -4,6 +4,7 @@ import {
   CSS_VALUES,
   DOM_ATTRIBUTES,
   DOM_ELEMENT_TAGS,
+  TAB_INDEX_IDL,
   TAB_INDEX_VALUES,
 } from "@blueprint/shared";
 
@@ -23,7 +24,7 @@ export async function copyToClipboard(text: string): Promise<boolean> {
     const textarea = document.createElement(DOM_ELEMENT_TAGS.TEXTAREA);
     textarea.value = text;
     textarea.readOnly = true;
-    textarea.tabIndex = -1;
+    textarea.tabIndex = TAB_INDEX_IDL.NOT_FOCUSABLE;
     if (typeof textarea.setAttribute === "function") {
       textarea.setAttribute(DOM_ATTRIBUTES.ARIA_HIDDEN, ARIA_HIDDEN_VALUES.TRUE);
       textarea.setAttribute(DOM_ATTRIBUTES.READ_ONLY, "");

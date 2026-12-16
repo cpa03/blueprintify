@@ -10,6 +10,7 @@ import {
   DOM_ATTRIBUTES,
   HTML_CONTENT_ATTRIBUTE_SELECTORS,
   HTML_CONTROL_TYPES,
+  TAB_INDEX_VALUES,
 } from "@blueprint/shared/config";
 
 // ============================================================================
@@ -329,7 +330,7 @@ const FOCUSABLE_SELECTORS = [
   `input:not([disabled]):not([type="${HTML_CONTROL_TYPES.HIDDEN}"]):not([aria-hidden="${ARIA_HIDDEN_VALUES.TRUE}"])`,
   `select:not([disabled]):not([aria-hidden="${ARIA_HIDDEN_VALUES.TRUE}"])`,
   `textarea:not([disabled]):not([aria-hidden="${ARIA_HIDDEN_VALUES.TRUE}"])`,
-  `[tabindex]:not([tabindex="-1"]):not([disabled]):not([aria-hidden="${ARIA_HIDDEN_VALUES.TRUE}"])`,
+  `[${DOM_ATTRIBUTES.TAB_INDEX}]:not([${DOM_ATTRIBUTES.TAB_INDEX}="${TAB_INDEX_VALUES.NOT_FOCUSABLE}"]):not([disabled]):not([aria-hidden="${ARIA_HIDDEN_VALUES.TRUE}"])`,
   `${HTML_CONTENT_ATTRIBUTE_SELECTORS.CONTENTEDITABLE}:not([aria-hidden="${ARIA_HIDDEN_VALUES.TRUE}"])`,
 ] as const;
 

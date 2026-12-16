@@ -77,7 +77,7 @@ import {
   SVG_GRADIENT_STOP_OFFSETS,
   ICON_PATHS,
 } from "@blueprint/shared/config";
-import { ANIMATE_PRESENCE_MODES } from "@blueprint/shared/config";
+import { ANIMATE_PRESENCE_MODES, TAB_INDEX_IDL } from "@blueprint/shared/config";
 
 export type ViewMode = (typeof SHARED_VIEW_MODES)[keyof typeof SHARED_VIEW_MODES];
 
@@ -204,7 +204,7 @@ function EditorToolbarComponent({
               aria-checked={viewMode === mode}
               // Roving tabindex (ARIA radio-group pattern): only the checked
               // radio stays in the tab order; arrow keys move between options.
-              tabIndex={viewMode === mode ? 0 : -1}
+              tabIndex={viewMode === mode ? TAB_INDEX_IDL.TABBABLE : TAB_INDEX_IDL.NOT_FOCUSABLE}
               className={clsx(
                 "px-4 py-2 rounded text-xs font-medium transition-colors duration-200 min-w-11 min-h-11 flex items-center justify-center relative z-10 cursor-pointer",
                 "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500/50 focus-visible:ring-offset-2 focus-visible:ring-offset-dark-950",

@@ -7,6 +7,7 @@ import {
   TEST_IDS,
   DATA_SELECTORS,
   AUTOFOCUS_VALUES,
+  FOCUSABLE_SELECTOR_STRING,
 } from "./accessibility";
 
 describe("CSS_CLASSES — Iteration 185 additions", () => {
@@ -628,5 +629,18 @@ describe("DATA_SELECTORS — Iterations 227 + 228", () => {
       `[data-autofocus="${AUTOFOCUS_VALUES.COMPLETE}"]`
     );
     expect(DATA_SELECTORS.AUTOFOCUS_ERROR).toBe(`[data-autofocus="${AUTOFOCUS_VALUES.ERROR}"]`);
+  });
+});
+
+describe("FOCUSABLE_SELECTORS tabindex leg — Iteration 234", () => {
+  it('byte-matches the historical bare [tabindex]/[tabindex="-1"] fragment so focus-trap membership is unchanged', () => {
+    expect(FOCUSABLE_SELECTOR_STRING).toContain(
+      '[tabindex]:not([tabindex="-1"]):not([disabled]):not([aria-hidden="true"])'
+    );
+  });
+
+  it("excludes not-focusable nodes from the focusable set via the TAB_INDEX_VALUES sibling", () => {
+    expect(FOCUSABLE_SELECTOR_STRING).toContain(`not([tabindex="-1"])`);
+    expect(FOCUSABLE_SELECTOR_STRING).toContain(`[tabindex]:not(`);
   });
 });

@@ -53,7 +53,7 @@ import { getScrollBehavior } from "../utils/scroll";
 import type { Components } from "react-markdown";
 import { SVG_ICON_DEFAULTS, ICON_PATHS } from "@blueprint/shared/config";
 import { ANIMATE_PRESENCE_MODES } from "@blueprint/shared/config";
-import { HTML_LOADING_VALUES, HTML_DECODING_VALUES } from "@blueprint/shared/config";
+import { HTML_LOADING_VALUES, HTML_DECODING_VALUES, TAB_INDEX_IDL } from "@blueprint/shared/config";
 
 /**
  * Props for the MarkdownRenderer component.
@@ -348,7 +348,7 @@ function MarkdownRendererComponent({ content, className }: MarkdownRendererProps
             // by keyboard (WCAG 2.1.1). tabIndex=0 makes the region itself a
             // tab stop so arrow keys scroll it — same pattern as the
             // KeyboardShortcutsModal shortcut list region.
-            tabIndex={0}
+            tabIndex={TAB_INDEX_IDL.TABBABLE}
           >
             <table className={MARKDOWN.TABLE}>{children}</table>
           </div>
@@ -449,7 +449,7 @@ function MarkdownRendererComponent({ content, className }: MarkdownRendererProps
                   block: "start",
                 });
                 // tabIndex -1 keeps it out of tab order while allowing focus.
-                target.tabIndex = -1;
+                target.tabIndex = TAB_INDEX_IDL.NOT_FOCUSABLE;
                 target.focus({ preventScroll: true });
               }}
             >
