@@ -217,6 +217,7 @@ import {
   HTML_TAG_SELECTORS,
   HTML_TAG_NAME_COMPARISONS,
   HTML_CONTENT_ATTRIBUTE_SELECTORS,
+  HTML_BOOLEAN_ATTRIBUTE_SELECTORS,
   TOAST_DATA_ATTRIBUTES,
   TOAST_SELECTORS,
   TOAST_DATASET,
@@ -6280,6 +6281,45 @@ describe("HTML_CONTENT_ATTRIBUTE_SELECTORS (Flexy Iteration 229)", () => {
     expect(`${HTML_CONTENT_ATTRIBUTE_SELECTORS.CONTENTEDITABLE}:not([aria-hidden="true"])`).toBe(
       '[contenteditable]:not([aria-hidden="true"])'
     );
+  });
+});
+
+describe("HTML_BOOLEAN_ATTRIBUTE_SELECTORS (Flexy Iteration 235)", () => {
+  it("should have the exact bracket-enclosed boolean-attribute selector values", () => {
+    expect(HTML_BOOLEAN_ATTRIBUTE_SELECTORS.DISABLED).toBe("[disabled]");
+  });
+
+  it("should have 1 unique selector", () => {
+    expect(Object.keys(HTML_BOOLEAN_ATTRIBUTE_SELECTORS).length).toBe(1);
+    const values = Object.values(HTML_BOOLEAN_ATTRIBUTE_SELECTORS);
+    expect(new Set(values).size).toBe(values.length);
+  });
+
+  it("should wrap every entry in a presence-only attribute-selector bracket pair with no value", () => {
+    for (const selector of Object.values(HTML_BOOLEAN_ATTRIBUTE_SELECTORS)) {
+      expect(selector.startsWith("[")).toBe(true);
+      expect(selector.endsWith("]")).toBe(true);
+      expect(selector).toMatch(/^\[[a-z][a-z-]*\]$/);
+      expect(selector).not.toContain("=");
+    }
+  });
+
+  it("should stay distinct from the content-attribute selector family so the two never interchange", () => {
+    expect(HTML_BOOLEAN_ATTRIBUTE_SELECTORS.DISABLED).not.toBe(
+      HTML_CONTENT_ATTRIBUTE_SELECTORS.CONTENTEDITABLE
+    );
+  });
+
+  it("should compose with :not() byte-identical to the historical FOCUSABLE_SELECTORS button leg", () => {
+    expect(`button:not(${HTML_BOOLEAN_ATTRIBUTE_SELECTORS.DISABLED})`).toBe(
+      "button:not([disabled])"
+    );
+  });
+
+  it("should compose with :not() byte-identical to the historical tabindex exclusion leg", () => {
+    expect(
+      `[tabindex]:not([tabindex="-1"]):not(${HTML_BOOLEAN_ATTRIBUTE_SELECTORS.DISABLED}):not([aria-hidden="true"])`
+    ).toBe('[tabindex]:not([tabindex="-1"]):not([disabled]):not([aria-hidden="true"])');
   });
 });
 
