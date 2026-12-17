@@ -41,7 +41,6 @@ import {
   HTML_TEXT_DIRECTION,
   ICON_PATHS,
   KEYBOARD_EVENT_KEYS,
-  MODIFIER_KEYS,
   PERCENT_SCALE,
   RATIO_LIMITS,
   SHORTCUT_DESCRIPTIONS,
@@ -96,7 +95,7 @@ import { KeyboardShortcutTooltip, SmartTooltip } from "../SmartTooltip";
 import { pageTransition, transitions, type AnimationDirection } from "../../utils/motion";
 import { TypeIndicator, useTypingIndicator } from "../TypeIndicator";
 import { ValidationCheckmark } from "../ValidationCheckmark";
-import { getModifierLabel, getAriaShortcutKey } from "../../lib/platform";
+import { getModifierLabel, getWizardNextAriaKeyshortcuts } from "../../lib/platform";
 import { SVG_ICON_DEFAULTS } from "@blueprint/shared/config";
 
 interface StepInfoProps {
@@ -354,7 +353,7 @@ export const StepInfo = memo(function StepInfo({
       }
       whileTap={canProceed ? { ...TAP_SCALE.MICRO, y: 0 } : undefined}
       className={`btn-primary flex items-center gap-2 group ${canProceed ? CSS_CLASSES.ANIMATE_GLOW : CSS_CLASSES.DISABLED_STATE} ${isShaking ? CSS_CLASSES.SHAKE_ANIMATION : ""}`}
-      aria-keyshortcuts={getAriaShortcutKey(KEYBOARD_EVENT_KEYS.ENTER, MODIFIER_KEYS.CMD)}
+      aria-keyshortcuts={getWizardNextAriaKeyshortcuts()}
     >
       {UI_CONTENT.WIZARD.STEP_INFO.NEXT_BUTTON}
       <kbd className={`ml-2 ${CSS_CLASSES.KBD_SHORTCUT}`} aria-hidden={ARIA_HIDDEN_VALUES.TRUE}>

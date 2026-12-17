@@ -16,6 +16,7 @@ import {
   getAltKeyLabel,
   formatShortcut,
   getAriaShortcutKey,
+  getWizardNextAriaKeyshortcuts,
 } from "./platform";
 
 function stubPlatform(platform: string) {
@@ -143,5 +144,32 @@ describe("getAriaShortcutKey", () => {
   it("always uses Alt for alt modifier", () => {
     stubPlatform("MacIntel");
     expect(getAriaShortcutKey("x", "alt")).toBe("Alt+x");
+  });
+});
+
+describe("getWizardNextAriaKeyshortcuts", () => {
+  const originalMac = globalThis.navigator.platform;
+
+  afterEach(() => {
+    stubPlatform(originalMac);
+    vi.unstubAllGlobals();
+    vi.restoreAllMocks();
+  });
+
+  it("lists Control+Enter and Alt+ArrowRight on non-macOS platforms", () => {
+    stubPlatform("Linux x86_64");
+    expect(getWizardNextAriaKeyshortcuts()).toBe("Control+Enter Alt+ArrowRight");
+  });
+
+  it("lists Meta+Enter and Alt+ArrowRight on macOS platforms", () => {
+    stubPlatform("MacIntel");
+    expect(getWizardNextAriaKeyshortcuts()).toBe("Meta+Enter Alt+ArrowRight");
+  });
+
+  it("always includes both shortcuts as a space-separated WAI-ARIA list", () => {
+    stubPlatform("Linux x86_64");
+    const value = getWizardNextAriaKeyshortcuts();
+    expect(value.split(" ")).toHaveLength(2);
+    expect(value).toContain("Alt+ArrowRight");
   });
 });

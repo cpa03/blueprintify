@@ -6,7 +6,7 @@
  * Flexy says: No inlined "cmd" | "ctrl" | "alt" | "none" unions where
  * MODIFIER_KEYS already owns the four-value enum!
  */
-import { MODIFIER_KEYS } from "@blueprint/shared";
+import { KEYBOARD_EVENT_KEYS, MODIFIER_KEYS } from "@blueprint/shared";
 
 /** Derived modifier union — single source is MODIFIER_KEYS, never an inlined literal union. */
 type ShortcutModifier = (typeof MODIFIER_KEYS)[keyof typeof MODIFIER_KEYS];
@@ -132,6 +132,30 @@ export function getAriaShortcutKey(
         : getAriaModifier();
   return `${prefix}+${key}`;
 }
+/**
+ * aria-keyshortcuts for wizard Next buttons.
+ *
+ * Next supports two shortcuts: Cmd/Ctrl+Enter (form submit / global handler)
+ * and Alt+ArrowRight (global next-step handler in Wizard.tsx — also listed in
+ * KeyboardShortcutsModal as "Go to next wizard step"). Back buttons already
+ * advertise Alt+ArrowLeft; without Alt+ArrowRight here, screen-reader users
+ * tabbing to Next never learn the forward shortcut works.
+ *
+ * Space-separated list per WAI-ARIA aria-keyshortcuts.
+ *
+ * @example
+ * ```typescript
+ * // On Mac: "Meta+Enter Alt+ArrowRight"
+ * // On Windows/Linux: "Control+Enter Alt+ArrowRight"
+ * ```
+ */
+export function getWizardNextAriaKeyshortcuts(): string {
+  return [
+    getAriaShortcutKey(KEYBOARD_EVENT_KEYS.ENTER, MODIFIER_KEYS.CMD),
+    getAriaShortcutKey(KEYBOARD_EVENT_KEYS.ARROW_RIGHT, MODIFIER_KEYS.ALT),
+  ].join(" ");
+}
+
 export function formatShortcut(
   shortcut: string,
   modifier: ShortcutModifier = MODIFIER_KEYS.CMD
