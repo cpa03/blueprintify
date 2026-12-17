@@ -90,6 +90,24 @@ export const StepReview = memo(function StepReview({
   const handleEditStack = useCallback(() => setStep(WIZARD_STEP_KEYS.STACK), [setStep]);
   const handleEditFeatures = useCallback(() => setStep(WIZARD_STEP_KEYS.FEATURES), [setStep]);
 
+  // aria-disabled (not native disabled) so the Generate button stays in the
+  // tab order and screen readers can announce WHY it is unavailable (WCAG
+  // 2.4.3 / 4.1.2). Native `disabled` removes the control from the tab
+  // order and silently drops focus to <body>. Mirrors the StepInfo Next /
+  // StepStack Continue pattern — handleGenerate guards re-activation.
+  const generateBlocked = isGenerating || !projectName || !description;
+  const handleGenerate = useCallback(() => {
+    if (isGenerating || !projectName || !description) return;
+    startGeneration();
+  }, [isGenerating, projectName, description, startGeneration]);
+
+  // Back stays focusable while generation runs for the same reason; the
+  // Alt+ArrowLeft shortcut is separately blocked by isGenerating guards.
+  const handleBack = useCallback(() => {
+    if (isGenerating) return;
+    handleEditFeatures();
+  }, [isGenerating, handleEditFeatures]);
+
   const modifierKey = getModifierLabel();
 
   // Alt+1/2/3 keyboard shortcuts for edit buttons
@@ -482,9 +500,11 @@ export const StepReview = memo(function StepReview({
             modifier={MODIFIER_KEYS.ALT}
           >
             <RippleButton
-              onClick={handleEditFeatures}
-              className="btn-secondary flex items-center gap-2"
-              disabled={isGenerating}
+              onClick={handleBack}
+              className={`btn-secondary flex items-center gap-2 ${
+                isGenerating ? CSS_CLASSES.DISABLED_STATE : ""
+              }`}
+              aria-disabled={isGenerating}
               aria-keyshortcuts={getAriaShortcutKey(
                 KEYBOARD_EVENT_KEYS.ARROW_LEFT,
                 MODIFIER_KEYS.ALT
@@ -525,7 +545,13 @@ export const StepReview = memo(function StepReview({
             </RippleButton>
           </KeyboardShortcutTooltip>
           <div className="flex flex-col items-end gap-2">
-            {isGenerating || !projectName || !description ? (
+            {/* Single Generate control: aria-disabled keeps focus in the tab
+                order while the form is incomplete or generation is running, so
+                the SmartTooltip explanation stays reachable on focus (WCAG
+                1.3.1 / 4.1.2). The previous native `disabled` branch dropped
+                focus to <body> and made the tooltip unreachable for keyboard
+                users — same fix StepInfo/StepStack applied to their Next. */}
+            {generateBlocked ? (
               <SmartTooltip
                 content={
                   isGenerating
@@ -536,12 +562,12 @@ export const StepReview = memo(function StepReview({
                 delay={0}
               >
                 <RippleButton
-                  onClick={startGeneration}
-                  disabled={true}
+                  onClick={handleGenerate}
+                  aria-disabled={generateBlocked}
                   isLoading={isGenerating}
                   whileHover={undefined}
                   whileTap={undefined}
-                  className="btn-primary flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
+                  className={`btn-primary flex items-center gap-2 ${CSS_CLASSES.DISABLED_STATE}`}
                   aria-label={
                     isGenerating
                       ? ACCESSIBILITY_LABELS.REVIEW.GENERATING_IN_PROGRESS_ARIA
@@ -590,8 +616,7 @@ export const StepReview = memo(function StepReview({
                 position={DIRECTION.LEFT}
               >
                 <RippleButton
-                  onClick={startGeneration}
-                  disabled={false}
+                  onClick={handleGenerate}
                   whileHover={
                     shouldReduceMotion
                       ? undefined

@@ -266,12 +266,35 @@ describe("StepReview", () => {
 
   // ======== Generate Button ========
 
-  it("disables the generate button when project name is missing", () => {
+  it("marks generate aria-disabled (not natively disabled) when project name is missing", () => {
     mockStore.projectName = "";
     render(<StepReview />);
-    expect(
+    const generateButton = screen.getByRole("button", {
+      name: ACCESSIBILITY_LABELS.REVIEW.GENERATE_DISABLED_ARIA,
+    });
+    expect(generateButton).toHaveAttribute("aria-disabled", "true");
+    // Native `disabled` would remove the button from the tab order and drop
+    // keyboard focus to <body> (WCAG 2.4.3) — mirrors StepInfo Next.
+    expect(generateButton).not.toBeDisabled();
+  });
+
+  it("keeps generate focusable when project name is missing", () => {
+    mockStore.projectName = "";
+    render(<StepReview />);
+    const generateButton = screen.getByRole("button", {
+      name: ACCESSIBILITY_LABELS.REVIEW.GENERATE_DISABLED_ARIA,
+    }) as HTMLButtonElement;
+    generateButton.focus();
+    expect(generateButton).toHaveFocus();
+  });
+
+  it("does not start generation when the aria-disabled generate button is activated", () => {
+    mockStore.projectName = "";
+    render(<StepReview />);
+    fireEvent.click(
       screen.getByRole("button", { name: ACCESSIBILITY_LABELS.REVIEW.GENERATE_DISABLED_ARIA })
-    ).toBeDisabled();
+    );
+    expect(mockStream.startGeneration).not.toHaveBeenCalled();
   });
 
   it("enables the generate button when required fields are present", () => {
@@ -280,6 +303,7 @@ describe("StepReview", () => {
       name: new RegExp(UI_CONTENT.WIZARD.STEP_REVIEW.GENERATE_BUTTON),
     });
     expect(generateButton).toBeEnabled();
+    expect(generateButton).not.toHaveAttribute("aria-disabled", "true");
   });
 
   it("calls startGeneration when the generate button is clicked", () => {
@@ -292,19 +316,28 @@ describe("StepReview", () => {
     expect(mockStream.startGeneration).toHaveBeenCalledTimes(1);
   });
 
-  it("shows a generating state with a disabled button and state inspection attributes", () => {
+  it("shows a generating state with aria-disabled generate and state inspection attributes", () => {
     mockStream.isGenerating = true;
     mockStream.progress = "Generating architecture...";
     const { container } = render(<StepReview />);
-    expect(
-      screen.getByRole("button", {
-        name: ACCESSIBILITY_LABELS.REVIEW.GENERATING_IN_PROGRESS_ARIA,
-      })
-    ).toBeDisabled();
+    const generateButton = screen.getByRole("button", {
+      name: ACCESSIBILITY_LABELS.REVIEW.GENERATING_IN_PROGRESS_ARIA,
+    });
+    expect(generateButton).toHaveAttribute("aria-disabled", "true");
+    expect(generateButton).not.toBeDisabled();
     expect(screen.getByText("Generating...")).toBeInTheDocument();
     expect(screen.getByText("Generating architecture...")).toBeInTheDocument();
     expect(container.firstChild).toHaveAttribute("data-state", REVIEW_STATE_VALUES.GENERATING);
     expect(container.firstChild).toHaveAttribute("data-reduced-motion", "false");
+  });
+
+  it("does not restart generation when the blocked generate button is activated", () => {
+    mockStream.isGenerating = true;
+    render(<StepReview />);
+    fireEvent.click(
+      screen.getByRole("button", { name: ACCESSIBILITY_LABELS.REVIEW.GENERATING_IN_PROGRESS_ARIA })
+    );
+    expect(mockStream.startGeneration).not.toHaveBeenCalled();
   });
 
   it("exposes idle state and reduced-motion false by default", () => {
@@ -329,10 +362,20 @@ describe("StepReview", () => {
     expect(generateButton).toHaveAttribute("data-has-tap", "defined");
   });
 
-  it("disables the back button while generating", () => {
+  it("marks the back button aria-disabled (not natively disabled) while generating", () => {
     mockStream.isGenerating = true;
     render(<StepReview />);
-    const backButton = screen.getByText(UI_CONTENT.BUTTONS.BACK_TO_FEATURES);
-    expect(backButton).toBeDisabled();
+    const backButton = screen
+      .getByText(UI_CONTENT.BUTTONS.BACK_TO_FEATURES)
+      .closest("button") as HTMLButtonElement;
+    expect(backButton).toHaveAttribute("aria-disabled", "true");
+    expect(backButton).not.toBeDisabled();
+  });
+
+  it("does not navigate back while generating when the aria-disabled back button is activated", () => {
+    mockStream.isGenerating = true;
+    render(<StepReview />);
+    fireEvent.click(screen.getByText(UI_CONTENT.BUTTONS.BACK_TO_FEATURES));
+    expect(mockStore.setStep).not.toHaveBeenCalled();
   });
 });
