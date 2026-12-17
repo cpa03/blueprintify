@@ -33,7 +33,7 @@ Deliberately skipped: test files (`config.test.ts` `HTML_TAG_SELECTORS` composit
 
 | PR # | Branch | Title |
 | ---- | ------ | ----- |
-| TBD | `flexy/iteration-235-boolean-attribute-selectors` | refactor(flexy): centralize boolean-attribute selector presence fragments ([disabled]) (Iteration 235) |
+| #4198 | `flexy/iteration-235-boolean-attribute-selectors` | refactor(flexy): centralize boolean-attribute selector presence fragments ([disabled]) (Iteration 235) |
 
 ### ✅ Flexy Iteration 234: Centralize Numeric `tabIndex` IDL Literals (0 / -1) & `FOCUSABLE_SELECTORS` `tabindex` Fragments
 
