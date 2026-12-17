@@ -16,6 +16,7 @@ import { Icon } from "./Icon";
 import {
   ANIMATION_ENTRANCE_DELAYS,
   ANIMATION_REPEAT,
+  ARIA_ATOMIC_VALUES,
   ARIA_HIDDEN_VALUES,
   ARIA_LIVE_VALUES,
   ARIA_ROLES,
@@ -78,6 +79,12 @@ export const PreviewEmptyState = memo(function PreviewEmptyState({
       animate={MOTION_VARIANT_STATES.VISIBLE}
       role={ARIA_ROLES.STATUS}
       aria-live={ARIA_LIVE_VALUES.POLITE}
+      // aria-atomic: the whole subtree (title, description, CTA) swaps when
+      // the active tab flips, so without it screen readers announce only the
+      // changed nodes — a fragmented message. Mirrors LastSavedIndicator /
+      // TypeIndicator / ShowEditorButton: persistent live regions pair
+      // aria-live with aria-atomic so the full status reads as one unit.
+      aria-atomic={ARIA_ATOMIC_VALUES.TRUE}
       data-state={isGenerating ? EMPTY_STATE_VALUES.WAITING : EMPTY_STATE_VALUES.EMPTY}
       data-tab={tab}
       data-has-sibling-content={siblingTabHasContent}
