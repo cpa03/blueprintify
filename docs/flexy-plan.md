@@ -4,6 +4,37 @@
 
 Eliminate hardcoded values and build a modular, single-source-of-truth system.
 
+### ✅ Flexy Iteration 236: Centralize Bare SVG Intrinsic `width`/`height` Presentation Attributes
+
+**Problem**: 10 hardcoded SVG intrinsic `width`/`height` presentation-attribute literals survived 235 iterations across 3 web runtime files, sitting in the exact family that already owns their viewBox partners — `SVG_ICON_DEFAULTS` (`packages/shared/src/config/ui.ts`). Breakdown: 4× `width="48"`/`height="48"` (2 pairs in `StepGenerating.tsx` success/error celebration rings, 1 pair in `GenerationCelebration.tsx` checkmark container — each paired with the already-centralized `viewBox={SVG_ICON_DEFAULTS.VIEW_BOX_LARGE}`) and 4× `width="16"`/`height="16"` (2 pairs in `AnimatedCopyButton.tsx` — one paired with `VIEW_BOX_SMALL`, one with the default 24-unit `VIEW_BOX`). Each participates in a two-way silent-failure pairing contract: the browser fits the `viewBox` coordinate system into the intrinsic `width`×`height` box, so a typo'd intrinsic size (`width="46"`) or a viewBox/intrinsic-size mismatch does not throw — the icon silently renders at the wrong scale (or is clipped/distorted when aspect ratios diverge) while the element still looks healthy in the DOM, with zero type errors. Concretely: a typo in a StepGenerating celebration ring or the AnimatedCopyButton confirm glyph silently resizes the success/failure affordance the user is reading (WCAG 1.4.4 Resize Text adjacency) while the component still mounts and animates. Flexy says: no bare `width="…"`/`height="…"` numeric literals on inline `<svg>`/`<motion.svg>` where `SVG_ICON_DEFAULTS.SIZE_PX_*` exists!
+
+| File | Change |
+|------|--------|
+| `packages/shared/src/config/ui.ts` | `SVG_ICON_DEFAULTS` +2 entries: `SIZE_PX_SMALL` (`16`), `SIZE_PX_LARGE` (`48`) — each with a pairing-contract note referencing its `VIEW_BOX_*` partner; family docblock extended with the intrinsic-size silent-scaling contract (browser fits viewBox into width×height box, typo does not throw) — placed after `VIEW_BOX_LARGE` |
+| `packages/shared/src/config.test.ts` | `SVG_ICON_DEFAULTS` describe: +3 test cases (exact `16`/`48` values; positive-integer invariant + `SMALL < LARGE` ordering; cross-domain byte-pin parsing `VIEW_BOX_SMALL`/`VIEW_BOX_LARGE` width & height tokens against `String(SIZE_PX_*)`) + entry count `16` → `18` — 10 net new shared assertions |
+| `apps/web/src/components/wizard/StepGenerating.tsx` | 2 sites (4 attributes): bare `width="48"`/`height="48"` → `SVG_ICON_DEFAULTS.SIZE_PX_LARGE` (`SVG_ICON_DEFAULTS` already imported) |
+| `apps/web/src/components/GenerationCelebration.tsx` | 1 site (2 attributes): bare `width="48"`/`height="48"` → `SVG_ICON_DEFAULTS.SIZE_PX_LARGE` (`SVG_ICON_DEFAULTS` already imported) |
+| `apps/web/src/components/AnimatedCopyButton.tsx` | 2 sites (4 attributes): bare `width="16"`/`height="16"` ×2 → `SVG_ICON_DEFAULTS.SIZE_PX_SMALL` (`SVG_ICON_DEFAULTS` already imported) |
+| `docs/flexy-plan.md` | Iteration 236 entry |
+
+Deliberately skipped: `apps/web/src/lib/templates/react.ts` (generated template embedding its own Iconify `width="31.88" height="32"` blob — generated-templates skip, Iteration 226/227/228/229/230/231/232/233 precedent); `CircularProgress.tsx` (`width={size}`/`height={size}` prop-driven, no literal); config docblock example `` `width="46"` `` (prose, not a runtime attribute); test files (`CircularProgress.test.tsx` `toHaveAttribute("width", "80")`/`"16"` fixtures pin the prop-driven component, constants preserve the identical byte value so assertions stay green — Iteration 194/196/206/208/212/213/217/218/219/220/221/222/223/224/225/226/227/228/229/230/231/232/233/234/235 precedent); JSX attribute *names* on write sides (`width={…}`/`height={…}` — JSX requires literal prop names, Iteration 206/216 precedent); the pre-existing `AnimatedCopyButton.tsx` checkmark site that renders the default 24-unit `VIEW_BOX` at a 16px intrinsic box (behavior preserved byte-identically via `SIZE_PX_SMALL = 16` — centralization does not silently rescale existing rendering); `strokeOpacity={0.15}` ×2 (magic-number category — remains deferred per Iteration 232/234/235); `SIZE_DEFAULT`/`SIZE_SMALL` Tailwind class-string siblings (CSS class family, already centralized); `node_modules`/`dist`.
+
+## Verification (Iteration 236)
+
+- ✅ `npm run typecheck` — clean (shared / api / web; `@blueprint/shared` rebuilt first so web resolves the new entries from `dist`)
+- ✅ `npx eslint . --ext .ts,.tsx --max-warnings 0` — zero errors, zero warnings (fatal gate passes)
+- ✅ `npm run build` + `npm run build:api` (dry-run) — clean
+- ✅ `npm run scan:secrets` — clean (362 files)
+- ✅ `npx prettier --check` (touched files) — clean
+- ✅ `npm run test:all` — all tests passing (+3 shared test cases / 10 net new assertions; 1,567 web / 558 api / 1,164 shared = 3,289 total)
+- ✅ Residual scan — 0 bare `width="…"`/`height="…"` numeric attribute literals in runtime source (excluding tests, the centralized `SVG_ICON_DEFAULTS` config, config docblocks, `lib/templates/*` generated blobs & docs)
+
+## PR (Iteration 236)
+
+| PR # | Branch | Title |
+| ---- | ------ | ----- |
+| TBD | `flexy/iteration-236-svg-intrinsic-size` | refactor(flexy): centralize SVG intrinsic width/height presentation attributes (Iteration 236) |
+
 ### ✅ Flexy Iteration 235: Centralize Boolean-Attribute Selector Presence Fragments (`[disabled]`)
 
 **Problem**: 5 hardcoded bare `[disabled]` presence-fragment literals survived 234 iterations, all sitting inside `FOCUSABLE_SELECTORS` (`apps/web/src/config/constants/accessibility.ts`) — the exact category Iteration 234's skip list explicitly deferred ("bare `[disabled]` presence fragment has no constant family and is a separate boolean-attribute-selector category — deferred"). Breakdown: 5× `:not([disabled])` exclusion leg (button, input, select, textarea and the combined `[tabindex]` legs of the focus-trap / roving-tabindex candidate-set selector), each bypassing every existing family at once — not `DOM_ATTRIBUTES` (bare attribute *names* callers wrap in brackets), not `HTML_CONTENT_ATTRIBUTE_SELECTORS` (valued content attributes read through `closest()`), not `HTML_CONTROL_TYPES` (input `type=` values). Each participates in a two-way silent-failure pairing contract: the write side is the rendered React `disabled={…}` JSX prop across the component tree (prop *name* literal-required per Iteration 206/216 precedent) while the read side flows through these `:not([disabled])` legs that decide which controls enter focus-trap and roving-tabindex candidate sets. A typo on the selector side does not throw — CSS treats `:not([disbled])` as a *valid* selector that excludes nothing, so the clause silently matches every element and the intended exclusion vanishes: disabled controls re-enter the focusable set, focus traps can land on controls the user cannot operate (WCAG 2.4.3 Focus Order / 2.1.1 Keyboard) while the selector string still "looks" right, with zero type errors. Flexy says: no bare `[disabled]` selector literals in `FOCUSABLE_SELECTORS` or any `:not()` exclusion leg where a constant family exists!
