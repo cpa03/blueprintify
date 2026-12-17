@@ -3716,8 +3716,35 @@ describe("SVG_ICON_DEFAULTS", () => {
     );
   });
 
-  it("should have 16 entries", () => {
-    expect(Object.keys(SVG_ICON_DEFAULTS).length).toBe(16);
+  it("should have exact intrinsic pixel sizes for small and large icons", () => {
+    expect(SVG_ICON_DEFAULTS.SIZE_PX_SMALL).toBe(16);
+    expect(SVG_ICON_DEFAULTS.SIZE_PX_LARGE).toBe(48);
+  });
+
+  it("should have positive integer intrinsic pixel sizes ordered small < large", () => {
+    expect(Number.isInteger(SVG_ICON_DEFAULTS.SIZE_PX_SMALL)).toBe(true);
+    expect(Number.isInteger(SVG_ICON_DEFAULTS.SIZE_PX_LARGE)).toBe(true);
+    expect(SVG_ICON_DEFAULTS.SIZE_PX_SMALL).toBeGreaterThan(0);
+    expect(SVG_ICON_DEFAULTS.SIZE_PX_LARGE).toBeGreaterThan(SVG_ICON_DEFAULTS.SIZE_PX_SMALL);
+  });
+
+  it("should byte-pin intrinsic pixel sizes against their viewBox partners", () => {
+    expect(SVG_ICON_DEFAULTS.VIEW_BOX_SMALL.split(" ")[2]).toBe(
+      String(SVG_ICON_DEFAULTS.SIZE_PX_SMALL)
+    );
+    expect(SVG_ICON_DEFAULTS.VIEW_BOX_SMALL.split(" ")[3]).toBe(
+      String(SVG_ICON_DEFAULTS.SIZE_PX_SMALL)
+    );
+    expect(SVG_ICON_DEFAULTS.VIEW_BOX_LARGE.split(" ")[2]).toBe(
+      String(SVG_ICON_DEFAULTS.SIZE_PX_LARGE)
+    );
+    expect(SVG_ICON_DEFAULTS.VIEW_BOX_LARGE.split(" ")[3]).toBe(
+      String(SVG_ICON_DEFAULTS.SIZE_PX_LARGE)
+    );
+  });
+
+  it("should have 18 entries", () => {
+    expect(Object.keys(SVG_ICON_DEFAULTS).length).toBe(18);
   });
 });
 

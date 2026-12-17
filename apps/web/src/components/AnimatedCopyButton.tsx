@@ -301,8 +301,8 @@ function AnimatedCopyButtonComponent({
               }}
             >
               <motion.svg
-                width="16"
-                height="16"
+                width={SVG_ICON_DEFAULTS.SIZE_PX_SMALL}
+                height={SVG_ICON_DEFAULTS.SIZE_PX_SMALL}
                 viewBox={SVG_ICON_DEFAULTS.VIEW_BOX_SMALL}
                 fill={SVG_ICON_DEFAULTS.FILL_NONE}
                 initial={{ scale: 0 }}
@@ -346,8 +346,8 @@ function AnimatedCopyButtonComponent({
               transition={{ duration: ANIMATION.NORMAL }}
             >
               <motion.svg
-                width="16"
-                height="16"
+                width={SVG_ICON_DEFAULTS.SIZE_PX_SMALL}
+                height={SVG_ICON_DEFAULTS.SIZE_PX_SMALL}
                 viewBox={SVG_ICON_DEFAULTS.VIEW_BOX}
                 fill={SVG_ICON_DEFAULTS.FILL_NONE}
                 stroke={SVG_ICON_DEFAULTS.STROKE_CURRENT}
