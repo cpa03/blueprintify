@@ -33,7 +33,7 @@ Deliberately skipped: `apps/web/src/lib/templates/react.ts` (generated template 
 
 | PR # | Branch | Title |
 | ---- | ------ | ----- |
-| TBD | `flexy/iteration-236-svg-intrinsic-size` | refactor(flexy): centralize SVG intrinsic width/height presentation attributes (Iteration 236) |
+| #4208 | `flexy/iteration-236-svg-intrinsic-size` | refactor(flexy): centralize SVG intrinsic width/height presentation attributes (Iteration 236) |
 
 ### ✅ Flexy Iteration 235: Centralize Boolean-Attribute Selector Presence Fragments (`[disabled]`)
 
