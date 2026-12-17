@@ -45,7 +45,7 @@ Deliberately skipped: test files (`useTemplatesExitFocus.test.ts` / `useFocusTra
 
 | PR # | Branch | Title |
 | ---- | ------ | ----- |
-| TBD | `flexy/iteration-234-tabindex-idl` | refactor(flexy): centralize numeric tabIndex IDL literals and FOCUSABLE_SELECTORS tabindex fragments (Iteration 234) |
+| #4194 | `flexy/iteration-234-tabindex-idl` | refactor(flexy): centralize numeric tabIndex IDL literals and FOCUSABLE_SELECTORS tabindex fragments (Iteration 234) |
 
 ### ✅ Flexy Iteration 233: Centralize Bare SVG Path `d=` Literals (Arrow, Link, Wi-Fi-Off, Download, Star, Large-Close, Lightning & Small-Checkmark)
 
