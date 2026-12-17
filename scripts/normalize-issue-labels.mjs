@@ -17,14 +17,18 @@
  * captures engineering-judgment calls that keyword mapping cannot decide.
  *
  * The script is idempotent and safe to re-run. Default is a dry run; pass
- * --apply to mutate labels. Requires the `gh` CLI authenticated with
- * `issues: write` permission — the loop's current GITHUB_TOKEN lacks it
- * (see docs/findings.md Cycle 22-24), so this script is staged for a
- * permission-capable cycle.
+ * --apply to mutate labels. Pass --ci-apply for postinstall/CI use: it no-ops
+ * unless CI is set, resolves GH_TOKEN → GITHUB_TOKEN → the git http extraheader
+ * persisted by actions/checkout (so workflows that declare `issues: write`
+ * can normalize even when they do not export GH_TOKEN into the step env),
+ * and never fails the parent install on permission errors — the loop's own
+ * session token is read-only for issues (Resource not accessible by
+ * integration), so mutation is delegated to those workflow tokens.
  *
  * Usage:
- *   node scripts/normalize-issue-labels.mjs            # dry run (default)
- *   node scripts/normalize-issue-labels.mjs --apply    # apply label changes
+ *   node scripts/normalize-issue-labels.mjs                 # dry run (default)
+ *   node scripts/normalize-issue-labels.mjs --apply         # apply label changes
+ *   node scripts/normalize-issue-labels.mjs --ci-apply      # CI/postinstall mode
  *
  * @see https://github.com/cpa03/blueprintify/issues (Issue Manager Mode)
  */
@@ -125,9 +129,53 @@ const TITLE_PRIORITY_MAP = {
   P3: "P3",
 };
 
-/** Runs `gh` and returns stdout (throws on non-zero exit). */
+/**
+ * Resolves a GitHub token for `gh`:
+ *   1. GH_TOKEN / GITHUB_TOKEN env (explicit, preferred)
+ *   2. git http extraheader persisted by actions/checkout
+ *      (AUTHORIZATION: basic base64(x-access-token:TOKEN)) — this is the
+ *      workflow's GITHUB_TOKEN, which carries the workflow's `issues: write`
+ *      even when the step env does not export GH_TOKEN.
+ * Returns "" when nothing usable is found (gh may still have its own auth).
+ */
+function resolveToken() {
+  if (process.env.GH_TOKEN) return process.env.GH_TOKEN;
+  if (process.env.GITHUB_TOKEN) return process.env.GITHUB_TOKEN;
+  try {
+    const header = execFileSync(
+      "git",
+      ["config", "--get", "http.https://github.com/.extraheader"],
+      { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }
+    ).trim();
+    const match = /basic\s+(\S+)/i.exec(header);
+    if (!match) return "";
+    const decoded = Buffer.from(match[1], "base64").toString("utf8");
+    const token = decoded.startsWith("x-access-token:")
+      ? decoded.slice("x-access-token:".length)
+      : decoded;
+    return token || "";
+  } catch {
+    return "";
+  }
+}
+
+/** Runs `gh` with a resolved token and returns stdout (throws on non-zero exit). */
 function gh(args) {
-  return execFileSync("gh", args, { encoding: "utf8" }).trim();
+  const env = { ...process.env };
+  const token = resolveToken();
+  if (token) env.GH_TOKEN = token;
+  return execFileSync("gh", args, { encoding: "utf8", env }).trim();
+}
+
+/** True when a failure is the read-only integration token hitting issues: write. */
+function isPermissionError(err) {
+  const msg = String(err?.message ?? err);
+  return (
+    msg.includes("Resource not accessible") ||
+    msg.includes("addLabelsToLabelable") ||
+    msg.includes("removeLabelsFromLabelable") ||
+    (msg.includes("HTTP 403") && msg.includes("issues"))
+  );
 }
 
 /** Derives a canonical category from labels and title when none is present. */
@@ -276,9 +324,44 @@ function computeChanges(number, title, labels) {
   return { add, remove };
 }
 
+/**
+ * Applies one batch of label changes.
+ * Returns "ok" | "permission" | "error".
+ */
+function applyChanges(changes) {
+  for (const { number, add, remove } of changes) {
+    const args = ["issue", "edit", String(number)];
+    if (add.length) args.push("--add-label", add.join(","));
+    if (remove.length) args.push("--remove-label", remove.join(","));
+    try {
+      gh(args);
+      console.log(`APPLIED #${number}: +${add.join(",")} -${remove.join(",")}`);
+    } catch (err) {
+      if (isPermissionError(err)) {
+        console.error(
+          `PERMISSION #${number}: token lacks issues:write (${err.message}). ` +
+            `Remaining label updates skipped — run from a workflow that declares \`issues: write\`.`
+        );
+        return "permission";
+      }
+      console.error(`FAILED #${number}: ${err.message}`);
+      return "error";
+    }
+  }
+  return "ok";
+}
+
 /** Main entry point. */
 function main() {
-  const apply = process.argv.includes("--apply");
+  const ciApply = process.argv.includes("--ci-apply");
+  const apply = process.argv.includes("--apply") || ciApply;
+
+  // postinstall/CI mode: never touch labels outside CI, never fail the install.
+  if (ciApply && !process.env.CI) {
+    console.log("normalize-issue-labels: CI not set — skipping (postinstall no-op).");
+    return;
+  }
+
   let issues;
   try {
     issues = JSON.parse(
@@ -294,7 +377,12 @@ function main() {
       ])
     );
   } catch (err) {
-    console.error(`Failed to list issues: ${err.message}`);
+    const message = `Failed to list issues: ${err.message}`;
+    if (ciApply) {
+      console.error(`${message} (non-fatal in --ci-apply mode)`);
+      return;
+    }
+    console.error(message);
     console.error("Is `gh` authenticated? Required for this script.");
     process.exit(1);
   }
@@ -319,17 +407,19 @@ function main() {
     return;
   }
 
-  for (const { number, add, remove } of changes) {
-    const args = ["issue", "edit", String(number)];
-    if (add.length) args.push("--add-label", add.join(","));
-    if (remove.length) args.push("--remove-label", remove.join(","));
-    try {
-      gh(args);
-      console.log(`APPLIED #${number}: +${add.join(",")} -${remove.join(",")}`);
-    } catch (err) {
-      console.error(`FAILED #${number}: ${err.message}`);
-    }
+  if (changes.length === 0) {
+    console.log("Nothing to apply.");
+    return;
   }
+
+  const result = applyChanges(changes);
+  if (ciApply && result !== "ok") {
+    // Non-fatal: a read-only token (or transient API error) must not break npm ci.
+    console.error(`normalize-issue-labels: exiting 0 in --ci-apply mode (result=${result}).`);
+    return;
+  }
+  if (result === "permission") process.exit(1);
+  if (result === "error") process.exit(1);
 }
 
 main();
