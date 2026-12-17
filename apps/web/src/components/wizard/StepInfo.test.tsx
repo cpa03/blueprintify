@@ -98,6 +98,7 @@ vi.mock("../../lib/platform", () => ({
   getModifierLabel: () => "Ctrl",
   getAltKeyLabel: () => "Alt",
   getAriaShortcutKey: (_: string, mod: string) => `${mod}+Enter`,
+  getWizardNextAriaKeyshortcuts: () => "Control+Enter Alt+ArrowRight",
 }));
 
 // Mock child components
@@ -306,6 +307,12 @@ describe("StepInfo", () => {
       "aria-label",
       ACCESSIBILITY_LABELS.WIZARD_INFO.NEXT_DISABLED_ARIA
     );
+  });
+
+  it("advertises both Cmd+Enter and Alt+ArrowRight in aria-keyshortcuts", () => {
+    render(<StepInfo />);
+    const nextButton = screen.getByText(UI_CONTENT.WIZARD.STEP_INFO.NEXT_BUTTON).closest("button");
+    expect(nextButton).toHaveAttribute("aria-keyshortcuts", "Control+Enter Alt+ArrowRight");
   });
 
   it("shows the disabled-explanation tooltip when the form is incomplete", () => {

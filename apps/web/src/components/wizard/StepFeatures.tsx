@@ -74,7 +74,12 @@ import { RippleButton } from "../RippleButton";
 import { KeyboardShortcutTooltip } from "../SmartTooltip";
 import { CharacterCounterCompact } from "../CharacterCounter";
 import { Icon } from "../Icon";
-import { getModifierLabel, getAltKeyLabel, getAriaShortcutKey } from "../../lib/platform";
+import {
+  getModifierLabel,
+  getAltKeyLabel,
+  getAriaShortcutKey,
+  getWizardNextAriaKeyshortcuts,
+} from "../../lib/platform";
 import { ACCESSIBILITY_LABELS } from "../../config/constants/content";
 import { SVG_ICON_DEFAULTS, TAB_INDEX_IDL } from "@blueprint/shared/config";
 import { ANIMATE_PRESENCE_MODES, MOTION_VARIANT_STATES } from "@blueprint/shared/config";
@@ -755,7 +760,7 @@ export const StepFeatures = memo(function StepFeatures({
           <RippleButton
             onClick={nextStep}
             className={`btn-primary flex items-center gap-2 group ${CSS_CLASSES.ANIMATE_GLOW}`}
-            aria-keyshortcuts={getAriaShortcutKey(KEYBOARD_EVENT_KEYS.ENTER, MODIFIER_KEYS.CMD)}
+            aria-keyshortcuts={getWizardNextAriaKeyshortcuts()}
           >
             {UI_CONTENT.WIZARD.STEP_FEATURES.NEXT_BUTTON}
             <kbd
