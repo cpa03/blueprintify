@@ -644,3 +644,35 @@ describe("FOCUSABLE_SELECTORS tabindex leg — Iteration 234", () => {
     expect(FOCUSABLE_SELECTOR_STRING).toContain(`[tabindex]:not(`);
   });
 });
+
+describe("FOCUSABLE_SELECTORS boolean-attribute leg — Iteration 235", () => {
+  it("byte-matches the historical bare :not([disabled]) fragment on all four control legs so focus membership is unchanged", () => {
+    expect(FOCUSABLE_SELECTOR_STRING).toContain("button:not([disabled]):not([aria-hidden=");
+    expect(FOCUSABLE_SELECTOR_STRING).toContain(
+      'input:not([disabled]):not([type="hidden"]):not([aria-hidden="true"])'
+    );
+    expect(FOCUSABLE_SELECTOR_STRING).toContain("select:not([disabled]):not([aria-hidden=");
+    expect(FOCUSABLE_SELECTOR_STRING).toContain("textarea:not([disabled]):not([aria-hidden=");
+  });
+
+  it("excludes disabled controls from the tabindex leg via the composed boolean-attribute selector", () => {
+    expect(FOCUSABLE_SELECTOR_STRING).toContain(
+      '[tabindex]:not([tabindex="-1"]):not([disabled]):not([aria-hidden="true"])'
+    );
+  });
+
+  it("keeps the disabled exclusion identical across every control leg so no leg silently drifts", () => {
+    const legs = FOCUSABLE_SELECTOR_STRING.split(", ");
+    const controlLegs = legs.filter(
+      (leg) =>
+        leg.startsWith("button:") ||
+        leg.startsWith("input:") ||
+        leg.startsWith("select:") ||
+        leg.startsWith("textarea:")
+    );
+    expect(controlLegs.length).toBeGreaterThanOrEqual(4);
+    for (const leg of controlLegs) {
+      expect(leg).toContain("not([disabled])");
+    }
+  });
+});

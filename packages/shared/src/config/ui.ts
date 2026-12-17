@@ -2187,6 +2187,40 @@ export const HTML_CONTENT_ATTRIBUTE_SELECTORS = {
 } as const;
 
 /**
+ * HTML Boolean-Attribute Selectors (presence-only, `:not(…)` exclusion legs)
+ * Centralized source of truth for bracket-enclosed presence-check selectors on
+ * HTML boolean attributes — attributes whose mere presence means `true` and
+ * which therefore never carry a `="…"` value (the `disabled` family of
+ * controls). Distinct from `HTML_CONTENT_ATTRIBUTE_SELECTORS` (valued content
+ * attributes read through `closest()`) and from `DOM_ATTRIBUTES` (bare
+ * attribute *names* that callers wrap in brackets themselves).
+ *
+ * Pairing contract (two-way, silent-failure): the write side is the rendered
+ * HTML content attribute (React `disabled={…}` JSX prop — the prop *name* is
+ * literal-required per Iteration 206/216 precedent) while the read side flows
+ * through the `:not([disabled])` exclusion legs inside web
+ * `FOCUSABLE_SELECTORS` (`apps/web/src/config/constants/accessibility.ts`),
+ * which decide which controls enter focus-trap and roving-tabindex candidate
+ * sets. A typo on the selector side does not throw — CSS treats
+ * `:not([disbled])` as a *valid* selector that excludes nothing, so the
+ * clause silently matches every element and the intended exclusion vanishes:
+ * disabled controls re-enter the focusable set, focus traps can land on
+ * controls the user cannot operate (WCAG 2.4.3 Focus Order / 2.1.1 Keyboard),
+ * while the component still renders and the selector string still "looks"
+ * right, with zero type errors. Byte-identity is pinned against the
+ * historical bare `[disabled]` fragments by the exact-value tests.
+ *
+ * Flexy says: No bare "[disabled]" selector literals in FOCUSABLE_SELECTORS
+ * or any :not() exclusion leg where a constant family exists!
+ * Usage: import { HTML_BOOLEAN_ATTRIBUTE_SELECTORS } from "@blueprint/shared";
+ *        `button:not(${HTML_BOOLEAN_ATTRIBUTE_SELECTORS.DISABLED})`
+ */
+export const HTML_BOOLEAN_ATTRIBUTE_SELECTORS = {
+  /** Disabled-control exclusion — FOCUSABLE_SELECTORS button/input/select/textarea/tabindex legs */
+  DISABLED: "[disabled]" as const,
+} as const;
+
+/**
  * Toast `data-*` Attribute Names
  * Centralized source of truth for the custom data attributes written on toast
  * elements and their dismiss buttons, and for the selector/`getAttribute`/
