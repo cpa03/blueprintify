@@ -8,6 +8,7 @@
 import {
   ARIA_HIDDEN_VALUES,
   DOM_ATTRIBUTES,
+  HTML_BOOLEAN_ATTRIBUTE_SELECTORS,
   HTML_CONTENT_ATTRIBUTE_SELECTORS,
   HTML_CONTROL_TYPES,
   TAB_INDEX_VALUES,
@@ -327,12 +328,12 @@ export const AUTOFOCUS_VALUES = {
 
 /** Focusable element selectors for accessibility */
 const FOCUSABLE_SELECTORS = [
-  `button:not([disabled]):not([aria-hidden="${ARIA_HIDDEN_VALUES.TRUE}"])`,
+  `button:not(${HTML_BOOLEAN_ATTRIBUTE_SELECTORS.DISABLED}):not([aria-hidden="${ARIA_HIDDEN_VALUES.TRUE}"])`,
   `a[href]:not([aria-hidden="${ARIA_HIDDEN_VALUES.TRUE}"])`,
-  `input:not([disabled]):not([type="${HTML_CONTROL_TYPES.HIDDEN}"]):not([aria-hidden="${ARIA_HIDDEN_VALUES.TRUE}"])`,
-  `select:not([disabled]):not([aria-hidden="${ARIA_HIDDEN_VALUES.TRUE}"])`,
-  `textarea:not([disabled]):not([aria-hidden="${ARIA_HIDDEN_VALUES.TRUE}"])`,
-  `[${DOM_ATTRIBUTES.TAB_INDEX}]:not([${DOM_ATTRIBUTES.TAB_INDEX}="${TAB_INDEX_VALUES.NOT_FOCUSABLE}"]):not([disabled]):not([aria-hidden="${ARIA_HIDDEN_VALUES.TRUE}"])`,
+  `input:not(${HTML_BOOLEAN_ATTRIBUTE_SELECTORS.DISABLED}):not([type="${HTML_CONTROL_TYPES.HIDDEN}"]):not([aria-hidden="${ARIA_HIDDEN_VALUES.TRUE}"])`,
+  `select:not(${HTML_BOOLEAN_ATTRIBUTE_SELECTORS.DISABLED}):not([aria-hidden="${ARIA_HIDDEN_VALUES.TRUE}"])`,
+  `textarea:not(${HTML_BOOLEAN_ATTRIBUTE_SELECTORS.DISABLED}):not([aria-hidden="${ARIA_HIDDEN_VALUES.TRUE}"])`,
+  `[${DOM_ATTRIBUTES.TAB_INDEX}]:not([${DOM_ATTRIBUTES.TAB_INDEX}="${TAB_INDEX_VALUES.NOT_FOCUSABLE}"]):not(${HTML_BOOLEAN_ATTRIBUTE_SELECTORS.DISABLED}):not([aria-hidden="${ARIA_HIDDEN_VALUES.TRUE}"])`,
   `${HTML_CONTENT_ATTRIBUTE_SELECTORS.CONTENTEDITABLE}:not([aria-hidden="${ARIA_HIDDEN_VALUES.TRUE}"])`,
 ] as const;
 

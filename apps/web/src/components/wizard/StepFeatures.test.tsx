@@ -62,6 +62,7 @@ vi.mock("../../lib/platform", () => ({
   getModifierLabel: () => "Ctrl",
   getAltKeyLabel: () => "Alt",
   getAriaShortcutKey: (_: string, mod: string) => `${mod}+ArrowLeft`,
+  getWizardNextAriaKeyshortcuts: () => "Control+Enter Alt+ArrowRight",
 }));
 
 // Mock child components
@@ -638,6 +639,14 @@ describe("StepFeatures", () => {
     const nextButton = screen.getByText(UI_CONTENT.WIZARD.STEP_FEATURES.NEXT_BUTTON);
     fireEvent.click(nextButton);
     expect(mockStore.nextStep).toHaveBeenCalledTimes(1);
+  });
+
+  it("advertises both Cmd+Enter and Alt+ArrowRight in aria-keyshortcuts", () => {
+    render(<StepFeatures />);
+    const nextButton = screen
+      .getByText(UI_CONTENT.WIZARD.STEP_FEATURES.NEXT_BUTTON)
+      .closest("button");
+    expect(nextButton).toHaveAttribute("aria-keyshortcuts", "Control+Enter Alt+ArrowRight");
   });
 
   // ======== Max Count Reached ========

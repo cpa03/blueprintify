@@ -77,7 +77,12 @@ import { pageTransition, type AnimationDirection } from "../../utils/motion";
 import { RippleButton } from "../RippleButton";
 import { Icon } from "../Icon";
 import { KeyboardShortcutTooltip, SmartTooltip } from "../SmartTooltip";
-import { getModifierLabel, getAltKeyLabel, getAriaShortcutKey } from "../../lib/platform";
+import {
+  getModifierLabel,
+  getAltKeyLabel,
+  getAriaShortcutKey,
+  getWizardNextAriaKeyshortcuts,
+} from "../../lib/platform";
 import clsx from "clsx";
 import { SVG_ICON_DEFAULTS, COLOR_MIX_OPACITY } from "@blueprint/shared/config";
 import { ANIMATE_PRESENCE_MODES } from "@blueprint/shared/config";
@@ -343,7 +348,7 @@ export const StepStack = memo(function StepStack({
       className={`btn-primary flex items-center gap-2 group ${
         canProceed ? CSS_CLASSES.ANIMATE_GLOW : CSS_CLASSES.DISABLED_STATE
       } ${isShaking ? CSS_CLASSES.SHAKE_ANIMATION : ""}`}
-      aria-keyshortcuts={getAriaShortcutKey(KEYBOARD_EVENT_KEYS.ENTER, MODIFIER_KEYS.CMD)}
+      aria-keyshortcuts={getWizardNextAriaKeyshortcuts()}
     >
       {UI_CONTENT.WIZARD.STEP_STACK.NEXT_BUTTON}
       <kbd className={`ml-2 ${CSS_CLASSES.KBD_SHORTCUT}`} aria-hidden={ARIA_HIDDEN_VALUES.TRUE}>
