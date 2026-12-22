@@ -160,7 +160,7 @@ describe("PreviewEmptyState", () => {
     expect(screen.getByText("task.md")).toBeInTheDocument();
   });
 
-  it("sets data-state, data-tab, data-has-sibling-content, data-reduced-motion, role, and aria-live attributes correctly", () => {
+  it("sets data-state, data-tab, data-has-sibling-content, data-reduced-motion, role, aria-live, and aria-atomic attributes correctly", () => {
     const { container, rerender } = render(
       <PreviewEmptyState
         tab={EDITOR_TABS.BLUEPRINT}
@@ -175,6 +175,7 @@ describe("PreviewEmptyState", () => {
     expect(rootElement).toHaveAttribute("data-reduced-motion", "false");
     expect(rootElement).toHaveAttribute("role", "status");
     expect(rootElement).toHaveAttribute("aria-live", "polite");
+    expect(rootElement).toHaveAttribute("aria-atomic", "true");
 
     rerender(
       <PreviewEmptyState tab={EDITOR_TABS.TASKS} isGenerating={true} siblingTabHasContent={false} />
