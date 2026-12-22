@@ -1125,6 +1125,14 @@ export const EDITOR_BUTTON_STATE_VALUES = {
  * SVG Icon Rendering Defaults
  * Centralized source of truth for inline SVG icon attributes.
  * Flexy says: No hardcoded "0 0 24 24"/"none"/"currentColor"/"round"/strokeWidth in Icon components!
+ * The intrinsic `width`/`height` presentation attributes participate in a
+ * two-way silent-failure pairing contract with the `viewBox` choice: the
+ * browser fits the viewBox coordinate system into the width×height box, so a
+ * typo'd intrinsic size (`width="46"`) or a viewBox/intrinsic-size mismatch
+ * does not throw — the icon silently renders at the wrong scale (or is
+ * clipped/distorted when the aspect ratios diverge) while the element still
+ * looks healthy in the DOM, with zero type errors. Keep `SIZE_PX_*` in step
+ * with the `VIEW_BOX_*` family (byte-pinned cross-domain in config.test.ts).
  * Usage: import { SVG_ICON_DEFAULTS } from "@blueprint/shared";
  *        <svg viewBox={SVG_ICON_DEFAULTS.VIEW_BOX} fill={SVG_ICON_DEFAULTS.FILL_NONE} ...>
  */
@@ -1135,6 +1143,10 @@ export const SVG_ICON_DEFAULTS = {
   VIEW_BOX_SMALL: "0 0 16 16" as const,
   /** Large viewBox for 48x48 celebration/status icons */
   VIEW_BOX_LARGE: "0 0 48 48" as const,
+  /** Intrinsic width/height (px) for 16x16 small icons — pairs with VIEW_BOX_SMALL */
+  SIZE_PX_SMALL: 16 as const,
+  /** Intrinsic width/height (px) for 48x48 large celebration/status icons — pairs with VIEW_BOX_LARGE */
+  SIZE_PX_LARGE: 48 as const,
   /** Default fill for stroke-only icons */
   FILL_NONE: "none" as const,
   /** Fill color inheriting surrounding text color (filled glyph variants) */

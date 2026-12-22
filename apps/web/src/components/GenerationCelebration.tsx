@@ -318,8 +318,8 @@ function GenerationCelebrationComponent({
               }
             >
               <svg
-                width="48"
-                height="48"
+                width={SVG_ICON_DEFAULTS.SIZE_PX_LARGE}
+                height={SVG_ICON_DEFAULTS.SIZE_PX_LARGE}
                 viewBox={SVG_ICON_DEFAULTS.VIEW_BOX_LARGE}
                 fill={SVG_ICON_DEFAULTS.FILL_NONE}
                 className="text-accent-emerald"

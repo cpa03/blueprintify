@@ -423,8 +423,8 @@ export const StepGenerating = memo(function StepGenerating({
             className="w-24 h-24 rounded-full bg-accent-emerald/20 flex items-center justify-center"
           >
             <svg
-              width="48"
-              height="48"
+              width={SVG_ICON_DEFAULTS.SIZE_PX_LARGE}
+              height={SVG_ICON_DEFAULTS.SIZE_PX_LARGE}
               viewBox={SVG_ICON_DEFAULTS.VIEW_BOX_LARGE}
               fill={SVG_ICON_DEFAULTS.FILL_NONE}
               className="text-accent-emerald"
@@ -468,8 +468,8 @@ export const StepGenerating = memo(function StepGenerating({
             className="w-24 h-24 rounded-full bg-accent-pink/20 flex items-center justify-center"
           >
             <svg
-              width="48"
-              height="48"
+              width={SVG_ICON_DEFAULTS.SIZE_PX_LARGE}
+              height={SVG_ICON_DEFAULTS.SIZE_PX_LARGE}
               viewBox={SVG_ICON_DEFAULTS.VIEW_BOX_LARGE}
               fill={SVG_ICON_DEFAULTS.FILL_NONE}
               className="text-accent-pink"
